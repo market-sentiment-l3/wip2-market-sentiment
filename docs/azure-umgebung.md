@@ -72,5 +72,6 @@ Monatsende, Kosten entstehen dabei nicht.
 
 - Im Free Account ist die Kostengrenze aktiv, es wird nichts abgerechnet.
 - Der Free Account endet **etwa am 18.01.2027**. Vorher auf Pay-as-you-go umstellen, sonst wird die Anwendung abgeschaltet.
-- Direkt nach der Umstellung den Budget-Alarm (25/50/80 %) einrichten, weil es dann keine Kostengrenze mehr gibt.
+- Der Budget-Alarm `budget-marketsentiment` (5 pro Monat in der Währung des Kontos) schickt bei 25, 50 und 80 % eine E-Mail
+  an die Owner des Abos. Er warnt nur und stoppt nichts. Nach der Umstellung gibt es keine Kostengrenze mehr.
 - Nach Projektende die Ressourcengruppe `rg-marketsentiment` löschen, damit sind alle Ressourcen entfernt.
