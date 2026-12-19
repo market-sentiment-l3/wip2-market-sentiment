@@ -22,9 +22,19 @@ Danach läuft die Anwendung unter http://localhost:5173.
 | `frontend/src/components` | wiederverwendbare Bausteine (Layout, Filterleiste, Karten) |
 | `frontend/src/data` | fiktive Beispieldaten, bis die API angebunden ist |
 
+## Deployment
+
+Der Workflow `.github/workflows/swa-deploy.yml` veröffentlicht das Frontend auf Azure Static Web Apps:
+
+- **Merge nach `main`:** Die Anwendung wird unter <https://ambitious-tree-0fbf6380f.8.azurestaticapps.net> aktualisiert.
+- **Pull Request mit Änderungen am Frontend:** Es entsteht eine Vorschau-Umgebung, der Link steht als Kommentar im Pull
+  Request. Im Free-Tarif gibt es höchstens 3 gleichzeitig. Beim Schließen des Pull Requests wird sie gelöscht.
+
+Das Deployment-Token liegt als GitHub-Secret `AZURE_STATIC_WEB_APPS_API_TOKEN`, nie im Code.
+
 ## Stand
 
-Das Frontend zeigt aktuell **fiktive Beispieldaten**. Azure, Datenbank, Importe und Login folgen in eigenen Tickets (siehe Jira-Projekt MS).
+Das Frontend zeigt aktuell **fiktive Beispieldaten**. Datenbank, Importe und Login folgen in eigenen Tickets (siehe Jira-Projekt MS).
 
 ## Arbeitsweise
 
