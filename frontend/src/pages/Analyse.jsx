@@ -45,7 +45,7 @@ export default function Analyse() {
             <span className="tag">Soll · LF-26/27</span>
           </div>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex="0" role="region" aria-label="Lexikon, horizontal scrollbar">
           <table>
             <thead><tr><th>Begriff</th><th>Polarität</th><th>Herkunft</th></tr></thead>
             <tbody>
