@@ -1,22 +1,48 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import Filterleiste from '../components/Filterleiste.jsx';
-import { Karte, Klasse, Seitenkopf, vorzeichen } from '../components/Bausteine.jsx';
-import { kennzahlen, nachrichten, verlauf, wertpapiere } from '../data/beispieldaten.js';
+import { Datenansicht } from '../components/Datenansicht.jsx';
+import { Karte, Klasse, vorzeichen } from '../components/Bausteine.jsx';
 
 const FARBEN = { positiv: '#2E8B57', neutral: '#A7AFBD', negativ: '#C8473B' };
 
-export default function Dashboard() {
-  const k = kennzahlen;
-  const ring = Object.entries(k.anzahl).map(([name, value]) => ({ name, value }));
+async function laden() {
+  const quelle = await import('../data/demoQuelle.js');
+  return quelle.dashboard();
+}
 
+export default function Dashboard() {
+  return (
+    <Datenansicht titel="Dashboard" laden={laden}
+      text={({ kennzahlen: k }) => k.ticker + ' · ' + k.zeitraum}>
+      {(daten) => <Inhalt {...daten} />}
+    </Datenansicht>
+  );
+}
+
+function Inhalt({ kennzahlen: k, verlauf, wertpapiere, nachrichten, speichern }) {
+  const [aktiv, setAktiv] = useState(false);
+  const [meldung, setMeldung] = useState('');
+  async function sichern() {
+    setAktiv(true);
+    setMeldung('');
+    try {
+      setMeldung(await speichern());
+    } catch {
+      setMeldung('Speichern fehlgeschlagen. Bitte erneut versuchen.');
+    } finally {
+      setAktiv(false);
+    }
+  }
+
+  const ring = Object.entries(k.anzahl).map(([name, value]) => ({ name, value }));
   return (
     <>
-      <Seitenkopf titel="Dashboard" text={`${k.ticker} · ${k.zeitraum}`} />
-      <Filterleiste />
-
       <div className="row">
-        <button className="btn primary">Auswertung speichern</button>
+        <button className="btn primary" disabled={aktiv} onClick={sichern}>
+          {aktiv ? 'Speichert …' : 'Auswertung speichern'}
+        </button>
+        {meldung && <span role="status">{meldung}</span>}
         <button className="btn">Export CSV</button>
         <button className="btn">Export PDF</button>
         <span className="tag kann">Kann · LF-24</span>

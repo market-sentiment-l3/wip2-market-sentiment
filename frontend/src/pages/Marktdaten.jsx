@@ -1,20 +1,31 @@
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import Filterleiste from '../components/Filterleiste.jsx';
-import { Karte, Klasse, Seitenkopf, vorzeichen } from '../components/Bausteine.jsx';
-import { kursverlauf } from '../data/beispieldaten.js';
+import { Datenansicht } from '../components/Datenansicht.jsx';
+import { Karte, Klasse, vorzeichen } from '../components/Bausteine.jsx';
+
+async function laden() {
+  const quelle = await import('../data/demoQuelle.js');
+  return quelle.marktdaten();
+}
 
 export default function Marktdaten() {
-  const veraenderung = kursverlauf[kursverlauf.length - 1].index - 100;
+  return (
+    <Datenansicht titel="Marktdaten" laden={laden}
+      text={() => 'Kursverlauf und Kursveränderung · Quelle Alpha Vantage'}>
+      {(daten) => <Inhalt {...daten} />}
+    </Datenansicht>
+  );
+}
+
+function Inhalt({ kursverlauf, momentum, datenstand, korrelation }) {
+  if (!kursverlauf.length) return <p role="status">Keine Kurse für diesen Zeitraum vorhanden.</p>;
+  const veraenderung = kursverlauf.at(-1).index - 100;
 
   return (
     <>
-      <Seitenkopf titel="Marktdaten" text="Kursverlauf und Kursveränderung · Quelle Alpha Vantage" />
-      <Filterleiste />
-
       <div className="grid kpis">
-        <Karte><span className="lbl">Kursveränderung im Zeitraum</span><div className="big" style={{ fontSize: 32, color: 'var(--pos-ink)' }}>{vorzeichen(veraenderung, 1)} %</div></Karte>
-        <Karte><span className="lbl">Kurs-Score (Momentum)</span><div className="big" style={{ fontSize: 32 }}>84 <span className="lbl" style={{ fontSize: 14 }}>/ 100</span></div><span className="lbl">±10 % Kursänderung = Extremwert</span></Karte>
-        <Karte><span className="lbl">Datenstand</span><div><Klasse klasse="positiv">aktuell</Klasse></div><span className="lbl">werktags 22:15 UTC</span></Karte>
+        <Karte><span className="lbl">Kursveränderung im Zeitraum</span><div className="big" style={{ fontSize: 32, color: veraenderung < 0 ? 'var(--neg-ink)' : 'var(--pos-ink)' }}>{vorzeichen(veraenderung, 1)} %</div></Karte>
+        <Karte><span className="lbl">Kurs-Score (Momentum)</span><div className="big" style={{ fontSize: 32 }}>{momentum} <span className="lbl" style={{ fontSize: 14 }}>/ 100</span></div><span className="lbl">±10 % Kursänderung = Extremwert</span></Karte>
+        <Karte><span className="lbl">Datenstand</span><div><Klasse klasse={datenstand === 'aktuell' ? 'positiv' : 'negativ'}>{datenstand}</Klasse></div><span className="lbl">werktags 22:15 UTC</span></Karte>
       </div>
 
       <Karte titel="Kursverlauf (Index, Start = 100)" tag="LF-06">
@@ -44,7 +55,7 @@ export default function Marktdaten() {
       </Karte>
 
       <Karte titel="Korrelation Sentiment ↔ Kurs (Folgetag)" tag="Kann · LF-21" kann>
-        <div className="row"><b style={{ fontSize: 22 }}>r = 0,31</b><Klasse klasse="neutral">mittel · 21 Wertepaare</Klasse></div>
+        <div className="row"><b style={{ fontSize: 22 }}>r = {korrelation.wert}</b><Klasse klasse="neutral">{korrelation.text}</Klasse></div>
         <span className="lbl">Korrelation bedeutet keine Ursache und keine Prognose.</span>
       </Karte>
     </>
