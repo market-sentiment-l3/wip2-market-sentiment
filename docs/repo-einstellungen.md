@@ -1,31 +1,29 @@
-# Repository-Einstellungen (einmalig, nur durch den Owner-Account)
+# Repository-Einstellungen
 
 Diese Einstellungen setzen die Regeln aus [CONTRIBUTING.md](../CONTRIBUTING.md) technisch durch.
-Das Repository gehört einem persönlichen GitHub-Account. Dort gibt es nur einen **Owner** und **Collaborators**,
-eine Admin-Rolle lässt sich nicht vergeben. Die Einstellungen auf dieser Seite nimmt deshalb Elisabeth vor.
+Das Repository gehört der GitHub-Organisation [market-sentiment-l3](https://github.com/market-sentiment-l3).
+Ändern können die Einstellungen nur die **Owner** der Organisation (Elisabeth und Ewa).
 
-**Reihenfolge beachten:** Erst den Pull Request mit dem Grundgerüst (MS-27) und danach den Pull Request mit
-diesen Regeln mergen, **dann** den Schutz für `main` aktivieren. Sonst wartet ein offener Pull Request auf eine
-Prüfung, die es auf seinem Branch noch nicht gibt.
+**Stand 19.12.2026:** Die Abschnitte 2 bis 4 sind eingerichtet. In Abschnitt 1 sind noch Einladungen offen.
 
-## 1. Teammitglieder einladen
+## 1. Teammitglieder
 
-Settings → Collaborators → „Add people“. Eine Rolle wird nicht abgefragt, Collaborators haben immer Schreibzugriff.
-Alle 8 Teammitglieder brauchen Schreibzugriff. Die Eingeladenen müssen die Einladung per E-Mail bestätigen.
+Einladen: Organisation → People → „Invite member“, Rolle **Member**.
+Mitglieder haben automatisch Schreibzugriff auf das Repository (Base permission „Write“).
+Die Einladung muss jede Person selbst annehmen, per E-Mail oder unter <https://github.com/market-sentiment-l3>.
 
-| Person | Rolle im Team | GitHub-Name | Zugriff |
+| Person | Rolle im Team | GitHub-Name | Rolle in der Organisation |
 |---|---|---|---|
 | Elisabeth Bezverkha | Projektleitung | ebzvk22 | Owner |
-| Ewa Posnjak | Technical Lead | ewaposnjak | Collaborator |
-| Souhaib Boujemoui | Requirements & QA Lead | Souhaib317 | Collaborator |
-| L. Cordes | Frontend Lead | luisacordes2002-droid | Collaborator |
-| F. Ipkin | Frontend/UX | fatmaipk | Collaborator |
-| S. Habtemichael | Sentiment Analyst | Sesinaa | Collaborator |
-| N. Keleta | Backend | *fehlt noch* | – |
-| M. Ahmadi | Data Engineer | *fehlt noch* | – |
+| Ewa Posnjak | Technical Lead | ewaposnjak | Owner |
+| Souhaib Boujemoui | Requirements & QA Lead | Souhaib317 | Member |
+| L. Cordes | Frontend Lead | luisacordes2002-droid | Member |
+| F. Ipkin | Frontend/UX | fatmaipk | Member |
+| S. Habtemichael | Sentiment Analyst | Sesinaa | Member |
+| N. Keleta | Backend | natnael17 | Member |
+| M. Ahmadi | Data Engineer | *per E-Mail eingeladen* | Member |
 
-GitHub-Secrets für das Azure-Deployment dürfen auch
-Collaborators anlegen, z. B. mit `gh secret set`. Das übernimmt der Technical Lead.
+GitHub-Secrets für das Azure-Deployment legt der Technical Lead an, z. B. mit `gh secret set`.
 
 ## 2. Allgemeine Einstellungen
 
@@ -37,6 +35,7 @@ Settings → General → Abschnitt „Pull Requests“:
 
 ## 3. Schutz für `main` (Ruleset)
 
+Das Ruleset `main-schutz` ist aktiv und gilt für alle, auch für die Owner.
 Die Regeln liegen versioniert in [`docs/rulesets/main-schutz.json`](rulesets/main-schutz.json):
 
 | Regel | Wirkung |
@@ -48,23 +47,30 @@ Die Regeln liegen versioniert in [`docs/rulesets/main-schutz.json`](rulesets/mai
 | Statusprüfung „Ticketnummer pruefen“ | Branch, Titel und Commits müssen mit `MS-<Nr>` beginnen |
 | Kein Force-Push, kein Löschen | Die Historie von `main` bleibt erhalten |
 
-**Variante A, Oberfläche:** Settings → Rules → Rulesets → „New ruleset“ → **„Import a ruleset“** →
-Datei `docs/rulesets/main-schutz.json` hochladen → „Create“.
+**Ansehen oder ändern:** Settings → Rules → Rulesets → `main-schutz`.
+Bei einer Änderung auch die JSON-Datei per Pull Request anpassen, damit beide gleich bleiben.
 
-**Variante B, Terminal** (im Repository-Ordner, mit GitHub CLI angemeldet):
+**Neu anlegen** (nur falls das Ruleset gelöscht wurde), im Repository-Ordner mit angemeldeter GitHub CLI:
 
 ```bash
-gh api -X POST repos/ebzvk22/wip2-market-sentiment/rulesets --input docs/rulesets/main-schutz.json
+gh api -X POST repos/market-sentiment-l3/wip2-market-sentiment/rulesets --input docs/rulesets/main-schutz.json
 ```
 
 ## 4. Schlüssel-Schutz
 
-Settings → Code security → **Secret Protection** bzw. „Secret scanning“ und **„Push protection“** aktivieren
-(für öffentliche Repositories kostenlos). Damit lehnt GitHub einen Push ab, der erkennbar einen Schlüssel enthält (LN-05).
+„Secret scanning“ und „Push protection“ sind aktiv. GitHub lehnt damit einen Push ab, der erkennbar einen
+Schlüssel enthält (LN-05).
 
 ## 5. Prüfen
 
-- Direkter Push auf `main` wird abgelehnt:
-  `git push origin main` → Fehlermeldung „Changes must be made through a pull request“
-- In einem Test-Pull-Request ist „Merge“ erst nach einem Approve und grüner Prüfung möglich.
-- Settings → Collaborators zeigt alle 8 Teammitglieder.
+- Ein direkter Push auf `main` wird abgelehnt.
+- In einem Pull Request ist „Merge“ erst nach einem Approve und grüner Prüfung möglich.
+- Organisation → People zeigt alle 8 Teammitglieder.
+
+## Lokalen Ordner auf die neue Adresse umstellen
+
+Alte Links leiten weiter. Wer das Repository vor dem Umzug geklont hat, stellt die Adresse trotzdem einmal um:
+
+```bash
+git remote set-url origin https://github.com/market-sentiment-l3/wip2-market-sentiment.git
+```
