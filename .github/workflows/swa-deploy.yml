@@ -1,0 +1,63 @@
+# Veröffentlicht das Frontend auf der Azure Static Web App (stapp-marketsentiment).
+# - Push nach main:  Veröffentlichung unter der Azure-Adresse
+# - Pull Request:    eigene Vorschau-Umgebung, der Link erscheint als Kommentar im Pull Request
+# - Pull Request zu: Vorschau-Umgebung wird gelöscht (im Free-Tarif gibt es höchstens 3 gleichzeitig)
+name: Frontend deployen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, closed]
+    # Reine Doku-Änderungen brauchen keine der 3 Vorschau-Umgebungen
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/swa-deploy.yml'
+
+permissions:
+  contents: read
+  pull-requests: write # für den Kommentar mit dem Vorschau-Link
+
+concurrency:
+  group: swa-${{ github.event.pull_request.number || github.ref }}
+
+jobs:
+  deploy:
+    name: Frontend bauen und deployen
+    # Pull Requests aus Forks haben keinen Zugriff auf das Secret und werden übersprungen
+    if: >-
+      github.event_name == 'push' ||
+      (github.event.action != 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Bauen und deployen
+        uses: Azure/static-web-apps-deploy@v1
+        env:
+          NODE_VERSION: '22'
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          repo_token: ${{ github.token }}
+          action: upload
+          app_location: frontend
+          output_location: dist
+
+  vorschau-loeschen:
+    name: Vorschau-Umgebung loeschen
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'closed' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Vorschau-Umgebung loeschen
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: close
+          app_location: frontend
