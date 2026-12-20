@@ -18,7 +18,7 @@ export default function Einstellungen() {
           <span className="lbl">Standard-Zeitraum</span>
           <div className="segment" role="group" aria-label="Standard-Zeitraum" style={{ alignSelf: 'flex-start' }}>
             {zeitraeume.map((t) => (
-              <button key={t} className={t === tage ? 'active' : ''} onClick={() => { setTage(t); setGespeichert(false); }}>{t} Tage</button>
+              <button key={t} className={t === tage ? 'active' : ''} aria-pressed={t === tage} onClick={() => { setTage(t); setGespeichert(false); }}>{t} Tage</button>
             ))}
           </div>
           <label className="lbl" htmlFor="stdwp">Standard-Wertpapier (aus Beobachtungsliste)</label>
