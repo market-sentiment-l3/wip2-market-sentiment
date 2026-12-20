@@ -20,23 +20,25 @@ export default function Nachrichten() {
           <span className="lbl">Klasse</span>
           <div className="segment" role="group" aria-label="Filter nach Klasse">
             {KLASSEN.map((k) => (
-              <button key={k} className={k === filter ? 'active' : ''} onClick={() => setFilter(k)}>{k}</button>
+              <button key={k} className={k === filter ? 'active' : ''} aria-pressed={k === filter} onClick={() => setFilter(k)}>{k}</button>
             ))}
           </div>
           <span className="tag" style={{ marginLeft: 'auto' }}>Soll · LF-27 · LF-12</span>
         </div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex="0" role="region" aria-label="Nachrichtenliste, horizontal scrollbar">
           <table>
             <thead>
               <tr><th>Zeitpunkt</th><th>Ticker</th><th>Überschrift</th><th>Quelle</th><th>Klasse</th><th className="num">Score</th></tr>
             </thead>
             <tbody>
               {liste.map((n) => (
-                <tr key={n.id} onClick={() => setAuswahl(n)} style={{ cursor: 'pointer', background: auswahl?.id === n.id ? 'var(--bg)' : undefined }}>
+                <tr key={n.id} style={{ background: auswahl?.id === n.id ? 'var(--bg)' : undefined }}>
                   <td className="lbl" style={{ whiteSpace: 'nowrap' }}>{n.zeit}</td>
                   <td><b>{n.ticker}</b></td>
                   <td>
-                    {n.titel}{' '}
+                    <button className="table-link" type="button" aria-pressed={auswahl?.id === n.id} onClick={() => setAuswahl(n)}>
+                      {n.titel}
+                    </button>{' '}
                     {n.test && <span className="pill hinweis">TEST</span>}
                     {n.unvollstaendig && <span className="pill hinweis" title="unvollständig, fehlt Zusammenfassung">⚠ unvollständig</span>}
                   </td>
