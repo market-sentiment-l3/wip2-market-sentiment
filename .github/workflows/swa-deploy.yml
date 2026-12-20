@@ -1,4 +1,4 @@
-# Veröffentlicht das Frontend auf der Azure Static Web App (stapp-marketsentiment).
+# Veröffentlicht Frontend und API (Ordner api, Azure Functions) auf der Azure Static Web App (stapp-marketsentiment).
 # - Push nach main:  Veröffentlichung unter der Azure-Adresse
 # - Pull Request:    eigene Vorschau-Umgebung, der Link erscheint als Kommentar im Pull Request
 # - Pull Request zu: Vorschau-Umgebung wird gelöscht (im Free-Tarif gibt es höchstens 3 gleichzeitig)
@@ -13,6 +13,7 @@ on:
     # Reine Doku-Änderungen brauchen keine der 3 Vorschau-Umgebungen
     paths:
       - 'frontend/**'
+      - 'api/**'
       - '.github/workflows/swa-deploy.yml'
 
 permissions:
@@ -24,7 +25,7 @@ concurrency:
 
 jobs:
   deploy:
-    name: Frontend bauen und deployen
+    name: Frontend und API bauen und deployen
     # Pull Requests aus Forks haben keinen Zugriff auf das Secret und werden übersprungen
     if: >-
       github.event_name == 'push' ||
@@ -45,6 +46,7 @@ jobs:
           repo_token: ${{ github.token }}
           action: upload
           app_location: frontend
+          api_location: api
           output_location: dist
 
   vorschau-loeschen:
