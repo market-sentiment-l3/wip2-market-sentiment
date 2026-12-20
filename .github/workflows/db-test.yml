@@ -1,0 +1,45 @@
+# Testet die Datenbankskripte in einem Wegwerf-SQL-Server. Azure wird dabei nicht verwendet.
+name: Datenbankskripte testen
+
+on:
+  push:
+    paths:
+      - 'db/**'
+      - '.github/workflows/db-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  db-test:
+    name: Datenbankskripte testen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: SQL Server starten
+        run: |
+          # Zufälliges Passwort, gilt nur für diesen Testlauf
+          SQLCMDPASSWORD="Aa1-$(openssl rand -hex 16)"
+          echo "::add-mask::$SQLCMDPASSWORD"
+          echo "SQLCMDPASSWORD=$SQLCMDPASSWORD" >> "$GITHUB_ENV"
+          docker run -d --name sql -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$SQLCMDPASSWORD" -e SQLCMDPASSWORD="$SQLCMDPASSWORD" \
+            -v "$PWD/db:/db:ro" mcr.microsoft.com/mssql/server:2022-latest
+          for i in $(seq 60); do
+            docker exec sql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b -Q "CREATE DATABASE test" > /dev/null 2>&1 && exit 0
+            sleep 1
+          done
+          docker logs sql | tail -30
+          exit 1
+      - name: Skripte zweimal ausfuehren, pruefen, erneut ausfuehren
+        run: |
+          sql() { docker exec sql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -d test -b -I -f 65001 "$@"; }
+          alle() { for f in db/[0-9]*.sql; do echo "$1: $f"; sql -i "/$f"; done; }
+          set -e
+          alle "Lauf 1"
+          alle "Lauf 2"
+          sql -i /db/tests/pruefung.sql
+          alle "Lauf 3 mit Daten"
+          sql -Q "IF (SELECT COUNT(*) FROM dbo.benutzer) <> 2 OR (SELECT COUNT(*) FROM dbo.nachricht) <> 4 OR (SELECT COUNT(*) FROM dbo.wertpapier) <> 5 THROW 50002, 'Daten wurden veraendert.', 1; PRINT 'OK     Daten nach Lauf 3 unveraendert';"
