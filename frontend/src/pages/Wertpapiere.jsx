@@ -17,7 +17,7 @@ export default function Wertpapiere() {
       <div className="grid cols">
         <Karte titel="Wertpapier suchen" tag="LF-02" className="span2">
           <input className="input" aria-label="Suche nach Ticker oder Name" placeholder="Ticker oder Name, z. B. SAP" value={suche} onChange={(e) => setSuche(e.target.value)} />
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex="0" role="region" aria-label="Suchergebnisse für Wertpapiere, horizontal scrollbar">
             <table>
               <thead><tr><th>Ticker</th><th>Name</th><th>Art</th><th>Markt</th><th /></tr></thead>
               <tbody>
