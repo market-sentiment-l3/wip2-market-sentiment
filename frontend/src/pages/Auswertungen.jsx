@@ -23,7 +23,7 @@ export default function Auswertungen() {
 
       <Karte>
         <div className="card-head"><h2>Gespeicherte Auswertungen</h2><span className="row"><span className="lbl">{auswertungen.length} von 50</span><span className="tag">LF-18</span></span></div>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex="0" role="region" aria-label="Gespeicherte Auswertungen, horizontal scrollbar">
           <table>
             <thead><tr><th /><th>Name</th><th>Wertpapier</th><th>Zeitraum</th><th className="num">Gesamt-Score</th></tr></thead>
             <tbody>
@@ -42,7 +42,7 @@ export default function Auswertungen() {
 
       {a && b && (
         <Karte titel={`Vergleich: ${a.name} ↔ ${b.name}`} tag="LF-18">
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex="0" role="region" aria-label="Vergleich der Auswertungen, horizontal scrollbar">
             <table>
               <thead><tr><th>Kennzahl</th><th className="num">{a.name}</th><th className="num">{b.name}</th><th className="num">Differenz</th></tr></thead>
               <tbody>
