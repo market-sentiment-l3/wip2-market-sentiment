@@ -23,23 +23,34 @@ test('/api/health?pruefen=datenbank ohne Einstellungen liefert 503 im Fehlerform
   try {
     const antwort = await mitFehlerbehandlung(health)(anfrage('health?pruefen=datenbank'), kontext);
     assert.equal(antwort.status, 503);
-    assert.equal(antwort.jsonBody.fehler.code, 'DATENBANK_NICHT_KONFIGURIERT');
+    assert.equal(antwort.jsonBody.code, 'DATENBANK_NICHT_KONFIGURIERT');
+    assert.equal(typeof antwort.jsonBody.fehler, 'string');
   } finally {
     if (gesichert.server) process.env.SQL_SERVER = gesichert.server;
     if (gesichert.db) process.env.SQL_DATABASE = gesichert.db;
   }
 });
 
-test('/api/methodik liefert die Werte der Seite Sentiment-Analyse', async () => {
-  const antwort = await mitFehlerbehandlung(methodik)(anfrage('methodik'), kontext);
-  assert.equal(antwort.status, 200);
-  const m = antwort.jsonBody;
-  assert.equal(m.bewertung.schritte.length, 6);
-  assert.deepEqual(m.bewertung.schwellen, { positiv: 0.05, negativ: -0.05 });
-  assert.equal(m.gewichtung.nachrichten + m.gewichtung.kurs, 1);
-  assert.equal(m.gewichtung.halbwertszeitTage, 7);
-  assert.equal(m.gewichtung.mindestanzahlNachrichten, 5);
-  assert.deepEqual(m.skala, { min: 0, neutral: 50, max: 100 });
-  assert.equal(m.kalibrierung.uebereinstimmungProzent, null);
-  assert.ok(Object.isFrozen(METHODIK));
+test('/api/methodik liefert die Werte für LF-26 auch ohne Datenbank', async () => {
+  const gesichert = process.env.SQL_SERVER;
+  delete process.env.SQL_SERVER;
+  try {
+    const antwort = await mitFehlerbehandlung(methodik)(anfrage('methodik'), kontext);
+    assert.equal(antwort.status, 200);
+    const m = antwort.jsonBody;
+    assert.deepEqual(m.quellen.map((q) => q.name), ['Finnhub', 'RSS', 'Alpha Vantage']);
+    assert.ok(m.quellen.every((q) => q.letzterImport === null));
+    assert.equal(m.verfahren.version, '1.0');
+    assert.equal(m.verfahren.schritte.length, 6);
+    assert.deepEqual(m.schwellen, { positiv: 0.05, negativ: -0.05 });
+    assert.equal(m.gewichtung.nachrichten + m.gewichtung.kurse, 1);
+    assert.equal(m.gewichtung.halbwertszeitTage, 7);
+    assert.equal(m.gewichtung.mindestanzahlNachrichten, 5);
+    assert.deepEqual(m.skala, { min: 0, neutral: 50, max: 100 });
+    assert.equal(m.kalibrierung.trefferquoteProzent, null);
+    assert.equal(m.lexikon.groesse, null);
+    assert.ok(Object.isFrozen(METHODIK));
+  } finally {
+    if (gesichert) process.env.SQL_SERVER = gesichert;
+  }
 });

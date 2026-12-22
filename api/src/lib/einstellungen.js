@@ -29,15 +29,13 @@ export function datenbankKonfiguration(env = process.env) {
   const art = wert(env, 'SQL_AUTH') ?? 'entra-lokal';
   const pflicht = PFLICHTFELDER[art];
   if (!pflicht) {
-    throw new ApiFehler(503, 'DATENBANK_NICHT_KONFIGURIERT', 'Die Datenbankverbindung ist nicht eingerichtet.', {
-      grund: `SQL_AUTH "${art}" ist unbekannt. Erlaubt: ${Object.keys(PFLICHTFELDER).join(', ')}.`,
-    });
+    throw new ApiFehler(503, 'DATENBANK_NICHT_KONFIGURIERT', 'Die Datenbankverbindung ist nicht eingerichtet.',
+      new Error(`SQL_AUTH "${art}" ist unbekannt. Erlaubt: ${Object.keys(PFLICHTFELDER).join(', ')}.`));
   }
   const fehlend = ['SQL_SERVER', 'SQL_DATABASE', ...pflicht].filter((n) => !wert(env, n));
   if (fehlend.length > 0) {
-    throw new ApiFehler(503, 'DATENBANK_NICHT_KONFIGURIERT', 'Die Datenbankverbindung ist nicht eingerichtet.', {
-      fehlendeEinstellungen: fehlend,
-    });
+    throw new ApiFehler(503, 'DATENBANK_NICHT_KONFIGURIERT', 'Die Datenbankverbindung ist nicht eingerichtet.',
+      new Error(`Es fehlen die Einstellungen ${fehlend.join(', ')}.`));
   }
 
   const authentication = {

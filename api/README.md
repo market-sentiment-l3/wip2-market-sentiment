@@ -9,22 +9,26 @@ App `stapp-marketsentiment` und sind unter `/api/...` derselben Adresse wie das 
 |---|---|
 | `GET /api/health` | `{ "status": "ok", "zeit": "…", "datenbank": "konfiguriert" }`. Fragt die Datenbank nicht an. |
 | `GET /api/health?pruefen=datenbank` | Zusätzlich `SELECT 1`. Weckt eine pausierte Datenbank auf, deshalb nur bei Bedarf. |
-| `GET /api/methodik` | Werte für die Seite Sentiment-Analyse: Schritte, Schwellen, Skala, Gewichtung, Kalibrierung (LF-11, LF-14) |
+| `GET /api/methodik` | Datenquellen und Analyseweg (LF-14, LF-26): Quellen mit letztem Import, Verfahren und Version, Schwellen, Skala, Gewichtung, Kalibrierung, Lexikongröße. Ohne Datenbank sind letzter Import und Lexikongröße `null`. |
 
 ## Fehlerformat
 
-Alle Endpunkte antworten bei Fehlern gleich, der HTTP-Status steht im Status der Antwort:
+Alle Endpunkte antworten bei Fehlern gleich (Pflichtenheft v0.4, Kap. 8). Der HTTP-Status steht im Status der Antwort:
 
 ```json
-{ "fehler": { "code": "DATENBANK_NICHT_ERREICHBAR", "meldung": "Die Datenbank ist gerade nicht erreichbar. …", "details": {} } }
+{ "fehler": "Die Datenbank startet gerade. Bitte in einer Minute erneut versuchen.", "code": "DATENBANK_NICHT_ERREICHBAR" }
 ```
 
+- `fehler`: deutscher Text, der so angezeigt werden kann
 - `code`: fester Wert in Großbuchstaben, darauf kann das Frontend reagieren
-- `meldung`: deutscher Text, der so angezeigt werden kann
-- `details`: optional, z. B. welches Feld ungültig ist
+- Status laut Pflichtenheft: 400, 401, 403, 404, 409 oder 503 (Datenbank startet). Unerwartete Fehler werden zu
+  `500 SERVERFEHLER`, die technische Ursache steht dann nur im Protokoll.
 
-Endpunkte werfen dafür `new ApiFehler(status, code, meldung, details)` (siehe `src/lib/fehler.js`). Unerwartete
-Fehler werden zu `500 SERVERFEHLER`. Die technische Ursache steht dann nur im Protokoll, nicht in der Antwort.
+Endpunkte werfen dafür `new ApiFehler(status, code, text)` (siehe `src/lib/fehler.js`).
+
+**Für die Import-Tickets:** `/api/methodik` sucht den letzten Import über `import_lauf.quelle`. Die Importe müssen
+dort genau `Finnhub`, `RSS` bzw. `Alpha Vantage` eintragen (siehe `QUELLEN` in `src/routen/methodik.js`). Die
+Bewertung soll `VERFAHREN_VERSION` aus derselben Datei als `verfahren_version` speichern.
 
 ## Lokal starten
 

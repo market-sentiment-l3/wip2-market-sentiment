@@ -11,10 +11,10 @@ test('ohne Server gilt die Datenbank als nicht konfiguriert', () => {
   assert.equal(datenbankKonfiguriert(basis), true);
 });
 
-test('fehlende Einstellungen ergeben 503 mit Namen, aber ohne Werte', () => {
+test('fehlende Einstellungen ergeben 503, die Namen stehen nur im Protokoll', () => {
   assert.throws(
     () => datenbankKonfiguration({ ...basis, SQL_AUTH: 'sql', SQL_USER: 'app_api' }),
-    (err) => err instanceof ApiFehler && err.status === 503 && err.details.fehlendeEinstellungen.join() === 'SQL_PASSWORD',
+    (err) => err instanceof ApiFehler && err.status === 503 && /SQL_PASSWORD/.test(err.cause.message),
   );
   assert.throws(() => datenbankKonfiguration({ ...basis, SQL_AUTH: 'quatsch' }), ApiFehler);
 });

@@ -10,9 +10,8 @@ const kontext = () => {
 test('fehlerAntwort hat das einheitliche Format', () => {
   assert.deepEqual(fehlerAntwort(404, 'NICHT_GEFUNDEN', 'Gibt es nicht'), {
     status: 404,
-    jsonBody: { fehler: { code: 'NICHT_GEFUNDEN', meldung: 'Gibt es nicht' } },
+    jsonBody: { fehler: 'Gibt es nicht', code: 'NICHT_GEFUNDEN' },
   });
-  assert.deepEqual(fehlerAntwort(400, 'UNGUELTIG', 'x', { feld: 'ticker' }).jsonBody.fehler.details, { feld: 'ticker' });
 });
 
 test('ApiFehler wird zur passenden Antwort', async () => {
@@ -21,7 +20,7 @@ test('ApiFehler wird zur passenden Antwort', async () => {
   });
   const antwort = await handler({}, kontext());
   assert.equal(antwort.status, 409);
-  assert.deepEqual(antwort.jsonBody, { fehler: { code: 'DOPPELT', meldung: 'Schon vorhanden' } });
+  assert.deepEqual(antwort.jsonBody, { fehler: 'Schon vorhanden', code: 'DOPPELT' });
 });
 
 test('Unerwarteter Fehler wird zu 500 ohne technische Details', async () => {
@@ -31,7 +30,7 @@ test('Unerwarteter Fehler wird zu 500 ohne technische Details', async () => {
   });
   const antwort = await handler({}, k);
   assert.equal(antwort.status, 500);
-  assert.equal(antwort.jsonBody.fehler.code, 'SERVERFEHLER');
+  assert.equal(antwort.jsonBody.code, 'SERVERFEHLER');
   assert.doesNotMatch(JSON.stringify(antwort), /geheim/);
   assert.equal(k.protokoll.length, 1, 'Ursache steht im Protokoll');
 });

@@ -25,7 +25,7 @@ export function holePool() {
     const config = datenbankKonfiguration();
     poolVersprechen = new ZuruecksetzenderPool(config).connect().catch((err) => {
       poolVersprechen = undefined; // nächster Aufruf versucht es neu
-      throw new ApiFehler(503, 'DATENBANK_NICHT_ERREICHBAR', 'Die Datenbank ist gerade nicht erreichbar. Bitte in einer Minute erneut versuchen.', undefined, err);
+      throw new ApiFehler(503, 'DATENBANK_NICHT_ERREICHBAR', 'Die Datenbank startet gerade. Bitte in einer Minute erneut versuchen.', err);
     });
   }
   return poolVersprechen;

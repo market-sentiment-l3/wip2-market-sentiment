@@ -59,3 +59,27 @@ test('Row-Level Security über mitBenutzer()', { skip: !aktiv && 'SQL_TEST=1 nic
     DELETE FROM dbo.beobachtung;
     DELETE FROM dbo.benutzer WHERE principal_id LIKE N'apitest-%';`);
 });
+
+test('/api/methodik liest letzten Import und Lexikongröße', { skip: !aktiv && 'SQL_TEST=1 nicht gesetzt' }, async () => {
+  const { anfrageOhneBenutzer, schliessePool } = await import('../src/lib/datenbank.js');
+  const { methodik } = await import('../src/routen/methodik.js');
+  after(schliessePool);
+
+  await (await anfrageOhneBenutzer()).query(`
+    DELETE FROM dbo.import_lauf WHERE quelle = N'Finnhub' AND gelesen = 4242;
+    DELETE FROM dbo.lexikon_eintrag WHERE herkunft = N'apitest';
+    INSERT INTO dbo.import_lauf (typ, quelle, start, ende, status, gelesen) VALUES
+      (N'nachrichten', N'Finnhub', '2026-12-01T07:05:00', '2026-12-01T07:06:00', N'erfolgreich', 4242),
+      (N'nachrichten', N'Finnhub', '2026-12-02T07:05:00', '2026-12-02T07:06:00', N'fehlerhaft', 4242);
+    INSERT INTO dbo.lexikon_eintrag (begriff, polaritaet, herkunft) VALUES (N'apitest-gut', 1, N'apitest'), (N'apitest-schlecht', -1, N'apitest');`);
+  try {
+    const antwort = await methodik({}, { warn: (...a) => assert.fail(String(a)) });
+    const finnhub = antwort.jsonBody.quellen.find((q) => q.name === 'Finnhub');
+    assert.equal(finnhub.letzterImport, '2026-12-01T07:06:00.000Z', 'fehlerhafte Läufe zählen nicht');
+    assert.ok(antwort.jsonBody.lexikon.groesse >= 2);
+  } finally {
+    await (await anfrageOhneBenutzer()).query(`
+      DELETE FROM dbo.import_lauf WHERE quelle = N'Finnhub' AND gelesen = 4242;
+      DELETE FROM dbo.lexikon_eintrag WHERE herkunft = N'apitest';`);
+  }
+});
