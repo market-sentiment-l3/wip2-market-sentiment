@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { kennzahlen } from '../data/beispieldaten.js';
+import { useFilter } from '../FilterContext.jsx';
 import { Link } from 'react-router-dom';
 import { CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Datenansicht } from '../components/Datenansicht.jsx';
@@ -8,13 +8,13 @@ import { Karte, Klasse, vorzeichen } from '../components/Bausteine.jsx';
 const FARBEN = { positiv: '#2E8B57', neutral: '#A7AFBD', negativ: '#C8473B' };
 
 export default function Dashboard() {
-  const [ticker, setTicker] = useState(kennzahlen.ticker);
+  const { ticker } = useFilter();
   const laden = useCallback(async () => {
     const quelle = await import('../data/demoQuelle.js');
     return quelle.dashboard(ticker);
   }, [ticker]);
   return (
-    <Datenansicht key={ticker} titel="Dashboard" laden={laden} ticker={ticker} onTickerChange={setTicker}
+    <Datenansicht key={ticker} titel="Dashboard" laden={ticker ? laden : null}
       text={({ kennzahlen: k }) => k.ticker + ' · ' + k.zeitraum}>
       {(daten) => <Inhalt {...daten} />}
     </Datenansicht>

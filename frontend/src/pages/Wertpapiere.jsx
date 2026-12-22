@@ -1,3 +1,4 @@
+import { useFilter } from '../FilterContext.jsx';
 import { useState } from 'react';
 import { Karte, Klasse, Seitenkopf, klasseVonScore } from '../components/Bausteine.jsx';
 import { wertpapiere } from '../data/beispieldaten.js';
@@ -6,21 +7,17 @@ const MAX = 20;
 
 export default function Wertpapiere() {
   const [suche, setSuche] = useState('');
-  // Die Beobachtungsliste liegt vorerst nur im Browser. Später speichert sie die API je Benutzer.
-  const [liste, setListe] = useState(wertpapiere.map((w) => w.ticker));
-
+  const { standard: { liste }, umschalten, speicherFehler } = useFilter();
   const treffer = wertpapiere.filter((w) => `${w.ticker} ${w.name}`.toLowerCase().includes(suche.toLowerCase()));
-  const umschalten = (ticker) =>
-    setListe((alt) => (alt.includes(ticker) ? alt.filter((t) => t !== ticker) : [...alt, ticker]));
-
   return (
     <>
       <Seitenkopf titel="Wertpapiere" text={`Wertpapiere suchen und die eigene Beobachtungsliste pflegen (max. ${MAX})`} />
 
+      {speicherFehler && <p role="alert">Beobachtungsliste nur in dieser Sitzung verfügbar.</p>}
       <div className="grid cols">
         <Karte titel="Wertpapier suchen" tag="LF-02" className="span2">
           <input className="input" aria-label="Suche nach Ticker oder Name" placeholder="Ticker oder Name, z. B. SAP" value={suche} onChange={(e) => setSuche(e.target.value)} />
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex="0" role="region" aria-label="Suchergebnisse für Wertpapiere, horizontal scrollbar">
             <table>
               <thead><tr><th>Ticker</th><th>Name</th><th>Art</th><th>Markt</th><th /></tr></thead>
               <tbody>
