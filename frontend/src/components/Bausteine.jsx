@@ -32,12 +32,12 @@ export function klasseVonScore(score) {
   return 'neutral';
 }
 
-export function Seitenkopf({ titel, text }) {
+export function Seitenkopf({ titel, text, demo = true }) {
   return (
     <div>
       <div className="page-head">
         <h1>{titel}</h1>
-        <span className="pill hinweis">Fiktive Beispieldaten</span>
+        {demo && <span className="pill hinweis">Fiktive Beispieldaten</span>}
       </div>
       {text && <p className="sub">{text}</p>}
     </div>

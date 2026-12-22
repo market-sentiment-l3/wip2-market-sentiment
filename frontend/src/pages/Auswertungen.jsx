@@ -1,6 +1,7 @@
+import { auswertungenLesen } from '../data/demoSpeicher.js';
 import { useState } from 'react';
 import { Karte, Seitenkopf, vorzeichen } from '../components/Bausteine.jsx';
-import { auswertungen } from '../data/beispieldaten.js';
+import { auswertungen as beispiele } from '../data/beispieldaten.js';
 
 const ZEILEN = [
   ['Gesamt-Score', 'score', 1],
@@ -12,6 +13,13 @@ const ZEILEN = [
 
 // LF-18: gespeicherte Auswertungen öffnen und zwei davon vergleichen.
 export default function Auswertungen() {
+  const [{ liste: auswertungen, fehler }] = useState(() => {
+    try {
+      return { liste: auswertungenLesen() };
+    } catch {
+      return { liste: beispiele, fehler: true };
+    }
+  });
   const [markiert, setMarkiert] = useState([2, 1]);
   const umschalten = (id) =>
     setMarkiert((alt) => (alt.includes(id) ? alt.filter((x) => x !== id) : [...alt, id].slice(-2)));
@@ -21,6 +29,7 @@ export default function Auswertungen() {
     <>
       <Seitenkopf titel="Auswertungen" text="Gespeicherte Momentaufnahmen öffnen und vergleichen" />
 
+      {fehler && <p className="error" role="alert">Eigene Testauswertungen konnten nicht geladen werden.</p>}
       <Karte>
         <div className="card-head"><h2>Gespeicherte Auswertungen</h2><span className="row"><span className="lbl">{auswertungen.length} von 50</span><span className="tag">LF-18</span></span></div>
         <div className="table-wrap" tabIndex="0" role="region" aria-label="Gespeicherte Auswertungen, horizontal scrollbar">
