@@ -1,0 +1,3 @@
+# Enthält lokale Schlüssel, nie committen. Vorlage: local.settings.example.json
+local.settings.json
+node_modules/
