@@ -1,4 +1,5 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { seiten } from '../routes.jsx';
 
 function Logo() {
@@ -12,14 +13,35 @@ function Logo() {
 
 // Rahmen für alle Seiten nach dem Login: Kopfzeile mit Navigation, darunter der Seiteninhalt.
 export default function Layout() {
+  const [navigationOffen, setNavigationOffen] = useState(false);
+  const location = useLocation();
+
+  useEffect(() => {
+    setNavigationOffen(false);
+  }, [location.pathname]);
+
   return (
     <>
       <header className="topbar">
         <Link to="/" className="brand"><Logo /> Market Sentiment</Link>
-        <nav className="topnav" aria-label="Hauptnavigation">
+        <button
+          className="nav-toggle"
+          type="button"
+          aria-expanded={navigationOffen}
+          aria-controls="hauptnavigation"
+          onClick={() => setNavigationOffen((offen) => !offen)}
+        >
+          <span aria-hidden="true">{navigationOffen ? '×' : '☰'}</span>
+          <span>{navigationOffen ? 'Schließen' : 'Menü'}</span>
+        </button>
+        <nav id="hauptnavigation" className={`topnav ${navigationOffen ? 'is-open' : ''}`} aria-label="Hauptnavigation">
           {seiten.map((s) => (
             <NavLink key={s.pfad} to={s.pfad} end={s.pfad === '/'}>{s.titel}</NavLink>
           ))}
+          <div className="mobile-account">
+            <span className="avatar" title="Angemeldeter Benutzer">MS</span>
+            <Link to="/login" className="btn">Abmelden</Link>
+          </div>
         </nav>
         <div className="topbar-right">
           <span className="avatar" title="Angemeldeter Benutzer">MS</span>
