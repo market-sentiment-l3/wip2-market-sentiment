@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { wertpapiere } from '../data/beispieldaten.js';
 
 // Filter für Wertpapierart, Wertpapier und Zeitraum (LF-17).
-// Die Auswahl wird vorerst nur lokal gehalten und noch nicht ausgewertet.
-export default function Filterleiste() {
+export default function Filterleiste({ ticker, onTickerChange }) {
   const [tage, setTage] = useState(30);
 
   return (
@@ -17,9 +16,9 @@ export default function Filterleiste() {
       </select>
 
       <label className="lbl" htmlFor="f-wp">Wertpapier</label>
-      <select id="f-wp" className="input">
+      <select id="f-wp" className="input" value={ticker} onChange={(e) => onTickerChange?.(e.target.value)}>
         {wertpapiere.map((w) => (
-          <option key={w.ticker}>{w.ticker} – {w.name}</option>
+          <option key={w.ticker} value={w.ticker}>{w.ticker} – {w.name}</option>
         ))}
       </select>
 

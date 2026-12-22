@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
+import { kennzahlen } from '../data/beispieldaten.js';
 import { Link } from 'react-router-dom';
 import { CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Datenansicht } from '../components/Datenansicht.jsx';
@@ -6,14 +7,14 @@ import { Karte, Klasse, vorzeichen } from '../components/Bausteine.jsx';
 
 const FARBEN = { positiv: '#2E8B57', neutral: '#A7AFBD', negativ: '#C8473B' };
 
-async function laden() {
-  const quelle = await import('../data/demoQuelle.js');
-  return quelle.dashboard();
-}
-
 export default function Dashboard() {
+  const [ticker, setTicker] = useState(kennzahlen.ticker);
+  const laden = useCallback(async () => {
+    const quelle = await import('../data/demoQuelle.js');
+    return quelle.dashboard(ticker);
+  }, [ticker]);
   return (
-    <Datenansicht titel="Dashboard" laden={laden}
+    <Datenansicht key={ticker} titel="Dashboard" laden={laden} ticker={ticker} onTickerChange={setTicker}
       text={({ kennzahlen: k }) => k.ticker + ' · ' + k.zeitraum}>
       {(daten) => <Inhalt {...daten} />}
     </Datenansicht>
@@ -131,6 +132,7 @@ function Inhalt({ kennzahlen: k, verlauf, wertpapiere, nachrichten, speichern })
         </Karte>
         <Karte className="span2">
           <div className="card-head"><h2>Nachrichtenanalyse</h2><Link to="/nachrichten">Alle Nachrichten →</Link></div>
+          {nachrichten.length === 0 && <p>Keine Demo-Nachrichten für {k.ticker} vorhanden.</p>}
           {nachrichten.slice(0, 5).map((n) => (
             <div key={n.id} className="row" style={{ flexWrap: 'nowrap', padding: '8px 0', borderBottom: '1px solid var(--line-soft)' }}>
               <Klasse klasse={n.klasse} />

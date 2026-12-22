@@ -1,4 +1,4 @@
-import { kennzahlen, auswertungen } from './beispieldaten.js';
+import { auswertungen } from './beispieldaten.js';
 
 const speicher = 'ms.demo.auswertungen.v1';
 
@@ -12,10 +12,9 @@ export function auswertungenLesen() {
   return [...eigeneLesen(), ...auswertungen];
 }
 
-export async function speichern() {
+export async function speichern(k) {
   const eigene = eigeneLesen();
   if (eigene.length + auswertungen.length >= 50) return 'Maximal 50 Auswertungen möglich.';
-  const k = kennzahlen;
   const snapshot = {
     id: crypto.randomUUID(), name: k.ticker + ' · Demo ' + (eigene.length + 1),
     ticker: k.ticker, zeitraum: k.zeitraum, score: k.gesamtScore, meldungen: k.meldungen,

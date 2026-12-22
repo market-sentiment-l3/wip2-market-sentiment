@@ -3,7 +3,7 @@ import { Seitenkopf } from './Bausteine.jsx';
 import Filterleiste from './Filterleiste.jsx';
 
 // MS-35 liefert später die Ladefunktionen für die ausgewählten Filter.
-export function Datenansicht({ titel, text, laden, children }) {
+export function Datenansicht({ titel, text, laden, ticker, onTickerChange, children }) {
   const [zustand, setZustand] = useState({});
 
   useEffect(() => {
@@ -26,7 +26,7 @@ export function Datenansicht({ titel, text, laden, children }) {
   return (
     <>
       <Seitenkopf titel={titel} text={daten && text(daten)} demo={daten?.demo === true} />
-      <Filterleiste />
+      <Filterleiste ticker={ticker} onTickerChange={onTickerChange} />
       {fehler ? (
         <div className="error row" role="alert">
           Daten konnten nicht geladen werden.

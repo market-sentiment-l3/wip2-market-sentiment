@@ -18,7 +18,12 @@ test('Demo bleibt gekennzeichnet und speichert höchstens 50 Momentaufnahmen', a
   assert.equal(quelle.demo, true);
   assert.equal(marktdaten().demo, true);
   const anzahl = auswertungenLesen().length;
-  for (let i = anzahl; i < 50; i++) await quelle.speichern();
+  await dashboard('SAP').speichern();
+  const [sap] = auswertungenLesen();
+  assert.equal(sap.ticker, 'SAP');
+  assert.match(sap.name, /^SAP /);
+  assert.equal(sap.score, 54);
+  for (let i = anzahl + 1; i < 50; i++) await quelle.speichern();
   assert.match(await quelle.speichern(), /Maximal 50/);
   const liste = auswertungenLesen();
   assert.equal(liste.length, 50);
