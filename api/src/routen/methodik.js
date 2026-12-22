@@ -3,7 +3,7 @@
 // Liefert Quellen mit letztem Import, Verfahren, Version, Schwellen, Gewichtung und Lexikongröße.
 // Die festen Werte beschreiben das Verfahren. Die Bewertungslogik soll dieselben Konstanten verwenden
 // (z. B. VERFAHREN_VERSION), damit Anzeige und Berechnung nicht auseinanderlaufen.
-import { anfrageOhneBenutzer } from '../lib/datenbank.js';
+import { ohneBenutzer } from '../lib/datenbank.js';
 import { datenbankKonfiguriert } from '../lib/einstellungen.js';
 
 // Erhöht sich, wenn Schwellen oder Dämpfung angepasst werden (Kap. 6.4, Kalibrierung).
@@ -57,13 +57,12 @@ export const METHODIK = Object.freeze({
 async function datenbankWerte(context) {
   if (!datenbankKonfiguriert()) return { importe: new Map(), lexikongroesse: null };
   try {
-    const anfrage = await anfrageOhneBenutzer();
-    const r = await anfrage.query(`
+    const r = await ohneBenutzer((anfrage) => anfrage().query(`
       SELECT quelle, MAX(ende) AS letzter_import
         FROM dbo.import_lauf
        WHERE status IN (N'erfolgreich', N'teilweise')
        GROUP BY quelle;
-      SELECT COUNT(*) AS anzahl FROM dbo.lexikon_eintrag;`);
+      SELECT COUNT(*) AS anzahl FROM dbo.lexikon_eintrag;`));
     const importe = new Map(r.recordsets[0].map((z) => [z.quelle, z.letzter_import]));
     return { importe, lexikongroesse: r.recordsets[1][0].anzahl };
   } catch (err) {

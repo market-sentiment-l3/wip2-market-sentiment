@@ -87,7 +87,10 @@ und führt dann die Abfragen auf derselben Verbindung aus. Jede Verbindung wird 
 zurückgesetzt. Ohne das bliebe die schreibgeschützte ID auf der Verbindung stehen, und die nächste Person bekäme den
 Fehler „The key has been set as read_only for this session“.
 
-Tabellen ohne Schutz (z. B. `benutzer`, `wertpapier`) gehen über `anfrageOhneBenutzer()`.
+Tabellen ohne Schutz (z. B. `benutzer`, `wertpapier`) gehen über `ohneBenutzer()`, genauso aufgebaut.
+
+Ist die Datenbank pausiert oder bricht die Verbindung ab, melden `mitBenutzer()` und `ohneBenutzer()` das als
+`503 DATENBANK_NICHT_ERREICHBAR`, auch wenn der Pool schon besteht. Andere Datenbankfehler werden zu 500.
 
 ### Datenbanktest lokal
 
