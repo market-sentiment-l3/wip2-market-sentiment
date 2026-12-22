@@ -14,6 +14,10 @@ npm run dev
 
 Danach läuft die Anwendung unter http://localhost:5173.
 
+## API starten
+
+Die API liegt im Ordner `api` (Azure Functions, Node.js 22). Start und Einstellungen: [api/README.md](api/README.md).
+
 ## Aufbau
 
 | Ordner | Inhalt |
@@ -21,13 +25,14 @@ Danach läuft die Anwendung unter http://localhost:5173.
 | `frontend/src/pages` | eine Datei je Seite (Dashboard, Nachrichten, …) |
 | `frontend/src/components` | wiederverwendbare Bausteine (Layout, Filterleiste, Karten) |
 | `frontend/src/data` | fiktive Beispieldaten, bis die API angebunden ist |
+| `api` | Azure Functions für `/api/...` |
 
 ## Deployment
 
-Der Workflow `.github/workflows/swa-deploy.yml` veröffentlicht das Frontend auf Azure Static Web Apps:
+Der Workflow `.github/workflows/swa-deploy.yml` veröffentlicht Frontend und API auf Azure Static Web Apps:
 
 - **Merge nach `main`:** Die Anwendung wird unter <https://ambitious-tree-0fbf6380f.8.azurestaticapps.net> aktualisiert.
-- **Pull Request mit Änderungen am Frontend:** Es entsteht eine Vorschau-Umgebung, der Link steht als Kommentar im Pull
+- **Pull Request mit Änderungen an Frontend oder API:** Es entsteht eine Vorschau-Umgebung, der Link steht als Kommentar im Pull
   Request. Im Free-Tarif gibt es höchstens 3 gleichzeitig. Beim Schließen des Pull Requests wird sie gelöscht.
 
 Das Deployment-Token liegt als GitHub-Secret `AZURE_STATIC_WEB_APPS_API_TOKEN`, nie im Code.

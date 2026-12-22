@@ -1,0 +1,18 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "AzureWebJobsStorage": "",
+    "SQL_SERVER": "",
+    "SQL_DATABASE": "",
+    "SQL_AUTH": "",
+    "SQL_USER": "",
+    "SQL_PASSWORD": "",
+    "SQL_CLIENT_ID": "",
+    "SQL_CLIENT_SECRET": "",
+    "SQL_TENANT_ID": ""
+  },
+  "Host": {
+    "CORS": "http://localhost:5173"
+  }
+}
