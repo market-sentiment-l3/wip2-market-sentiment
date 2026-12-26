@@ -1,0 +1,115 @@
+# API
+
+Azure Functions (JavaScript, Node.js 22, Programmiermodell v4). In Azure laufen sie als verwaltete API der Static Web
+App `stapp-marketsentiment` und sind unter `/api/...` derselben Adresse wie das Frontend erreichbar. Ticket MS-32.
+
+## Endpunkte
+
+| Methode und Pfad | Inhalt |
+|---|---|
+| `GET /api/health` | `{ "status": "ok", "zeit": "…", "datenbank": "konfiguriert" }`. Fragt die Datenbank nicht an. |
+| `GET /api/health?pruefen=datenbank` | Zusätzlich `SELECT 1`. Weckt eine pausierte Datenbank auf, deshalb nur bei Bedarf. |
+| `GET /api/methodik` | Datenquellen und Analyseweg (LF-14, LF-26): Quellen mit letztem Import, Verfahren und Version, Schwellen, Skala, Gewichtung, Kalibrierung, Lexikongröße. Ohne Datenbank sind letzter Import und Lexikongröße `null`. |
+
+## Fehlerformat
+
+Alle Endpunkte antworten bei Fehlern gleich (Pflichtenheft v0.4, Kap. 8). Der HTTP-Status steht im Status der Antwort:
+
+```json
+{ "fehler": "Die Datenbank startet gerade. Bitte in einer Minute erneut versuchen.", "code": "DATENBANK_NICHT_ERREICHBAR" }
+```
+
+- `fehler`: deutscher Text, der so angezeigt werden kann
+- `code`: fester Wert in Großbuchstaben, darauf kann das Frontend reagieren
+- Status laut Pflichtenheft: 400, 401, 403, 404, 409 oder 503 (Datenbank startet). Unerwartete Fehler werden zu
+  `500 SERVERFEHLER`, die technische Ursache steht dann nur im Protokoll.
+
+Endpunkte werfen dafür `new ApiFehler(status, code, text)` (siehe `src/lib/fehler.js`).
+
+**Für die Import-Tickets:** `/api/methodik` sucht den letzten Import über `import_lauf.quelle`. Die Importe müssen
+dort genau `Finnhub`, `RSS` bzw. `Alpha Vantage` eintragen (siehe `QUELLEN` in `src/routen/methodik.js`). Die
+Bewertung soll `VERFAHREN_VERSION` aus derselben Datei als `verfahren_version` speichern.
+
+## Lokal starten
+
+Voraussetzung: Node.js 22 und die [Azure Functions Core Tools 4](https://learn.microsoft.com/azure/azure-functions/functions-run-local)
+(`npm install -g azure-functions-core-tools@4`).
+
+```bash
+cd api
+npm install
+cp local.settings.example.json local.settings.json   # Windows: copy
+npm start
+```
+
+Danach antwortet <http://localhost:7071/api/health>. Läuft gleichzeitig das Frontend (`cd frontend && npm run dev`),
+leitet Vite alle Anfragen an `/api` dorthin weiter.
+
+Tests: `npm test`. Der Datenbanktest läuft nur mit `SQL_TEST=1` (siehe unten).
+
+## Datenbankverbindung
+
+Zugangsdaten stehen nie im Code. Die API liest sie aus Einstellungen:
+
+- **lokal** aus `api/local.settings.json` (steht in `.gitignore`)
+- **in Azure** aus den Umgebungsvariablen der Static Web App (Portal → `stapp-marketsentiment` → Einstellungen →
+  Umgebungsvariablen)
+
+| Einstellung | Bedeutung |
+|---|---|
+| `SQL_SERVER` | `sql-marketsentiment-l3.database.windows.net` |
+| `SQL_DATABASE` | `sqldb-marketsentiment` |
+| `SQL_AUTH` | `entra-lokal` (Standard, eigenes Konto über `az login`), `entra-app` oder `sql` |
+| `SQL_CLIENT_ID`, `SQL_CLIENT_SECRET`, `SQL_TENANT_ID` | nur bei `entra-app`: App-Registrierung in Entra ID |
+| `SQL_USER`, `SQL_PASSWORD` | nur bei `sql`: Datenbanknutzer mit Passwort |
+
+**Warum kein Key Vault?** Die verwaltete API einer Static Web App kann laut Microsoft weder eine Managed Identity
+noch Key-Vault-Verweise nutzen ([Vergleich](https://learn.microsoft.com/azure/static-web-apps/apis-functions)). Die
+Umgebungsvariablen der Static Web App sind verschlüsselt gespeichert und nur im Portal sichtbar. Für `entra-app`
+legt der Technical Lead eine App-Registrierung an und gibt ihr in der Datenbank Rechte
+(`CREATE USER [name] FROM EXTERNAL PROVIDER`). Das funktioniert auch mit der reinen Entra-Anmeldung am SQL Server.
+
+### Row-Level Security
+
+Für `beobachtung`, `einstellung` und `auswertung` immer `mitBenutzer()` verwenden:
+
+```js
+import { mitBenutzer, sql } from '../lib/datenbank.js';
+
+const liste = await mitBenutzer(benutzerId, async (anfrage) => {
+  const r = await anfrage().query('SELECT wertpapier_id FROM dbo.beobachtung');
+  return r.recordset;
+});
+```
+
+`mitBenutzer()` öffnet eine Transaktion, setzt darin die Benutzer-ID per `sp_set_session_context` (schreibgeschützt)
+und führt dann die Abfragen auf derselben Verbindung aus. Jede Verbindung wird beim Herausgeben aus dem Pool
+zurückgesetzt. Ohne das bliebe die schreibgeschützte ID auf der Verbindung stehen, und die nächste Person bekäme den
+Fehler „The key has been set as read_only for this session“.
+
+Tabellen ohne Schutz (z. B. `benutzer`, `wertpapier`) gehen über `ohneBenutzer()`, genauso aufgebaut.
+
+Ist die Datenbank pausiert oder bricht die Verbindung ab, melden `mitBenutzer()` und `ohneBenutzer()` das als
+`503 DATENBANK_NICHT_ERREICHBAR`, auch wenn der Pool schon besteht. Andere Datenbankfehler werden zu 500.
+
+### Datenbanktest lokal
+
+Mit Docker und den Skripten aus `db/`:
+
+```bash
+docker run -d --name sql -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD='Lokal_Test_123' -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest
+# Datenbank apitest anlegen und db/001…003 ausführen, siehe .github/workflows/api-test.yml
+SQL_TEST=1 SQL_SERVER=localhost SQL_DATABASE=apitest SQL_AUTH=sql SQL_USER=sa SQL_PASSWORD='Lokal_Test_123' \
+  SQL_TRUST_SERVER_CERTIFICATE=true npm test
+```
+
+Den Datenbanktest nie gegen Azure laufen lassen, er legt Testbenutzer an und löscht sie wieder.
+
+## Aufbau
+
+| Ordner | Inhalt |
+|---|---|
+| `src/functions` | Registrierung der Endpunkte (Pfad, Methode) |
+| `src/routen` | Logik der Endpunkte, ohne Azure-Laufzeit testbar |
+| `src/lib` | Fehlerformat, Einstellungen, Datenbank |
+| `test` | Tests mit `node --test` |

@@ -1,0 +1,65 @@
+# Testet die API (Ordner api). Azure wird dabei nicht verwendet.
+# Der Datenbanktest läuft gegen einen Wegwerf-SQL-Server mit den Skripten aus db/.
+name: API testen
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'api/**'
+      - 'db/**'
+      - '.github/workflows/api-test.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'api/**'
+      - 'db/**'
+      - '.github/workflows/api-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  api-test:
+    name: API testen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - name: SQL Server mit den Skripten aus db/ starten
+        id: sql
+        run: |
+          if ! ls ../db/[0-9]*.sql > /dev/null 2>&1; then
+            echo "Keine Skripte unter db/, Datenbanktest wird übersprungen."
+            exit 0
+          fi
+          # Zufälliges Passwort, gilt nur für diesen Testlauf
+          SQL_PASSWORD="Aa1-$(openssl rand -hex 16)"
+          echo "::add-mask::$SQL_PASSWORD"
+          echo "SQL_PASSWORD=$SQL_PASSWORD" >> "$GITHUB_ENV"
+          docker run -d --name sql -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$SQL_PASSWORD" -p 1433:1433 \
+            -v "$PWD/../db:/db:ro" mcr.microsoft.com/mssql/server:2022-latest
+          sql() { docker exec sql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P "$SQL_PASSWORD" -b "$@"; }
+          for i in $(seq 60); do sql -Q "CREATE DATABASE apitest" > /dev/null 2>&1 && break; sleep 1; done
+          for f in ../db/[0-9]*.sql; do sql -d apitest -I -f 65001 -i "/db/$(basename "$f")"; done
+          echo "aktiv=1" >> "$GITHUB_OUTPUT"
+      - name: Tests
+        env:
+          SQL_TEST: ${{ steps.sql.outputs.aktiv }}
+          SQL_SERVER: localhost
+          SQL_DATABASE: apitest
+          SQL_AUTH: sql
+          SQL_USER: sa
+          SQL_TRUST_SERVER_CERTIFICATE: 'true'
+        run: npm test
