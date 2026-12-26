@@ -511,7 +511,9 @@ Nachrichten. `positiv`, `neutral` und `negativ` sind Anteile von 0 bis 1. Alle W
 
 ### POST /api/auswertungen
 
-Das Frontend schickt nur die Auswahl. Die Kennzahlen berechnet die API neu. `name` hat 1 bis 100 Zeichen.
+Das Frontend schickt nur die Auswahl. Die Kennzahlen berechnet die API neu. Gab es seit der Anzeige einen Import,
+können sie vom Dashboard abweichen. Das Frontend zeigt deshalb nach dem Speichern die Werte aus der Antwort.
+`name` hat 1 bis 100 Zeichen.
 
 ```json
 { "name": "NVDA Dezember", "wertpapier": "NVDA", "von": "2026-11-03", "bis": "2026-12-02" }
