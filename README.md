@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Danach läuft die Anwendung unter http://localhost:5173.
+Danach läuft die Anwendung unter http://localhost:5173. Dort gilt immer eine Testperson als angemeldet.
 
 ## API starten
 
@@ -39,7 +39,7 @@ Das Deployment-Token liegt als GitHub-Secret `AZURE_STATIC_WEB_APPS_API_TOKEN`, 
 
 ## Stand
 
-Das Frontend zeigt aktuell **fiktive Beispieldaten**. Datenbank, Importe und Login folgen in eigenen Tickets (siehe Jira-Projekt MS).
+Das Frontend zeigt aktuell **fiktive Beispieldaten**. Die Anmeldung mit Microsoft beschreibt [docs/MS-33.md](docs/MS-33.md). Datenbank und Importe folgen in eigenen Tickets (siehe Jira-Projekt MS).
 
 ## Arbeitsweise
 

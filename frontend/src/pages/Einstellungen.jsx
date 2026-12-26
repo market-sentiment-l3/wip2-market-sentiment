@@ -1,3 +1,4 @@
+import { useBenutzer } from '../BenutzerContext.jsx';
 import { useFilter, zeitraeume } from '../FilterContext.jsx';
 import { useState } from 'react';
 import { Karte, Klasse, Seitenkopf } from '../components/Bausteine.jsx';
@@ -5,6 +6,7 @@ import { regeln } from '../data/beispieldaten.js';
 
 export default function Einstellungen() {
   const { standard, setStandard, beobachtet, speicherFehler } = useFilter();
+  const { name, profil } = useBenutzer();
   const [tage, setTage] = useState(standard.tage);
   const [ticker, setTicker] = useState(standard.ticker);
   const [gespeichert, setGespeichert] = useState(false);
@@ -44,7 +46,7 @@ export default function Einstellungen() {
         </Karte>
 
         <Karte titel="Konto">
-          <p style={{ fontSize: 14, lineHeight: 1.7 }}>Anmeldung über Microsoft Entra ID<br /><span className="lbl">Name und Rolle kommen nach dem Login aus der API.</span></p>
+          <p style={{ fontSize: 14, lineHeight: 1.7 }}>{name}{profil?.rolle === 'admin' && ' (Admin)'}<br /><span className="lbl">Angemeldet mit Microsoft</span></p>
         </Karte>
       </div>
     </>
