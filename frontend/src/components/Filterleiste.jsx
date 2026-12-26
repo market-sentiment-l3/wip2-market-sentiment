@@ -1,11 +1,15 @@
 import { useFilter, zeitraeume } from '../FilterContext.jsx';
 
+import { ApiStatus } from './Bausteine.jsx';
+
 export default function Filterleiste() {
-  const { art, setArt, ticker, setTicker, optionen, bereich, schnellwahl, datumSetzen, fehler } = useFilter();
+  const { liste, einstellungen, art, setArt, ticker, setTicker, optionen, bereich, schnellwahl, datumSetzen, fehler } = useFilter();
   const { tage, von, bis } = bereich;
 
   return (
     <div className="filterbar">
+      <ApiStatus anfrage={liste} />
+      <ApiStatus anfrage={einstellungen} />
       <label className="lbl" htmlFor="f-art">Art</label>
       <select id="f-art" value={art} onChange={(e) => setArt(e.target.value)} className="input">
         <option>Alle</option>

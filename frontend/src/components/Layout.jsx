@@ -1,6 +1,7 @@
 import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useBenutzer } from '../BenutzerContext.jsx';
+import { FilterProvider } from '../FilterContext.jsx';
 import { abmeldeAdresse } from '../lib/anmeldung.js';
 import { seiten } from '../routes.jsx';
 import Fehlergrenze from './Fehlergrenze.jsx';
@@ -84,13 +85,17 @@ export default function Layout() {
       </header>
       <main className="page">
         <Kontohinweis zustand={zustand} />
-        {zustand === 'gesperrt' ? <Gesperrt /> : (
+        {zustand === 'laedt' && <p role="status">Profil wird geladen …</p>}
+        {zustand === 'gesperrt' && <Gesperrt />}
+        {zustand === 'bereit' && (
+          <FilterProvider>
           // key: Beim Wechsel auf eine andere Seite verschwindet eine Fehlermeldung wieder.
           <Fehlergrenze key={location.pathname}>
             <Suspense fallback={<p role="status">Seite wird geladen …</p>}>
               <Outlet />
             </Suspense>
           </Fehlergrenze>
+          </FilterProvider>
         )}
         <p className="footnote">Keine Anlageempfehlung. Analyse der Nachrichtenstimmung zu Informationszwecken.</p>
       </main>

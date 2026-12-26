@@ -1,8 +1,8 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-import { wertpapiere } from './data/beispieldaten.js';
+import { createContext, useContext, useState } from 'react';
+import { useApi } from './useApi.js';
+import { listeAendern, speichern } from './api.js';
 
 const FilterContext = createContext(null);
-const schluessel = 'market-sentiment.filter.v1';
 export const zeitraeume = [7, 30, 90];
 
 export function useFilter() {
@@ -22,51 +22,40 @@ function zeitraum(tage) {
   return { tage, von: datum(start), bis };
 }
 
-function laden() {
-  let daten;
-  try {
-    daten = JSON.parse(localStorage.getItem(schluessel));
-  } catch {
-    // Ohne Browserspeicher bleiben die Filter in dieser Sitzung nutzbar.
-  }
-  const liste = wertpapiere.map((w) => w.ticker)
-    .filter((t) => !Array.isArray(daten?.liste) || daten.liste.includes(t));
-  const ticker = liste.includes(daten?.ticker) ? daten.ticker : liste[0] ?? '';
-  const tage = zeitraeume.includes(daten?.tage) ? daten.tage : 30;
-  return { liste, ticker, tage };
-}
-
 export function FilterProvider({ children }) {
-  const [standard, setStandard] = useState(laden);
-  const [speicherFehler, setSpeicherFehler] = useState(false);
+  const liste = useApi('beobachtungsliste');
+  const einstellungen = useApi('einstellungen');
+  const [aktion, setAktion] = useState({});
+  const standard = {
+    ticker: einstellungen.daten?.standard_wertpapier ?? '',
+    tage: einstellungen.daten?.standard_zeitraum_tage ?? 30,
+  };
   const [art, setzeArt] = useState('Alle');
-  const [wahl, setWahl] = useState(standard.ticker);
-  const [bereich, setBereich] = useState(() => zeitraum(standard.tage));
-  const beobachtet = wertpapiere.filter((w) => standard.liste.includes(w.ticker));
+  const [wahl, setWahl] = useState(null);
+  const [auswahl, setBereich] = useState(null);
+  const bereich = auswahl ?? zeitraum(standard.tage);
+  const beobachtet = (liste.daten ?? []).map(w => ({ ...w, art: w.typ }));
   const optionen = beobachtet.filter((w) => art === 'Alle' || w.art === art);
-  const ticker = optionen.some((w) => w.ticker === wahl) ? wahl : optionen[0]?.ticker ?? '';
+  const gewuenscht = wahl ?? standard.ticker;
+  const ticker = optionen.some((w) => w.ticker === gewuenscht) ? gewuenscht : optionen[0]?.ticker ?? '';
 
-  useEffect(() => {
+  async function aendern(arbeit, istListe) {
+    setAktion({ aktiv: true });
     try {
-      localStorage.setItem(schluessel, JSON.stringify(standard));
-      setSpeicherFehler(false);
-    } catch {
-      setSpeicherFehler(true);
+      await arbeit();
+      if (istListe) liste.neu();
+      einstellungen.neu();
+      setAktion({ gespeichert: !istListe });
+    } catch (error) {
+      setAktion({ fehler: error.message });
+      if (istListe) liste.neu();
     }
-  }, [standard]);
+  }
 
   function setArt(neu) {
     setzeArt(neu);
     const passend = beobachtet.filter((w) => neu === 'Alle' || w.art === neu);
     setWahl(passend.some((w) => w.ticker === ticker) ? ticker : passend[0]?.ticker ?? '');
-  }
-
-  function umschalten(t) {
-    const { liste } = standard;
-    const neu = liste.includes(t) ? liste.filter((x) => x !== t) : [...liste, t];
-    const ersatz = neu.includes(standard.ticker) ? standard.ticker : neu[0] ?? '';
-    setStandard({ ...standard, liste: neu, ticker: ersatz });
-    if (t === wahl) setWahl('');
   }
 
   const { von, bis } = bereich;
@@ -75,8 +64,10 @@ export function FilterProvider({ children }) {
 
   return (
     <FilterContext.Provider value={{
-      art, setArt, ticker, setTicker: setWahl, optionen, beobachtet, umschalten,
-      standard, setStandard, speicherFehler, bereich, fehler,
+      art, setArt, ticker, setTicker: setWahl, optionen, beobachtet, liste, einstellungen, aktion,
+      umschalten: (id, entfernen) => aendern(() => listeAendern(id, entfernen), true),
+      setStandard: (tage, id) => aendern(() => speichern(tage, id), false),
+      standard, bereich, fehler,
       schnellwahl: (tage) => setBereich(zeitraum(tage)),
       datumSetzen: (feld, wert) => setBereich({ ...bereich, tage: null, [feld]: wert }),
     }}>
