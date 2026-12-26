@@ -11,6 +11,15 @@ App `stapp-marketsentiment` und sind unter `/api/...` derselben Adresse wie das 
 | `GET /api/health?pruefen=datenbank` | Zusätzlich `SELECT 1`. Weckt eine pausierte Datenbank auf, deshalb nur bei Bedarf. |
 | `GET /api/methodik` | Datenquellen und Analyseweg (LF-14, LF-26): Quellen mit letztem Import, Verfahren und Version, Schwellen, Skala, Gewichtung, Kalibrierung, Lexikongröße. Ohne Datenbank sind letzter Import und Lexikongröße `null`. |
 
+## Zugriff nur nach Anmeldung
+
+In Azure ist `/api/*` nur für angemeldete Personen erreichbar, sonst antwortet die Static Web App mit 401, bevor die API
+gestartet wird. Das gilt auch für `/api/health?pruefen=datenbank`, so kann niemand von außen die Datenbank aufwecken. Die
+Regel steht in `frontend/public/staticwebapp.config.json` (MS-33). Zum Testen in Azure zuerst `/.auth/login/aad` öffnen und
+sich anmelden, dann den Endpunkt im selben Browser aufrufen. Lokal mit `npm start` gilt die Sperre nicht.
+
+Angemeldet ist jede Person mit einem Microsoft-Konto, nicht nur das Projektteam. Die Anmeldung über GitHub ist gesperrt.
+
 ## Fehlerformat
 
 Alle Endpunkte antworten bei Fehlern gleich (Pflichtenheft v0.4, Kap. 8). Der HTTP-Status steht im Status der Antwort:
