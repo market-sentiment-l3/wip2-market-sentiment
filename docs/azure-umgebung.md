@@ -1,6 +1,6 @@
 # Azure-Umgebung
 
-Stand: 19.12.2026 · Ticket MS-28 · Grundlage: Pflichtenheft v0.3, Kap. 3
+Stand: 22.12.2026 · Tickets MS-28, MS-80, MS-81 · Grundlage: Pflichtenheft v0.3, Kap. 3
 
 Dieses Dokument nennt nur Namen und Einstellungen. **Schlüssel, Token und Verbindungszeichenfolgen gehören nie ins
 Repository**, sondern in Key Vault, in die Anwendungseinstellungen oder in GitHub-Secrets (LN-05).
@@ -21,7 +21,7 @@ Alle Ressourcen liegen in der Ressourcengruppe `rg-marketsentiment`.
 | Host-Speicher der Function App | `stmarketsentimentl3` | Storage Account, Standard LRS | Sweden Central |
 
 Adresse der Anwendung: <https://ambitious-tree-0fbf6380f.8.azurestaticapps.net>
-(zeigt bis zum ersten Deployment nur die Standardseite von Azure).
+(wird bei jedem Merge in `main` aktualisiert).
 
 ## Zugänge
 
@@ -29,15 +29,34 @@ Adresse der Anwendung: <https://ambitious-tree-0fbf6380f.8.azurestaticapps.net>
 |---|---|---|
 | Azure-Abo und alle Ressourcen | Ewa (Technical Lead), Rolle Owner | [Azure-Portal](https://portal.azure.com) |
 | Datenbank | Ewa als Microsoft-Entra-Administrator | nur Anmeldung über Entra ID, kein SQL-Passwort |
+| Datenbank | Function App `func-ms-import` | Managed Identity, Datenbankrolle `rolle_import` (`db/004_rolle_import.sql`) |
+| Schlüssel im Key Vault lesen | Function App `func-ms-import` | Managed Identity, Rolle Key Vault Secrets User |
+| Import-Code veröffentlichen | GitHub Actions, nur Branch `main` | Identität `id-github-import-deploy` über OpenID Connect, Rolle Website Contributor nur auf `func-ms-import` |
 
 Wer Zugriff auf das Portal braucht, meldet sich beim Technical Lead.
 
 Noch nicht eingerichtet, folgt mit den jeweiligen Tickets:
 
-- Die SQL-Firewall hat keine Freigabe. Zugriffe von außen sind also gesperrt, auch für die Functions.
-- Die Function App hat noch keine Managed Identity für Key Vault und Datenbank.
+- Der Datenbankzugang für die API fehlt (MS-80). Er folgt, sobald `/api` nur noch angemeldet erreichbar ist (MS-33).
+- Die Schlüssel für Finnhub und Alpha Vantage liegen noch nicht im Key Vault, siehe `import/README.md`.
 - Der Datenbanknutzer `app_api` ist nicht angelegt. Ein Nutzer mit Passwort geht erst, wenn die reine
   Entra-Anmeldung am SQL Server ausgeschaltet wird.
+
+### SQL-Firewall
+
+Die Regel `AllowAllWindowsAzureIps` lässt Verbindungen aus Azure zu (Pflichtenheft Kap. 3.3). Das gilt für alle
+Azure-Dienste, auch für fremde. Der Schutz ist deshalb die Anmeldung über Entra ID. Für Wartungsarbeiten gibt der
+Technical Lead kurz die eigene IP-Adresse frei und löscht die Regel danach wieder.
+
+### Datenbankbenutzer der Function App
+
+Der Benutzer ist einmalig von Hand angelegt, weil er von der Identität in Azure abhängt. Wird die Function App neu
+erstellt, muss er gelöscht und neu angelegt werden:
+
+```sql
+CREATE USER [func-ms-import] FROM EXTERNAL PROVIDER;
+ALTER ROLE rolle_import ADD MEMBER [func-ms-import];
+```
 
 ## Abweichungen vom Pflichtenheft v0.3
 

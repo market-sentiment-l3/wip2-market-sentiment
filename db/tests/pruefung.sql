@@ -73,5 +73,18 @@ BEGIN
     SET @i += 1;
 END;
 
+-- 5. Rechte der Importe (MS-80)
+CREATE USER test_import WITHOUT LOGIN;
+ALTER ROLE rolle_import ADD MEMBER test_import;
+EXECUTE AS USER = N'test_import';
+SELECT @n = HAS_PERMS_BY_NAME(N'dbo.wertpapier', N'OBJECT', N'SELECT') + HAS_PERMS_BY_NAME(N'dbo.nachricht', N'OBJECT', N'INSERT')
+          + HAS_PERMS_BY_NAME(N'dbo.kurs', N'OBJECT', N'UPDATE') + HAS_PERMS_BY_NAME(N'dbo.import_lauf', N'OBJECT', N'INSERT');
+IF @n = 4 PRINT 'OK     Importe duerfen lesen und schreiben' ELSE BEGIN PRINT 'FEHLER Importen fehlen Rechte'; SET @fehler += 1; END;
+SELECT @n = HAS_PERMS_BY_NAME(N'dbo.benutzer', N'OBJECT', N'SELECT') + HAS_PERMS_BY_NAME(N'dbo.beobachtung', N'OBJECT', N'SELECT')
+          + HAS_PERMS_BY_NAME(N'dbo.einstellung', N'OBJECT', N'SELECT') + HAS_PERMS_BY_NAME(N'dbo.auswertung', N'OBJECT', N'SELECT')
+          + HAS_PERMS_BY_NAME(N'dbo.nachricht', N'OBJECT', N'DELETE') + HAS_PERMS_BY_NAME(N'dbo.wertpapier', N'OBJECT', N'UPDATE');
+IF @n = 0 PRINT 'OK     Importe sehen keine Benutzerdaten und loeschen nichts' ELSE BEGIN PRINT 'FEHLER Importe haben zu viele Rechte'; SET @fehler += 1; END;
+REVERT;
+
 IF @fehler > 0 THROW 50001, 'Mindestens eine Pruefung ist fehlgeschlagen.', 1;
 PRINT 'Alle Pruefungen bestanden.';

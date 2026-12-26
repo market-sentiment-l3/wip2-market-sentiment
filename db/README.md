@@ -7,6 +7,7 @@ Skripte für `sqldb-marketsentiment` (Azure SQL). Grundlage: Pflichtenheft v0.3,
 | `001_schema.sql` | 11 Tabellen mit Schlüsseln, Prüfregeln und Indizes |
 | `002_rls.sql` | Row-Level Security: Jede Person sieht nur ihre eigenen Daten |
 | `003_startwertpapiere.sql` | NVDA, MSFT, SAP, SPY, TSLA |
+| `004_rolle_import.sql` | Rolle `rolle_import`: Rechte der Import-Functions (MS-80) |
 | `tests/pruefung.sql` | Automatische Prüfung, läuft nie in Azure |
 
 ## Ausführen
@@ -14,7 +15,7 @@ Skripte für `sqldb-marketsentiment` (Azure SQL). Grundlage: Pflichtenheft v0.3,
 Der Technical Lead führt die Skripte in der Reihenfolge der Nummern in Azure aus. Alle lassen sich beliebig oft
 wiederholen, vorhandene Tabellen und Daten bleiben unverändert.
 
-**Änderungen:** Sobald ein Skript in Azure gelaufen ist, kommt jede Änderung in ein neues Skript (`004_…sql`). Eine
+**Änderungen:** Sobald ein Skript in Azure gelaufen ist, kommt jede Änderung in ein neues Skript mit der nächsten freien Nummer. Eine
 geänderte `001_schema.sql` hätte auf vorhandene Tabellen keine Wirkung.
 
 **Test:** Bei jeder Änderung unter `db/` führt GitHub alle Skripte in einem Wegwerf-SQL-Server mehrfach aus und prüft sie.
