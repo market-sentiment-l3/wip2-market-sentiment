@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { seiten } from '../routes.jsx';
+import Fehlergrenze from './Fehlergrenze.jsx';
 
 function Logo() {
   return (
@@ -49,7 +50,12 @@ export default function Layout() {
         </div>
       </header>
       <main className="page">
-        <Outlet />
+        {/* key: Beim Wechsel auf eine andere Seite verschwindet eine Fehlermeldung wieder. */}
+        <Fehlergrenze key={location.pathname}>
+          <Suspense fallback={<p role="status">Seite wird geladen …</p>}>
+            <Outlet />
+          </Suspense>
+        </Fehlergrenze>
         <p className="footnote">Keine Anlageempfehlung. Analyse der Nachrichtenstimmung zu Informationszwecken.</p>
       </main>
     </>
