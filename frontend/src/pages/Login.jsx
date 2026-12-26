@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom';
+import { anmeldeAdresse } from '../lib/anmeldung.js';
 
-// LF-01: Anmeldung über Microsoft Entra ID.
-// Der Knopf führt vorerst direkt zum Dashboard, der echte Login folgt mit Azure Static Web Apps.
+// LF-01: Anmeldung über Microsoft Entra ID. Den Ablauf übernimmt Azure Static Web Apps, danach öffnet sich das Dashboard.
 export default function Login() {
   return (
     <div className="login">
@@ -22,9 +21,9 @@ export default function Login() {
           <p className="lbl" style={{ fontSize: 14, lineHeight: 1.5 }}>
             Melde dich mit deinem Microsoft-Konto an, zum Beispiel mit deinem THM-Konto.
           </p>
-          <Link to="/" className="btn primary" style={{ textAlign: 'center', padding: 14 }}>
+          <a href={anmeldeAdresse()} className="btn primary" style={{ textAlign: 'center', padding: 14 }}>
             Mit Microsoft anmelden
-          </Link>
+          </a>
           <div className="notice">
             <b>Hinweis:</b> Keine Anlageempfehlung und keine Kursprognose. Die Anwendung dient nur der Information.
           </div>

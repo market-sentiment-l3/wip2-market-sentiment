@@ -9,14 +9,17 @@ App `stapp-marketsentiment` und sind unter `/api/...` derselben Adresse wie das 
 |---|---|
 | `GET /api/health` | `{ "status": "ok", "zeit": "…", "datenbank": "konfiguriert" }`. Fragt die Datenbank nicht an. |
 | `GET /api/health?pruefen=datenbank` | Zusätzlich `SELECT 1`. Weckt eine pausierte Datenbank auf, deshalb nur bei Bedarf. |
+| `GET /api/me` | Eigenes Profil (LF-01): `benutzer_id`, `anzeigename`, `rolle`, `erstellt_am`, `letzter_login_am`. Legt den Benutzer beim ersten Aufruf an. Gesperrtes Konto: 403 `KONTO_GESPERRT`. |
 | `GET /api/methodik` | Datenquellen und Analyseweg (LF-14, LF-26): Quellen mit letztem Import, Verfahren und Version, Schwellen, Skala, Gewichtung, Kalibrierung, Lexikongröße. Ohne Datenbank sind letzter Import und Lexikongröße `null`. |
 
 ## Zugriff nur nach Anmeldung
 
-In Azure ist `/api/*` nur für angemeldete Personen erreichbar, sonst antwortet die Static Web App mit 401, bevor die API
+In Azure ist `/api/*` nur für angemeldete Personen erreichbar, sonst leitet die Static Web App auf `/login` um, bevor die API
 gestartet wird. Das gilt auch für `/api/health?pruefen=datenbank`, so kann niemand von außen die Datenbank aufwecken. Die
 Regel steht in `frontend/public/staticwebapp.config.json` (MS-33). Zum Testen in Azure zuerst `/.auth/login/aad` öffnen und
 sich anmelden, dann den Endpunkt im selben Browser aufrufen. Lokal mit `npm start` gilt die Sperre nicht.
+
+Im Code liefert `leseAnmeldung(request)` aus `src/lib/anmeldung.js` die angemeldete Person oder wirft 401.
 
 Angemeldet ist jede Person mit einem Microsoft-Konto, nicht nur das Projektteam. Die Anmeldung über GitHub ist gesperrt.
 

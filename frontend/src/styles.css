@@ -36,9 +36,13 @@ h2 { font-size: 16px; font-weight: 600; }
 .topnav a { padding: 10px 12px; border-radius: 8px; color: #c9d3e3; text-decoration: none; font-size: 14px; }
 .topnav a:hover { background: #22325a; color: #fff; }
 .topnav a.active { background: #22325a; color: #fff; font-weight: 600; box-shadow: inset 0 -2px 0 #7db3ff; }
+.topnav a.btn, .topnav a.btn:hover { background: #fff; color: var(--ink); }
 .topbar-right { margin-left: auto; display: flex; gap: 14px; align-items: center; }
 .nav-toggle, .mobile-account { display: none; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+.avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; }
+
+.konto { display: flex; gap: 10px; align-items: center; min-width: 0; color: #c9d3e3; font-size: 14px; }
+.konto-name { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Seite */
 .page { max-width: 1360px; margin: 0 auto; padding: 28px 32px 48px; display: flex; flex-direction: column; gap: 20px; }
@@ -92,6 +96,12 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
 .login-inner { width: 100%; max-width: 980px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
 .login-inner > * { flex: 1 1 360px; }
 .login h1 { font-size: 44px; line-height: 1.15; }
+
+/* Neben Navigation und Name ist hier zu wenig Platz: Navigation in eine eigene Zeile */
+@media (min-width: 901px) and (max-width: 1440px) {
+  .topbar { padding-top: 12px; padding-bottom: 8px; row-gap: 8px; }
+  .topnav { order: 1; flex-basis: 100%; margin-left: -12px; }
+}
 
 @media (max-width: 900px) {
   h1 { font-size: 26px; line-height: 1.2; }
