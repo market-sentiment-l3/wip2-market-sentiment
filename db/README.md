@@ -45,3 +45,7 @@ Die Tabelle `benutzer` ist wie im Pflichtenheft nicht geschützt, weil die API s
 - Tabellen `alarm_regel` und `benachrichtigung` (Kann-Umfang, LF-23)
 - Datenbanknutzer für API und Importe
 - Einträge für das Lexikon
+
+## Testdaten
+
+Erfundene Nachrichten und Kurse zum Testen liegen in [`testdaten/`](testdaten/README.md) (MS-82).

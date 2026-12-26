@@ -25,7 +25,7 @@ jobs:
           SQLCMDPASSWORD="Aa1-$(openssl rand -hex 16)"
           echo "::add-mask::$SQLCMDPASSWORD"
           echo "SQLCMDPASSWORD=$SQLCMDPASSWORD" >> "$GITHUB_ENV"
-          docker run -d --name sql -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$SQLCMDPASSWORD" -e SQLCMDPASSWORD="$SQLCMDPASSWORD" \
+          docker run -d --name sql -p 127.0.0.1:1433:1433 -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD="$SQLCMDPASSWORD" -e SQLCMDPASSWORD="$SQLCMDPASSWORD" \
             -v "$PWD/db:/db:ro" mcr.microsoft.com/mssql/server:2022-latest
           for i in $(seq 60); do
             docker exec sql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b -Q "CREATE DATABASE test" > /dev/null 2>&1 && exit 0
@@ -43,3 +43,27 @@ jobs:
           sql -i /db/tests/pruefung.sql
           alle "Lauf 3 mit Daten"
           sql -Q "IF (SELECT COUNT(*) FROM dbo.benutzer) <> 2 OR (SELECT COUNT(*) FROM dbo.nachricht) <> 4 OR (SELECT COUNT(*) FROM dbo.wertpapier) <> 5 THROW 50002, 'Daten wurden veraendert.', 1; PRINT 'OK     Daten nach Lauf 3 unveraendert';"
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: db/testdaten/package-lock.json
+      - name: Testdaten laden, erneut laden und entfernen
+        working-directory: db/testdaten
+        env:
+          SQL_SERVER: localhost
+          SQL_DATABASE: testdaten
+          SQL_USER: sa
+        run: |
+          sql() { docker exec sql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -b -I -f 65001 "$@"; }
+          set -e
+          sql -Q "CREATE DATABASE testdaten"
+          for f in 001_schema 002_rls 003_startwertpapiere; do sql -d testdaten -i "/db/$f.sql"; done
+          npm ci
+          export SQL_PASSWORD="$SQLCMDPASSWORD"
+          npm test
+          echo "Skript laden.js wie in der Anleitung"
+          npm run laden
+          npm run laden | tee zweiter.txt
+          grep -q "Nachrichten: 0 neu" zweiter.txt && grep -q "Kurse: 0 neu" zweiter.txt
+          npm run entfernen
