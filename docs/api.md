@@ -49,7 +49,7 @@ Ein eigenes `GET /api/dashboard` gibt es nicht. Das Dashboard lädt `/api/sentim
 | Nachrichten | `/api/nachrichten`, `/api/nachrichten/{nachricht_id}` |
 | Marktdaten | `/api/kurse`, `/api/korrelation` (Kann) |
 | Sentiment-Analyse | `/api/methodik`, `/api/lexikon` |
-| Wertpapiere | `/api/wertpapiere`, `/api/beobachtungsliste`, `/api/rangliste` (Score), `/api/datenstatus` (Datenstand) |
+| Wertpapiere | `/api/wertpapiere`, `/api/beobachtungsliste`, `/api/rangliste` (Score und Datenstand) |
 | Auswertungen | `/api/auswertungen`, `/api/auswertungen/vergleich` |
 | Einstellungen | `/api/einstellungen`, `/api/beobachtungsliste`, `/api/alarme` (Kann) |
 
@@ -65,6 +65,8 @@ Ein eigenes `GET /api/dashboard` gibt es nicht. Das Dashboard lädt `/api/sentim
 - **Anteile:** 0 bis 1 (`0.46` bedeutet 46 %). Felder mit `_prozent` enthalten dagegen Prozentwerte (`1.36` bedeutet 1,36 %).
 - **Fehlende Werte:** Das Feld ist immer vorhanden und hat den Wert `null`. Leere Listen sind `[]`.
 - **Listen:** Kurze Listen kommen direkt als Array. Listen mit Seiten oder Zeitraum stehen in einem Objekt.
+- **Keine Ersatzdaten:** Fehlen Werte oder schlägt ein Aufruf fehl, zeigt das Frontend keine Beispieldaten an.
+- **Filterwechsel:** Kommt die Antwort zu einer alten Auswahl verspätet an, verwirft das Frontend sie.
 - **Anmeldung:** Alle Endpunkte sind nur angemeldet erreichbar (Umsetzung mit MS-33). Die Person ergibt sich immer aus
   der Anmeldung. Das Frontend schickt nie eine `benutzer_id`.
 
@@ -73,7 +75,7 @@ Ein eigenes `GET /api/dashboard` gibt es nicht. Das Dashboard lädt `/api/sentim
 | Parameter | Bedeutung |
 |---|---|
 | `wertpapier` | Ticker, zum Beispiel `NVDA`. Unbekannter Ticker: 404. |
-| `von`, `bis` | Zeitraum einschließlich beider Tage, Tage in UTC. Beide sind Pflicht. `von` darf nicht nach `bis` liegen, höchstens 365 Tage. Sonst 400. |
+| `von`, `bis` | Zeitraum einschließlich beider Tage, Tage in UTC. Beide sind Pflicht. `von` darf nicht nach `bis` liegen, höchstens 365 Tage einschließlich beider Grenzen. Sonst 400. |
 | `seite` | Seitennummer ab 1, Standard 1. Eine Seite hat 25 Einträge. Hinter der letzten Seite ist die Liste leer. |
 
 In Adressen zum Lesen steht der Ticker. Beim Speichern und Löschen wird die `wertpapier_id` verwendet.
@@ -247,7 +249,8 @@ Ohne gespeicherte Einstellungen kommen 30 Tage und das erste Wertpapier der Beob
 
 ### PUT /api/einstellungen
 
-Anfrage, beide Felder sind Pflicht:
+Anfrage, beide Felder sind Pflicht. `standard_wertpapier_id` darf `null` sein, zum Beispiel bei leerer Beobachtungsliste.
+Dann gilt das erste Wertpapier der Liste.
 
 ```json
 { "standard_zeitraum_tage": 7, "standard_wertpapier_id": 3 }
@@ -459,21 +462,21 @@ Für das Wertpapier wurde noch nie etwas gespeichert.
     "wertpapier_id": 1,
     "ticker": "NVDA",
     "nachrichten": { "status": "aktuell", "letzter_import": "2026-12-02T22:07:41Z", "letzte_nachricht": "2026-12-02T20:40:00Z" },
-    "kurse": { "status": "aktuell", "letzter_import": "2026-12-02T22:15:20Z", "letzter_handelstag": "2026-12-02" },
+    "kurse": { "status": "aktuell", "letzter_import": "2026-12-02T22:15:20Z", "letzter_handelstag": "2026-12-02", "erwarteter_handelstag": "2026-12-02" },
     "enthaelt_testdaten": false
   },
   {
     "wertpapier_id": 4,
     "ticker": "SPY",
     "nachrichten": { "status": "veraltet", "letzter_import": "2026-12-01T22:06:12Z", "letzte_nachricht": "2026-12-01T19:05:00Z" },
-    "kurse": { "status": "aktuell", "letzter_import": "2026-12-02T22:15:20Z", "letzter_handelstag": "2026-12-02" },
+    "kurse": { "status": "aktuell", "letzter_import": "2026-12-02T22:15:20Z", "letzter_handelstag": "2026-12-02", "erwarteter_handelstag": "2026-12-02" },
     "enthaelt_testdaten": false
   }
 ]
 ```
 
 Nachrichten sind veraltet, wenn der letzte erfolgreiche Import länger als 16 Stunden zurückliegt. Kurse sind veraltet, wenn
-der letzte erwartete Handelstag fehlt.
+`letzter_handelstag` vor `erwarteter_handelstag` liegt.
 
 ### GET /api/auswertungen
 
@@ -508,10 +511,24 @@ Das Frontend schickt nur die Auswahl. Die Kennzahlen berechnet die API neu. `bez
 { "bezeichnung": "NVDA Dezember", "wertpapier_id": 1, "von": "2026-11-03", "bis": "2026-12-02" }
 ```
 
-Antwort `201`:
+Antwort `201` mit den gespeicherten Werten:
 
 ```json
-{ "auswertung_id": 15 }
+{
+  "auswertung_id": 15,
+  "bezeichnung": "NVDA Dezember",
+  "wertpapier_id": 1,
+  "wertpapier": "NVDA",
+  "von": "2026-11-03",
+  "bis": "2026-12-02",
+  "score": { "gesamt": 63.4, "nachrichten": 65.1, "kurse": 56.8 },
+  "anzahl": 412,
+  "verteilung": { "positiv": 0.46, "neutral": 0.31, "negativ": 0.23 },
+  "trend": 4.2,
+  "gewichtung": { "nachrichten": 0.8, "kurse": 0.2, "halbwertszeit_tage": 7 },
+  "verfahren_version": "1.0",
+  "gespeichert_am": "2026-12-02T22:30:00Z"
+}
 ```
 
 Fehler: 400 bei ungültiger Eingabe, 404 bei unbekanntem Wertpapier, 409 `LIMIT_ERREICHT` ab der 51. Auswertung.
@@ -595,15 +612,16 @@ Fehler: 400, wenn es nicht genau zwei verschiedene IDs sind, 404, wenn eine davo
 ### GET /api/rangliste
 
 `?von=2026-11-03&bis=2026-12-02`. Alle Wertpapiere der eigenen Beobachtungsliste, höchster Score zuerst. Einträge ohne Score
-(`null`) stehen am Ende.
+(`null`) stehen am Ende. `datenstand` ist der schlechtere Status von Nachrichten und Kursen aus `/api/datenstatus`.
 
 ```json
 {
   "von": "2026-11-03",
   "bis": "2026-12-02",
+  "enthaelt_testdaten": false,
   "eintraege": [
-    { "wertpapier_id": 1, "wertpapier": "NVDA", "name": "NVIDIA Corp.", "typ": "Aktie", "score": 63.4, "wenig_daten": false },
-    { "wertpapier_id": 4, "wertpapier": "SPY", "name": "SPDR S&P 500 ETF", "typ": "ETF", "score": 51.0, "wenig_daten": false }
+    { "wertpapier_id": 1, "wertpapier": "NVDA", "name": "NVIDIA Corp.", "typ": "Aktie", "score": 63.4, "wenig_daten": false, "datenstand": "aktuell" },
+    { "wertpapier_id": 4, "wertpapier": "SPY", "name": "SPDR S&P 500 ETF", "typ": "ETF", "score": 51.0, "wenig_daten": false, "datenstand": "veraltet" }
   ]
 }
 ```
@@ -634,7 +652,7 @@ Diese Endpunkte werden nur gebaut, wenn die Muss-Anforderungen stabil laufen. Di
 `einordnung` ist `schwach`, `mittel` oder `stark`.
 
 ```json
-{ "wertpapier": "NVDA", "von": "2026-11-03", "bis": "2026-12-02", "r": 0.31, "anzahl_paare": 20, "einordnung": "mittel" }
+{ "wertpapier": "NVDA", "von": "2026-11-03", "bis": "2026-12-02", "r": 0.31, "anzahl_paare": 20, "einordnung": "mittel", "enthaelt_testdaten": false }
 ```
 
 ### /api/alarme
@@ -676,7 +694,7 @@ MS-44 (PR 7) sie noch verwendet. Beim Anbinden sind diese Umbenennungen nötig:
 |---|---|---|
 | `wertpapiere[].art` | `typ` | |
 | `wertpapiere[].score` | `/api/rangliste`, `score` | eigener Aufruf |
-| `wertpapiere[].datenstand` | `/api/datenstatus`, `nachrichten.status` | eigener Aufruf |
+| `wertpapiere[].datenstand` | `/api/rangliste`, `datenstand` | eigener Aufruf |
 | `kennzahlen.ticker` | `wertpapier` | |
 | `kennzahlen.zeitraum` (Text) | `von`, `bis` | Frontend formatiert |
 | `kennzahlen.gesamtScore` | `score.gesamt` | |
@@ -726,6 +744,8 @@ Diese Punkte legt das Pflichtenheft nicht oder anders fest:
 | `feld` und `gewicht` bei Treffern | Ohne sie lässt sich P nicht von Hand nachrechnen, weil die Überschrift doppelt zählt. |
 | `wertpapier_id` statt `id` bei Wertpapieren | Abbildung 7 schreibt `id`. Der lange Name ist überall gleich. |
 | `typ` nur bei `/api/wertpapiere` | Kap. 6.6 nennt `typ` für alle Lese-Endpunkte. Die Art grenzt aber nur die Auswahlliste ein, danach steht der Ticker fest. |
+| Antwort von `POST /api/auswertungen` | Abbildung 14 nennt nur `auswertung_id`. Mit allen Werten kann das Frontend sofort anzeigen, was gespeichert wurde. |
+| `standard_wertpapier_id: null` | Sonst ließe sich der Zeitraum bei leerer Beobachtungsliste nicht speichern. |
 | Status 500 | Für unerwartete Fehler, in Kap. 8 nicht genannt. |
 
 ## Offene Punkte
@@ -740,10 +760,22 @@ Diese Punkte legt das Pflichtenheft nicht oder anders fest:
 | 6 | `kurse`, `datenstatus`, `rangliste` und `lexikon` stehen in keinem Backend-Ticket. Vorschlag: in MS-35 aufnehmen | Natnael, Elisabeth |
 | 7 | Weiterleitung bei 401 für `/api/*` in MS-33 klären, siehe [Fehlerformat](#fehlerformat) | Natnael |
 
+## Gemeinsamer Test vor der Freigabe
+
+Vorschlag von Luisa (Entwurf vom 24.12.2026):
+
+1. Von NVDA auf SAP wechseln und sieben Tage wählen. Alle Aufrufe mit Zeitraum verwenden dieselbe Auswahl, eine
+   verspätete NVDA-Antwort wird verworfen.
+2. Score, Anzahl und Anteile im Dashboard mit der Antwort von `/api/sentiment` vergleichen.
+3. Auswertung speichern, Filter wechseln, Auswertung öffnen. Ticker, Zeitraum und Werte sind unverändert.
+4. Leere Liste, fehlenden Kurs, doppelten Eintrag und Datenbankstart einzeln prüfen. Es erscheinen keine erfundenen Werte.
+5. Mit einem zweiten Testkonto prüfen, dass fremde Auswertungen nicht geöffnet, gelöscht oder verglichen werden können.
+
 Änderungen an der Schnittstelle kommen per Pull Request in dieses Dokument, bevor sie umgesetzt werden.
 
 ## KI-Protokoll
 
 Claude (Anthropic) hat dieses Dokument auf Natnaels Auftrag aus dem Pflichtenheft v0.4, dem Datenbankschema in `db/`, dem Code
-in `api/` und den Beispieldaten im Frontend erstellt. Geprüft wurde, dass alle Beispiele gültiges JSON sind und die
+in `api/` und den Beispieldaten im Frontend erstellt.
+Luisas Entwurf vom 24.12.2026 wurde abgeglichen und in Teilen übernommen. Geprüft wurde, dass alle Beispiele gültiges JSON sind und die
 Rechenwerte zu den Formeln im Pflichtenheft passen.
