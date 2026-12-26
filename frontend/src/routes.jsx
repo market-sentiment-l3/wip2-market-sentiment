@@ -1,11 +1,15 @@
-import Dashboard from './pages/Dashboard.jsx';
-import Nachrichten from './pages/Nachrichten.jsx';
-import Marktdaten from './pages/Marktdaten.jsx';
-import Analyse from './pages/Analyse.jsx';
-import Wertpapiere from './pages/Wertpapiere.jsx';
-import Auswertungen from './pages/Auswertungen.jsx';
-import Einstellungen from './pages/Einstellungen.jsx';
-import Login from './pages/Login.jsx';
+import { lazy } from 'react';
+
+// Jede Seite wird erst beim Öffnen geladen, das verkürzt den ersten Aufruf.
+const Dashboard = lazy(() => import('./pages/Dashboard.jsx'));
+const Nachrichten = lazy(() => import('./pages/Nachrichten.jsx'));
+const Marktdaten = lazy(() => import('./pages/Marktdaten.jsx'));
+const Analyse = lazy(() => import('./pages/Analyse.jsx'));
+const Wertpapiere = lazy(() => import('./pages/Wertpapiere.jsx'));
+const Auswertungen = lazy(() => import('./pages/Auswertungen.jsx'));
+const Einstellungen = lazy(() => import('./pages/Einstellungen.jsx'));
+const Login = lazy(() => import('./pages/Login.jsx'));
+const NichtGefunden = lazy(() => import('./pages/NichtGefunden.jsx'));
 
 // Alle Seiten der Anwendung. Die Reihenfolge bestimmt die Navigation.
 export const seiten = [
@@ -19,3 +23,4 @@ export const seiten = [
 ];
 
 export const login = <Login />;
+export const nichtGefunden = <NichtGefunden />;
