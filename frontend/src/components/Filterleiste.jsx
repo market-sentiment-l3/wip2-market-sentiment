@@ -1,4 +1,4 @@
-import { Auswahl } from '../components/Bausteine.jsx';
+import { Auswahl } from './Bausteine.jsx';
 import { useFilter, zeitraeume } from '../FilterContext.jsx';
 
 export default function Filterleiste() {
@@ -31,9 +31,8 @@ export default function Filterleiste() {
       <span className="lbl">–</span>
       <input className="input" type="date" aria-label="Bis" value={bis} aria-invalid={!!fehler}
         onChange={(e) => datumSetzen('bis', e.target.value)} />
-      {fehler && <span role="alert" style={{ color: 'var(--neg-ink)' }}>{fehler}</span>}
+      {fehler && <span role="alert" className="neg">{fehler}</span>}
       <span className="lbl">Die Beispieldaten bleiben bis zur API-Anbindung unverändert.</span>
-      <span className="tag" style={{ marginLeft: 'auto' }}>LF-17</span>
     </div>
   );
 }

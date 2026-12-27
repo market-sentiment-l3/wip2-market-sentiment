@@ -4,8 +4,7 @@ import { useBenutzer } from '../BenutzerContext.jsx';
 import { abmeldeAdresse } from '../lib/anmeldung.js';
 import { seiten } from '../routes.jsx';
 import Fehlergrenze from './Fehlergrenze.jsx';
-
-import { Logo, Modus } from './Bausteine.jsx';
+import { Logo, Modus } from './Marke.jsx';
 
 // Angemeldete Person und Abmelden (LF-01). Steht in der Kopfzeile und auf kleinen Bildschirmen im Menü.
 function Konto() {

@@ -1,27 +1,4 @@
-import { useState } from 'react';
-
-export function Logo() {
-  return (
-    <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
-      <path d="M7 48V16L24 35 40 14V47L56 26" fill="none" stroke="var(--accent)" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" />
-      <circle cx="56" cy="12" r="5" fill="var(--vergleich)" />
-    </svg>
-  );
-}
-
-export function Modus() {
-  const [tag, setTag] = useState(document.documentElement.classList.contains('tagmodus'));
-  function wechseln() {
-    document.documentElement.classList.toggle('tagmodus', !tag);
-    setTag(!tag);
-    try {
-      localStorage.setItem('ms-modus', tag ? 'nacht' : 'tag');
-    } catch {
-      // Bei gesperrtem Speicher gilt die Wahl für die aktuelle Sitzung.
-    }
-  }
-  return <button className="btn modus" aria-pressed={tag} onClick={wechseln}>Tagmodus</button>;
-}
+// Kleine wiederverwendbare Bausteine für alle Seiten.
 
 export function Tabelle({ label, children }) {
   return <div className="table-wrap" tabIndex={0} role="region" aria-label={label}>{children}</div>;
@@ -31,7 +8,7 @@ export function Auswahl({ label, werte, aktiv, waehlen, format = String }) {
   return (
     <div className="segment" role="group" aria-label={label}>
       {werte.map(wert => (
-        <button key={wert} aria-pressed={wert === aktiv} className={wert === aktiv ? 'active' : ''} onClick={() => waehlen(wert)}>
+        <button type="button" key={wert} aria-pressed={wert === aktiv} className={wert === aktiv ? 'active' : ''} onClick={() => waehlen(wert)}>
           {format(wert)}
         </button>
       ))}
@@ -43,19 +20,28 @@ export function zahl(wert, stellen = 1) {
   return wert.toFixed(stellen).replace('.', ',');
 }
 
-// Kleine wiederverwendbare Bausteine für alle Seiten.
-
-export function Karte({ titel, tag, kann, className = '', children }) {
+export function Karte({ titel, tag, className = '', children }) {
   return (
     <section className={`card ${className}`}>
       {(titel || tag) && (
         <div className="card-head">
           {titel && <h2>{titel}</h2>}
-          {tag && <span className={`tag ${kann ? 'kann' : ''}`}>{tag}</span>}
+          {tag && <span className="tag">{tag}</span>}
         </div>
       )}
       {children}
     </section>
+  );
+}
+
+// Eine Kennzahl mit Beschriftung, z. B. in der Kachelreihe auf Dashboard und Marktdaten.
+export function Kennzahl({ label, wert, einheit, ton = '', children }) {
+  return (
+    <Karte>
+      <h2 className="lbl">{label}</h2>
+      {wert != null && <div className={`big ${ton}`}>{wert}{einheit && <span className="einheit"> {einheit}</span>}</div>}
+      {children}
+    </Karte>
   );
 }
 
