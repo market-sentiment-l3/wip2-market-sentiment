@@ -1,12 +1,13 @@
 import { anmeldeAdresse } from '../lib/anmeldung.js';
 
-// LF-01: Anmeldung über Microsoft Entra ID. Den Ablauf übernimmt Azure Static Web Apps, danach öffnet sich das Dashboard.
+import { Logo, Modus } from '../components/Bausteine.jsx';
+
 export default function Login() {
   return (
     <div className="login">
       <div className="login-inner">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-          <strong style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 22 }}>Market Sentiment</strong>
+          <div className="row"><Logo /><strong>Market Sentiment</strong><Modus /></div>
           <h1>Wie ist die Stimmung am Markt?</h1>
           <p style={{ fontSize: 17, lineHeight: 1.6, color: 'var(--muted)' }}>
             Market Sentiment wertet öffentliche Finanznachrichten aus und fasst die Stimmung zu Aktien, ETFs und
@@ -24,6 +25,7 @@ export default function Login() {
           <a href={anmeldeAdresse()} className="btn primary" style={{ textAlign: 'center', padding: 14 }}>
             Mit Microsoft anmelden
           </a>
+          <p className="lbl">Die Anwendung zeigt nach der Anmeldung derzeit Beispieldaten.</p>
           <div className="notice">
             <b>Hinweis:</b> Keine Anlageempfehlung und keine Kursprognose. Die Anwendung dient nur der Information.
           </div>

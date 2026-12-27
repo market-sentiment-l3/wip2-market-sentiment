@@ -1,7 +1,7 @@
 import { useBenutzer } from '../BenutzerContext.jsx';
 import { useFilter, zeitraeume } from '../FilterContext.jsx';
 import { useState } from 'react';
-import { Karte, Klasse, Seitenkopf } from '../components/Bausteine.jsx';
+import { Auswahl, Karte, Klasse, Seitenkopf } from '../components/Bausteine.jsx';
 import { regeln } from '../data/beispieldaten.js';
 
 export default function Einstellungen() {
@@ -16,13 +16,10 @@ export default function Einstellungen() {
       <Seitenkopf titel="Einstellungen" text="Voreinstellungen gelten ab dem nächsten Start in diesem Browser" />
 
       <div className="grid cols">
-        <Karte titel="Persönliche Voreinstellungen" tag="LF-03">
+        <Karte titel="Startwerte" tag="LF-03">
+          <p className="lbl">Speicherort: dieser Browser auf diesem Gerät.</p>
           <span className="lbl">Standard-Zeitraum</span>
-          <div className="segment" role="group" aria-label="Standard-Zeitraum" style={{ alignSelf: 'flex-start' }}>
-            {zeitraeume.map((t) => (
-              <button key={t} className={t === tage ? 'active' : ''} aria-pressed={t === tage} onClick={() => { setTage(t); setGespeichert(false); }}>{t} Tage</button>
-            ))}
-          </div>
+          <Auswahl label="Standard-Zeitraum" werte={zeitraeume} aktiv={tage} waehlen={t => { setTage(t); setGespeichert(false); }} format={t => `${t} Tage`} />
           <label className="lbl" htmlFor="stdwp">Standard-Wertpapier (aus Beobachtungsliste)</label>
           <select id="stdwp" className="input" value={ticker} disabled={!beobachtet.length}
             onChange={(e) => { setTicker(e.target.value); setGespeichert(false); }}>

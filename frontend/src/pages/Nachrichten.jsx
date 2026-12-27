@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import Filterleiste from '../components/Filterleiste.jsx';
-import { Karte, Klasse, Seitenkopf, vorzeichen } from '../components/Bausteine.jsx';
+import { Auswahl, Karte, Klasse, Seitenkopf, Tabelle, vorzeichen } from '../components/Bausteine.jsx';
 import { nachrichten } from '../data/beispieldaten.js';
 
 const KLASSEN = ['alle', 'positiv', 'neutral', 'negativ'];
@@ -10,6 +10,11 @@ export default function Nachrichten() {
   const [auswahl, setAuswahl] = useState(nachrichten[0]);
   const liste = nachrichten.filter((n) => filter === 'alle' || n.klasse === filter);
 
+  function filtern(klasse) {
+    setFilter(klasse);
+    if (klasse !== 'alle' && auswahl?.klasse !== klasse) setAuswahl(null);
+  }
+
   return (
     <>
       <Seitenkopf titel="Nachrichten" text="Bewertete Nachrichten mit Klasse und Score · Klick öffnet die Detailansicht" />
@@ -18,14 +23,23 @@ export default function Nachrichten() {
       <Karte>
         <div className="row">
           <span className="lbl">Klasse</span>
-          <div className="segment" role="group" aria-label="Filter nach Klasse">
-            {KLASSEN.map((k) => (
-              <button key={k} className={k === filter ? 'active' : ''} aria-pressed={k === filter} onClick={() => setFilter(k)}>{k}</button>
-            ))}
-          </div>
+          <Auswahl label="Filter nach Klasse" werte={KLASSEN} aktiv={filter} waehlen={filtern} />
           <span className="tag" style={{ marginLeft: 'auto' }}>Soll · LF-27 · LF-12</span>
         </div>
-        <div className="table-wrap" tabIndex="0" role="region" aria-label="Nachrichtenliste, horizontal scrollbar">
+        <div className="nachrichten-karten">
+          {liste.map(n => (
+            <article key={n.id} className="box">
+              <div className="lbl">{n.zeit} · {n.ticker} · {n.quelle}</div>
+              <button className="table-link" aria-pressed={auswahl === n} onClick={() => setAuswahl(n)}>{n.titel}</button>
+              <div className="row">
+                <Klasse klasse={n.klasse} /> {vorzeichen(n.wert)}
+                {n.test && <span className="pill hinweis">TEST</span>}
+                {n.unvollstaendig && <span className="pill hinweis">⚠ unvollständig</span>}
+              </div>
+            </article>
+          ))}
+        </div>
+        <Tabelle label="Nachrichtenliste">
           <table>
             <thead>
               <tr><th>Zeitpunkt</th><th>Ticker</th><th>Überschrift</th><th>Quelle</th><th>Klasse</th><th className="num">Score</th></tr>
@@ -49,7 +63,7 @@ export default function Nachrichten() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Tabelle>
         <span className="lbl">{liste.length} Nachrichten · Blättern folgt mit der API (25 je Seite)</span>
       </Karte>
 

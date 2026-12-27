@@ -1,6 +1,6 @@
 import { useFilter } from '../FilterContext.jsx';
 import { useState } from 'react';
-import { Karte, Klasse, Seitenkopf, klasseVonScore } from '../components/Bausteine.jsx';
+import { Karte, Klasse, Seitenkopf, Tabelle, klasseVonScore } from '../components/Bausteine.jsx';
 import { wertpapiere } from '../data/beispieldaten.js';
 
 const MAX = 20;
@@ -17,7 +17,7 @@ export default function Wertpapiere() {
       <div className="grid cols">
         <Karte titel="Wertpapier suchen" tag="LF-02" className="span2">
           <input className="input" aria-label="Suche nach Ticker oder Name" placeholder="Ticker oder Name, z. B. SAP" value={suche} onChange={(e) => setSuche(e.target.value)} />
-          <div className="table-wrap" tabIndex="0" role="region" aria-label="Suchergebnisse für Wertpapiere, horizontal scrollbar">
+          <Tabelle label="Suchergebnisse für Wertpapiere">
             <table>
               <thead><tr><th>Ticker</th><th>Name</th><th>Art</th><th>Markt</th><th /></tr></thead>
               <tbody>
@@ -25,7 +25,10 @@ export default function Wertpapiere() {
                   <tr key={w.ticker}>
                     <td><b>{w.ticker}</b></td><td>{w.name}</td><td>{w.art}</td><td className="lbl">{w.markt}</td>
                     <td className="num">
-                      <button className={`btn ${liste.includes(w.ticker) ? '' : 'primary'}`} onClick={() => umschalten(w.ticker)}>
+                      <button className={`btn ${liste.includes(w.ticker) ? '' : 'primary'}`}
+                        disabled={!liste.includes(w.ticker) && liste.length >= MAX}
+                        aria-label={`${w.ticker} ${liste.includes(w.ticker) ? 'entfernen' : 'hinzufügen'}`}
+                        onClick={() => umschalten(w.ticker)}>
                         {liste.includes(w.ticker) ? 'Entfernen' : '+ Hinzufügen'}
                       </button>
                     </td>
@@ -33,11 +36,13 @@ export default function Wertpapiere() {
                 ))}
               </tbody>
             </table>
-          </div>
+          </Tabelle>
         </Karte>
 
         <Karte>
-          <div className="card-head"><h2>Meine Beobachtungsliste</h2><span className="lbl">{liste.length} von {MAX}</span></div>
+          <div className="card-head"><h2>Meine Beobachtungsliste</h2><span role="status" className="lbl">{liste.length} von {MAX}</span></div>
+          {!liste.length && <p>Deine Beobachtungsliste ist leer.</p>}
+          {liste.length >= MAX && <p>Die Liste ist voll. Entferne zuerst ein Wertpapier.</p>}
           {wertpapiere.filter((w) => liste.includes(w.ticker)).map((w) => (
             <div key={w.ticker} className="box row between" style={{ padding: '10px 12px' }}>
               <span><b>{w.ticker}</b> <span className="lbl">{w.art}</span></span>

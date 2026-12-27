@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Karte, Klasse, Seitenkopf } from '../components/Bausteine.jsx';
+import { Karte, Klasse, Seitenkopf, Tabelle } from '../components/Bausteine.jsx';
 import { lexikon } from '../data/beispieldaten.js';
 
 export default function Analyse() {
@@ -18,6 +18,7 @@ export default function Analyse() {
             <li>Mit Lexikon vergleichen: +1 positiv, −1 negativ</li>
             <li>Verneinung in den 3 Wörtern davor dreht das Vorzeichen</li>
             <li>s = (P − N) / (P + N + 2)</li>
+            <li>Beispiel mit P = 2 und N = 1 ergibt 1 / 5 = 0,20.</li>
             <li>positiv &gt; 0,05 · negativ &lt; −0,05 · sonst neutral</li>
           </ol>
         </Karte>
@@ -45,7 +46,7 @@ export default function Analyse() {
             <span className="tag">Soll · LF-26/27</span>
           </div>
         </div>
-        <div className="table-wrap" tabIndex="0" role="region" aria-label="Lexikon, horizontal scrollbar">
+        <Tabelle label="Lexikon">
           <table>
             <thead><tr><th>Begriff</th><th>Polarität</th><th>Herkunft</th></tr></thead>
             <tbody>
@@ -58,7 +59,7 @@ export default function Analyse() {
               ))}
             </tbody>
           </table>
-        </div>
+        </Tabelle>
         <span className="lbl">{treffer.length} von {lexikon.length} Beispieleinträgen · Quelle: Loughran-McDonald Master Dictionary</span>
       </Karte>
     </>

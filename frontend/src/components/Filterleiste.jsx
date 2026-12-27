@@ -1,3 +1,4 @@
+import { Auswahl } from '../components/Bausteine.jsx';
 import { useFilter, zeitraeume } from '../FilterContext.jsx';
 
 export default function Filterleiste() {
@@ -23,13 +24,7 @@ export default function Filterleiste() {
         ))}
       </select>
 
-      <div className="segment" role="group" aria-label="Zeitraum">
-        {zeitraeume.map((t) => (
-          <button key={t} className={t === tage ? 'active' : ''} aria-pressed={t === tage} onClick={() => schnellwahl(t)}>
-            {t} T
-          </button>
-        ))}
-      </div>
+      <Auswahl label="Zeitraum" werte={zeitraeume} aktiv={tage} waehlen={schnellwahl} format={t => `${t} T`} />
 
       <input className="input" type="date" aria-label="Von" value={von} aria-invalid={!!fehler}
         onChange={(e) => datumSetzen('von', e.target.value)} />

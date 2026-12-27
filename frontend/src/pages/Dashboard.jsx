@@ -1,10 +1,10 @@
 import { Link } from 'react-router-dom';
 import { CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import Filterleiste from '../components/Filterleiste.jsx';
-import { Karte, Klasse, Seitenkopf, vorzeichen } from '../components/Bausteine.jsx';
+import { Karte, Klasse, Seitenkopf, vorzeichen, klasseVonScore } from '../components/Bausteine.jsx';
 import { kennzahlen, nachrichten, verlauf, wertpapiere } from '../data/beispieldaten.js';
 
-const FARBEN = { positiv: '#2E8B57', neutral: '#A7AFBD', negativ: '#C8473B' };
+const FARBEN = { positiv: 'var(--pos)', neutral: 'var(--neu)', negativ: 'var(--neg)' };
 
 export default function Dashboard() {
   const k = kennzahlen;
@@ -12,7 +12,7 @@ export default function Dashboard() {
 
   return (
     <>
-      <Seitenkopf titel="Dashboard" text={`${k.ticker} · ${k.zeitraum}`} />
+      <Seitenkopf titel="Dashboard" text={`${k.ticker} · ${k.zeitraum} · Stand ${k.stand}`} />
       <Filterleiste />
 
       <div className="row">
@@ -29,8 +29,7 @@ export default function Dashboard() {
           <div className="scale"><span style={{ left: `${k.gesamtScore}%` }} /></div>
           <p className="lbl" style={{ fontSize: 12, lineHeight: 1.5 }}>
             0 = negativ · 50 = neutral · 100 = positiv<br />
-            Nachrichten 80 % · Kurse 20 % · Halbwertszeit 7 Tage<br />
-            Stand {k.stand}
+            Nachrichten 80 % · Kurse 20 % · Halbwertszeit 7 Tage
           </p>
         </Karte>
         <Karte>
@@ -53,7 +52,7 @@ export default function Dashboard() {
         </Karte>
         <Karte>
           <div className="card-head"><span className="lbl">Stimmungstrend</span><span className="tag">LF-15/16</span></div>
-          <div className="big" style={{ color: 'var(--pos-ink)' }}>
+          <div className="big" style={{ color: k.trend < 0 ? 'var(--neg-ink)' : 'var(--pos-ink)' }}>
             {k.trend >= 0 ? '↑' : '↓'} {vorzeichen(k.trend, 1)}<span style={{ fontSize: 18, fontWeight: 500 }}> Pkt.</span>
           </div>
           <p className="lbl">Gesamt-Score Ende minus Anfang des Zeitraums</p>
@@ -64,15 +63,15 @@ export default function Dashboard() {
         <Karte titel="Sentiment-Verlauf" tag="LF-16" className="span2">
           <ResponsiveContainer width="100%" height={260}>
             <LineChart data={verlauf} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-              <CartesianGrid stroke="#EEF1F5" vertical={false} />
+              <CartesianGrid stroke="var(--line)" vertical={false} />
               <XAxis dataKey="tag" tick={{ fontSize: 12 }} />
               <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} />
-              <ReferenceLine y={50} stroke="#D9DEE7" strokeDasharray="4 4" />
+              <ReferenceLine y={50} stroke="var(--line)" strokeDasharray="4 4" />
               <Tooltip />
               <Legend />
-              <Line type="monotone" dataKey="gesamt" name="Gesamt" stroke="#1F5FA8" strokeWidth={3} dot={false} />
-              <Line type="monotone" dataKey="nachrichten" name="Nachrichten" stroke="#E08A2E" strokeWidth={2} dot={false} />
-              <Line type="monotone" dataKey="kurse" name="Kurse" stroke="#9FB0CC" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="gesamt" name="Gesamt" stroke="var(--accent)" strokeWidth={3} dot={false} />
+              <Line type="monotone" dataKey="nachrichten" name="Nachrichten" strokeDasharray="2 4" stroke="var(--warn-ink)" strokeWidth={2} dot={false} />
+              <Line type="monotone" dataKey="kurse" name="Kurse" strokeDasharray="8 4" stroke="var(--vergleich)" strokeWidth={2} dot={false} />
             </LineChart>
           </ResponsiveContainer>
         </Karte>
@@ -97,7 +96,7 @@ export default function Dashboard() {
             <div key={w.ticker} style={{ display: 'grid', gridTemplateColumns: '56px 1fr 40px', gap: 10, alignItems: 'center', fontSize: 14 }}>
               <b>{w.ticker}</b>
               <span style={{ background: 'var(--line-soft)', borderRadius: 6, height: 14 }}>
-                <span style={{ display: 'block', height: 14, borderRadius: 6, width: `${w.score}%`, background: w.score < 45 ? 'var(--neg)' : 'var(--accent)' }} />
+                <span style={{ display: 'block', height: 14, borderRadius: 6, width: `${w.score}%`, background: FARBEN[klasseVonScore(w.score)] }} />
               </span>
               <span style={{ textAlign: 'right' }}>{w.score}</span>
             </div>
