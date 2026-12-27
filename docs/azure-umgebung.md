@@ -1,6 +1,6 @@
 # Azure-Umgebung
 
-Stand: 22.12.2026 · Tickets MS-28, MS-80, MS-81 · Grundlage: Pflichtenheft v0.3, Kap. 3
+Stand: 27.12.2026 · Tickets MS-28, MS-80, MS-81 · Grundlage: Pflichtenheft v0.3, Kap. 3
 
 Dieses Dokument nennt nur Namen und Einstellungen. **Schlüssel, Token und Verbindungszeichenfolgen gehören nie ins
 Repository**, sondern in Key Vault, in die Anwendungseinstellungen oder in GitHub-Secrets (LN-05).
@@ -30,6 +30,7 @@ Adresse der Anwendung: <https://ambitious-tree-0fbf6380f.8.azurestaticapps.net>
 | Azure-Abo und alle Ressourcen | Ewa (Technical Lead), Rolle Owner | [Azure-Portal](https://portal.azure.com) |
 | Datenbank | Ewa als Microsoft-Entra-Administrator | nur Anmeldung über Entra ID, kein SQL-Passwort |
 | Datenbank | Function App `func-ms-import` | Managed Identity, Datenbankrolle `rolle_import` (`db/004_rolle_import.sql`) |
+| Datenbank | API der Static Web App | App-Registrierung `app-marketsentiment-api`, Datenbankrolle `rolle_api` (`db/005_rolle_api.sql`), Geheimnis gültig bis 31.03.2027 |
 | Schlüssel im Key Vault lesen | Function App `func-ms-import` | Managed Identity, Rolle Key Vault Secrets User |
 | Import-Code veröffentlichen | GitHub Actions, nur Branch `main` | Identität `id-github-import-deploy` über OpenID Connect, Rolle Website Contributor nur auf `func-ms-import` |
 
@@ -37,8 +38,6 @@ Wer Zugriff auf das Portal braucht, meldet sich beim Technical Lead.
 
 Noch nicht eingerichtet, folgt mit den jeweiligen Tickets:
 
-- Der Datenbankzugang für die API ist vorbereitet, aber noch nicht eingetragen (MS-80), siehe
-  [Datenbankbenutzer der API](#datenbankbenutzer-der-api).
 - Die Schlüssel für Finnhub und Alpha Vantage liegen noch nicht im Key Vault, siehe `import/README.md`.
 
 ### SQL-Firewall
