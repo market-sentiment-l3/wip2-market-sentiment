@@ -8,6 +8,7 @@ Skripte für `sqldb-marketsentiment` (Azure SQL). Grundlage: Pflichtenheft v0.3,
 | `002_rls.sql` | Row-Level Security: Jede Person sieht nur ihre eigenen Daten |
 | `003_startwertpapiere.sql` | NVDA, MSFT, SAP, SPY, TSLA |
 | `004_rolle_import.sql` | Rolle `rolle_import`: Rechte der Import-Functions (MS-80) |
+| `005_rolle_api.sql` | Rolle `rolle_api`: Rechte der API (MS-80) |
 | `tests/pruefung.sql` | Automatische Prüfung, läuft nie in Azure |
 
 ## Ausführen
@@ -44,5 +45,4 @@ Die Tabelle `benutzer` ist wie im Pflichtenheft nicht geschützt, weil die API s
 
 - Sicht `v_datenstatus` (LF-10)
 - Tabellen `alarm_regel` und `benachrichtigung` (Kann-Umfang, LF-23)
-- Datenbanknutzer für API und Importe
 - Einträge für das Lexikon

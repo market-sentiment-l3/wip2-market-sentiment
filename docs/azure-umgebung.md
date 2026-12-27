@@ -37,10 +37,9 @@ Wer Zugriff auf das Portal braucht, meldet sich beim Technical Lead.
 
 Noch nicht eingerichtet, folgt mit den jeweiligen Tickets:
 
-- Der Datenbankzugang für die API fehlt (MS-80). Er folgt, sobald `/api` nur noch angemeldet erreichbar ist (MS-33).
+- Der Datenbankzugang für die API ist vorbereitet, aber noch nicht eingetragen (MS-80), siehe
+  [Datenbankbenutzer der API](#datenbankbenutzer-der-api).
 - Die Schlüssel für Finnhub und Alpha Vantage liegen noch nicht im Key Vault, siehe `import/README.md`.
-- Der Datenbanknutzer `app_api` ist nicht angelegt. Ein Nutzer mit Passwort geht erst, wenn die reine
-  Entra-Anmeldung am SQL Server ausgeschaltet wird.
 
 ### SQL-Firewall
 
@@ -57,6 +56,39 @@ erstellt, muss er gelöscht und neu angelegt werden:
 CREATE USER [func-ms-import] FROM EXTERNAL PROVIDER;
 ALTER ROLE rolle_import ADD MEMBER [func-ms-import];
 ```
+
+### Datenbankbenutzer der API
+
+Die verwaltete API einer Static Web App kann keine Managed Identity nutzen
+([Vergleich](https://learn.microsoft.com/azure/static-web-apps/apis-functions)). Sie meldet sich deshalb mit der
+App-Registrierung `app-marketsentiment-api` und einem Geheimnis an. Die Rechte stehen in `db/005_rolle_api.sql`.
+
+Einmalig durch den Technical Lead, in Git Bash nach `az login`:
+
+```bash
+APP=$(az ad app create --display-name app-marketsentiment-api --sign-in-audience AzureADMyOrg --query appId -o tsv | tr -d '\r')
+az ad sp create --id "$APP" -o none
+```
+
+Danach in der Datenbank, nach `005_rolle_api.sql`:
+
+```sql
+CREATE USER [app-marketsentiment-api] FROM EXTERNAL PROVIDER;
+ALTER ROLE rolle_api ADD MEMBER [app-marketsentiment-api];
+```
+
+Zum Schluss das Geheimnis erzeugen und direkt in die Static Web App eintragen. Es wird nicht angezeigt:
+
+```bash
+APP=$(az ad app list --display-name app-marketsentiment-api --query "[0].appId" -o tsv | tr -d '\r')
+SECRET=$(az ad app credential reset --id "$APP" --end-date 2027-03-31 --query password -o tsv 2>/dev/null | tr -d '\r')
+az staticwebapp appsettings set -n stapp-marketsentiment -g rg-marketsentiment -o none --setting-names \
+  SQL_AUTH=entra-app SQL_SERVER=sql-marketsentiment-l3.database.windows.net SQL_DATABASE=sqldb-marketsentiment \
+  SQL_TENANT_ID="$(az account show --query tenantId -o tsv | tr -d '\r')" SQL_CLIENT_ID="$APP" SQL_CLIENT_SECRET="$SECRET"
+unset SECRET
+```
+
+Läuft das Geheimnis ab oder wird es bekannt, nur den letzten Block wiederholen. Das alte Geheimnis wird dabei ungültig.
 
 ## Abweichungen vom Pflichtenheft v0.3
 
