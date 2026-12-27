@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CartesianGrid, Cell, Legend, Line, LineChart, Pie, PieChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { FARBEN, Klassenring, Verlaufsdiagramm } from '../components/Diagramme.jsx';
+import { useFilter } from '../FilterContext.jsx';
 import { Datenansicht, Testhinweis } from '../components/Datenansicht.jsx';
 import { ApiStatus, Karte, Klasse, klasseVonScore, vorzeichen } from '../components/Bausteine.jsx';
 import { datum, prozent, speichern, zeit } from '../lib/dashboard.js';
 import { useApi } from '../useApi.js';
-
-const FARBEN = { positiv: 'var(--pos)', neutral: 'var(--neu)', negativ: 'var(--neg)' };
 
 export default function Dashboard() {
   return (
@@ -17,6 +16,11 @@ export default function Dashboard() {
 }
 
 function Inhalt({ pfade }) {
+  const { ticker, setTicker, setArt, beobachtet, optionen } = useFilter();
+  function waehlen(symbol) {
+    if (!optionen.some(w => w.ticker === symbol)) setArt('Alle');
+    setTicker(symbol);
+  }
   const score = useApi(pfade.sentiment);
   const news = useApi(pfade.nachrichten);
   const rang = useApi(pfade.rangliste);
@@ -26,18 +30,21 @@ function Inhalt({ pfade }) {
       <ApiStatus anfrage={score} />
       {score.daten && <Kennzahlen k={score.daten} />}
       <div className="grid cols">
-        <Karte titel="Sentiment nach Wertpapier" tag="Soll · LF-19">
+        <Karte titel="Sentiment nach Wertpapier" tag="Optional">
           <ApiStatus anfrage={rang} />
           <Testhinweis daten={rang.daten} />
           {rang.daten?.eintraege.length === 0 && <p>Keine beobachteten Wertpapiere.</p>}
           {rang.daten?.eintraege.map(w => (
-            <div key={w.ticker} className="row">
-              <b>{w.ticker}</b>
-              <span style={{ flex: 1, background: 'var(--line-soft)', borderRadius: 6 }}>
-                {w.score != null && <span style={{ display: 'block', height: 14, borderRadius: 6,
-                  width: w.score + '%', background: FARBEN[klasseVonScore(w.score)] }} />}
-              </span>
-              <span>{w.score ?? '–'}</span>
+            <div key={w.ticker}>
+              <button type="button" className="rang" style={{ width: '100%' }}
+                aria-pressed={ticker === w.ticker} onClick={() => waehlen(w.ticker)}
+                disabled={!beobachtet.some(e => e.ticker === w.ticker)}>
+                <b>{w.ticker}</b>
+                <span className="rang-balken">
+                  {w.score != null && <span style={{ width: w.score + '%', background: FARBEN[klasseVonScore(w.score)] }} />}
+                </span>
+                <span>{w.score ?? '–'}</span>
+              </button>
               {w.wenig_daten && w.score != null && <span className="lbl">Wenige Daten</span>}
               {w.datenstand === 'veraltet' && <span className="pill hinweis">Veraltet</span>}
             </div>
@@ -62,7 +69,7 @@ function Inhalt({ pfade }) {
           ))}
         </Karte>
       </div>
-      <Karte titel="Datenquellen & Analyseweg" tag="Soll · LF-26">
+      <Karte titel="Datenquellen & Analyseweg" tag="Optional">
         <ApiStatus anfrage={methodik} />
         {methodik.daten && <>
           <p>{methodik.daten.verfahren.name} · Version {methodik.daten.verfahren.version} · {methodik.daten.lexikon.quelle}</p>
@@ -119,7 +126,7 @@ function Kennzahlen({ k }) {
       {k.score.gesamt == null ? <p role="status">Keine Daten im Zeitraum</p> : <>
         <div className="grid kpis">
           <Karte>
-            <div className="card-head"><span className="lbl">Gesamt-Sentiment</span><span className="tag">LF-13/14</span></div>
+            <div className="card-head"><span className="lbl">Gesamt-Sentiment</span></div>
             <div className="big" style={{ color: k.wenig_daten ? 'var(--muted)' : undefined }}>{k.score.gesamt} / 100</div>
             {k.wenig_daten && <span className="pill hinweis">Weniger als fünf Meldungen</span>}
             <div className="scale"><span style={{ left: k.score.gesamt + '%' }} /></div>
@@ -152,33 +159,11 @@ function Kennzahlen({ k }) {
           </Karte>
         </div>
         <div className="grid cols">
-          <Karte titel="Sentiment-Verlauf" tag="LF-16" className="span2">
-            {!verlauf.length ? <p>Keine Tageswerte verfügbar.</p> : <ResponsiveContainer width="100%" height={260}>
-              <LineChart data={verlauf} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-                <CartesianGrid stroke="#EEF1F5" vertical={false} />
-                <XAxis dataKey="tag" tickFormatter={datum} tick={{ fontSize: 12 }} />
-                <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} />
-                <ReferenceLine y={50} stroke="#D9DEE7" strokeDasharray="4 4" />
-                <Tooltip />
-                <Legend />
-                <Line type="monotone" dataKey="gesamt" name="Gesamt" stroke="#1F5FA8" strokeWidth={3} dot={verlauf.length === 1} />
-                <Line type="monotone" dataKey="nachrichten" name="Nachrichten" stroke="#E08A2E" strokeWidth={2} dot={verlauf.length === 1} />
-                <Line type="monotone" dataKey="kurse" name="Kurse" stroke="#9FB0CC" strokeWidth={2} dot={verlauf.length === 1} />
-              </LineChart>
-            </ResponsiveContainer>}
+          <Karte titel="Sentiment-Verlauf" className="span2">
+            {!verlauf.length ? <p>Keine Tageswerte verfügbar.</p> : <Verlaufsdiagramm daten={verlauf} />}
           </Karte>
-          <Karte titel="Nachrichten-Stimmung" tag="LF-16">
-            <ResponsiveContainer width="100%" height={200}>
-              <PieChart>
-                <Pie data={ring} dataKey="value" nameKey="name" innerRadius={55} outerRadius={85} startAngle={90} endAngle={-270}>
-                  {ring.map((r) => <Cell key={r.name} fill={FARBEN[r.name]} />)}
-                </Pie>
-                <Tooltip />
-              </PieChart>
-            </ResponsiveContainer>
-            <div className="row">
-              {ring.map((r) => <span key={r.name}><Klasse klasse={r.name} /> {r.value}</span>)}
-            </div>
+          <Karte titel="Nachrichten-Stimmung">
+            <Klassenring anzahl={k.anzahl_je_klasse} />
           </Karte>
         </div>
       </>}

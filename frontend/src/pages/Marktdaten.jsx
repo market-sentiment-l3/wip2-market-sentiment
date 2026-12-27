@@ -1,7 +1,7 @@
-import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Kursdiagramm, Tagesbalken } from '../components/Diagramme.jsx';
 import { Datenansicht, Testhinweis } from '../components/Datenansicht.jsx';
 import { ApiStatus, Karte, Klasse, vorzeichen } from '../components/Bausteine.jsx';
-import { datum, zeit } from '../lib/dashboard.js';
+import { zeit } from '../lib/dashboard.js';
 import { useApi } from '../useApi.js';
 
 export default function Marktdaten() {
@@ -30,32 +30,12 @@ function Inhalt({ pfad }) {
         <Karte><span className="lbl">Datenstand</span><div><Klasse klasse={datenstand === 'aktuell' ? 'positiv' : 'negativ'}>{datenstand}</Klasse></div><span className="lbl">Letzter Import {zeit(daten.aktualitaet.letzter_import)}</span></Karte>
       </div>
 
-      <Karte titel="Kursverlauf" tag="LF-06">
-        <ResponsiveContainer width="100%" height={260}>
-          <LineChart data={kursverlauf} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-            <CartesianGrid stroke="#EEF1F5" vertical={false} />
-            <XAxis dataKey="tag" tickFormatter={datum} tick={{ fontSize: 12 }} />
-            <YAxis domain={['dataMin - 2', 'dataMax + 2']} tick={{ fontSize: 12 }} />
-            <Tooltip />
-            <Line type="monotone" dataKey="schlusskurs" name={'Schlusskurs in ' + daten.waehrung} stroke="#1F5FA8" strokeWidth={3} dot={kursverlauf.length === 1} />
-          </LineChart>
-        </ResponsiveContainer>
+      <Karte titel="Kursverlauf">
+        <Kursdiagramm daten={kursverlauf} feld="schlusskurs" name={'Schlusskurs in ' + daten.waehrung} />
       </Karte>
-
-      <Karte titel="Tagesveränderung in %" tag="Soll · LF-15">
-        <ResponsiveContainer width="100%" height={180}>
-          <BarChart data={kursverlauf} margin={{ top: 8, right: 8, left: -20, bottom: 0 }}>
-            <XAxis dataKey="tag" tickFormatter={datum} tick={{ fontSize: 12 }} />
-            <YAxis tick={{ fontSize: 12 }} />
-            <ReferenceLine y={0} stroke="#D9DEE7" />
-            <Tooltip />
-            <Bar dataKey="aenderung" name="Änderung %">
-              {kursverlauf.map((k) => <Cell key={k.tag} fill={k.aenderung >= 0 ? 'var(--pos)' : 'var(--neg)'} />)}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
+      <Karte titel="Tagesveränderung in %" tag="Optional">
+        <Tagesbalken daten={kursverlauf} />
       </Karte>
-
     </>
   );
 }
