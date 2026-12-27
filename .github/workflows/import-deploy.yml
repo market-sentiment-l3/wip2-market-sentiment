@@ -1,0 +1,68 @@
+# Testet den Import-Code und veröffentlicht ihn nach einem Merge in main auf der Function App (func-ms-import).
+# Die Anmeldung an Azure läuft über OpenID Connect. Es ist kein Passwort gespeichert, die Secrets enthalten nur IDs.
+name: Importe deployen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'import/**'
+      - '.github/workflows/import-deploy.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'import/**'
+      - '.github/workflows/import-deploy.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Importe testen
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: import
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: import/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  deploy:
+    name: Importe veröffentlichen
+    needs: test
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency: import-deploy
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: npm ci --omit=dev
+        working-directory: import
+      - uses: Azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_IMPORT_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - uses: Azure/functions-action@v1
+        with:
+          app-name: func-ms-import
+          package: import
+          respect-funcignore: 'true'
