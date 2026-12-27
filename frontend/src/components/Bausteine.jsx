@@ -1,16 +1,47 @@
 // Kleine wiederverwendbare Bausteine für alle Seiten.
 
-export function Karte({ titel, tag, kann, className = '', children }) {
+export function Tabelle({ label, children }) {
+  return <div className="table-wrap" tabIndex={0} role="region" aria-label={label}>{children}</div>;
+}
+
+export function Auswahl({ label, werte, aktiv, waehlen, format = String }) {
+  return (
+    <div className="segment" role="group" aria-label={label}>
+      {werte.map(wert => (
+        <button type="button" key={wert} aria-pressed={wert === aktiv} className={wert === aktiv ? 'active' : ''} onClick={() => waehlen(wert)}>
+          {format(wert)}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function zahl(wert, stellen = 1) {
+  return wert.toFixed(stellen).replace('.', ',');
+}
+
+export function Karte({ titel, tag, className = '', children }) {
   return (
     <section className={`card ${className}`}>
       {(titel || tag) && (
         <div className="card-head">
           {titel && <h2>{titel}</h2>}
-          {tag && <span className={`tag ${kann ? 'kann' : ''}`}>{tag}</span>}
+          {tag && <span className="tag">{tag}</span>}
         </div>
       )}
       {children}
     </section>
+  );
+}
+
+// Eine Kennzahl mit Beschriftung, z. B. in der Kachelreihe auf Dashboard und Marktdaten.
+export function Kennzahl({ label, wert, einheit, ton = '', children }) {
+  return (
+    <Karte>
+      <h2 className="lbl">{label}</h2>
+      {wert != null && <div className={`big ${ton}`}>{wert}{einheit && <span className="einheit"> {einheit}</span>}</div>}
+      {children}
+    </Karte>
   );
 }
 
@@ -20,10 +51,15 @@ export function Klasse({ klasse, children }) {
 
 // Zahl mit Vorzeichen und Komma, z. B. +0,50
 export function vorzeichen(wert, stellen = 2) {
-  const text = Math.abs(wert).toFixed(stellen).replace('.', ',');
+  const text = zahl(Math.abs(wert), stellen);
   if (wert > 0) return `+${text}`;
   if (wert < 0) return `−${text}`;
   return `±${text}`;
+}
+
+// Datum der API (2026-12-02) in deutscher Schreibweise
+export function datumText(tag) {
+  return tag.split('-').reverse().join('.');
 }
 
 export function klasseVonScore(score) {

@@ -1,4 +1,5 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useApi } from './useApi.js';
 import { listeAendern, speichern } from './api.js';
 
@@ -26,6 +27,9 @@ export function FilterProvider({ children }) {
   const liste = useApi('beobachtungsliste');
   const einstellungen = useApi('einstellungen');
   const [aktion, setAktion] = useState({});
+  const { pathname } = useLocation();
+  // „Gespeichert“ und Fehler gehören zur Seite, auf der sie entstanden sind.
+  useEffect(() => setAktion({}), [pathname]);
   const standard = {
     ticker: einstellungen.daten?.standard_wertpapier ?? '',
     tage: einstellungen.daten?.standard_zeitraum_tage ?? 30,
