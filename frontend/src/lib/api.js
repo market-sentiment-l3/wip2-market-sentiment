@@ -22,10 +22,13 @@ export async function api(pfad, { signal, method = 'GET', body } = {}) {
   if (antwort.status === 204 && method === 'DELETE') return;
   const daten = await antwort.json().catch(() => null);
   if (!antwort.ok || daten === null) {
-    const meldungen = {
+    const meldungen = method === 'POST' && pfad === 'beobachtungsliste' ? {
       BEREITS_VORHANDEN: 'Das Wertpapier steht bereits auf deiner Beobachtungsliste.',
       LIMIT_ERREICHT: 'Die Beobachtungsliste ist voll (maximal 20 Wertpapiere).',
-    };
+    } : {};
+    if (method === 'POST' && pfad === 'auswertungen' && daten?.code === 'LIMIT_ERREICHT') {
+      throw new ApiFehler(antwort.status, daten.code, 'Du hast bereits 50 Auswertungen gespeichert. Lösche eine, um eine neue zu speichern.');
+    }
     throw new ApiFehler(antwort.status, daten?.code ?? 'SERVERFEHLER',
       meldungen[daten?.code] ?? daten?.fehler ?? 'Die Anfrage ist fehlgeschlagen.');
   }

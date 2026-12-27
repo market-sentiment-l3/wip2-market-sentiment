@@ -89,12 +89,11 @@ export default function Layout() {
         {zustand === 'gesperrt' && <Gesperrt />}
         {zustand === 'bereit' && (
           <FilterProvider>
-          // key: Beim Wechsel auf eine andere Seite verschwindet eine Fehlermeldung wieder.
-          <Fehlergrenze key={location.pathname}>
-            <Suspense fallback={<p role="status">Seite wird geladen …</p>}>
-              <Outlet />
-            </Suspense>
-          </Fehlergrenze>
+            <Fehlergrenze key={location.pathname}>
+              <Suspense fallback={<p role="status">Seite wird geladen …</p>}>
+                <Outlet />
+              </Suspense>
+            </Fehlergrenze>
           </FilterProvider>
         )}
         <p className="footnote">Keine Anlageempfehlung. Analyse der Nachrichtenstimmung zu Informationszwecken.</p>
