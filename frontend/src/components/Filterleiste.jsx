@@ -1,3 +1,4 @@
+import { Auswahl } from './Bausteine.jsx';
 import { useFilter, zeitraeume } from '../FilterContext.jsx';
 
 export default function Filterleiste({ beispiele = true }) {
@@ -23,22 +24,15 @@ export default function Filterleiste({ beispiele = true }) {
         ))}
       </select>
 
-      <div className="segment" role="group" aria-label="Zeitraum">
-        {zeitraeume.map((t) => (
-          <button key={t} className={t === tage ? 'active' : ''} aria-pressed={t === tage} onClick={() => schnellwahl(t)}>
-            {t} T
-          </button>
-        ))}
-      </div>
+      <Auswahl label="Zeitraum" werte={zeitraeume} aktiv={tage} waehlen={schnellwahl} format={t => `${t} T`} />
 
       <input className="input" type="date" aria-label="Von" value={von} aria-invalid={!!fehler}
         onChange={(e) => datumSetzen('von', e.target.value)} />
       <span className="lbl">–</span>
       <input className="input" type="date" aria-label="Bis" value={bis} aria-invalid={!!fehler}
         onChange={(e) => datumSetzen('bis', e.target.value)} />
-      {fehler && <span role="alert" style={{ color: 'var(--neg-ink)' }}>{fehler}</span>}
+      {fehler && <span role="alert" className="neg">{fehler}</span>}
       {beispiele && <span className="lbl">Die Beispieldaten bleiben bis zur API-Anbindung unverändert.</span>}
-      <span className="tag" style={{ marginLeft: 'auto' }}>LF-17</span>
     </div>
   );
 }

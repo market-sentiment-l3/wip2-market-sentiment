@@ -4,15 +4,7 @@ import { useBenutzer } from '../BenutzerContext.jsx';
 import { abmeldeAdresse } from '../lib/anmeldung.js';
 import { seiten } from '../routes.jsx';
 import Fehlergrenze from './Fehlergrenze.jsx';
-
-function Logo() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-      <rect width="28" height="28" rx="7" fill="#1F5FA8" />
-      <path d="M6 19l5-6 4 3 7-8" stroke="#fff" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
+import { Logo, Modus } from './Marke.jsx';
 
 // Angemeldete Person und Abmelden (LF-01). Steht in der Kopfzeile und auf kleinen Bildschirmen im Menü.
 function Konto() {
@@ -64,6 +56,7 @@ export default function Layout() {
     <>
       <header className="topbar">
         <Link to="/" className="brand"><Logo /> Market Sentiment</Link>
+        <Modus />
         <button
           className="nav-toggle"
           type="button"

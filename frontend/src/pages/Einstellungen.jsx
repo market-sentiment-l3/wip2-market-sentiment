@@ -1,8 +1,10 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useBenutzer } from '../BenutzerContext.jsx';
 import { useFilter, zeitraeume } from '../FilterContext.jsx';
-import { useState } from 'react';
-import { Karte, Klasse, Seitenkopf } from '../components/Bausteine.jsx';
+import { Auswahl, Karte, Klasse, Seitenkopf } from '../components/Bausteine.jsx';
 import { regeln } from '../data/beispieldaten.js';
+import { abmeldeAdresse } from '../lib/anmeldung.js';
 
 export default function Einstellungen() {
   const { standard, setStandard, beobachtet, speicherFehler } = useFilter();
@@ -16,37 +18,37 @@ export default function Einstellungen() {
       <Seitenkopf titel="Einstellungen" text="Voreinstellungen gelten ab dem nächsten Start in diesem Browser" />
 
       <div className="grid cols">
-        <Karte titel="Persönliche Voreinstellungen" tag="LF-03">
+        <Karte titel="Startwerte">
+          <p className="lbl">Speicherort: dieser Browser auf diesem Gerät.</p>
           <span className="lbl">Standard-Zeitraum</span>
-          <div className="segment" role="group" aria-label="Standard-Zeitraum" style={{ alignSelf: 'flex-start' }}>
-            {zeitraeume.map((t) => (
-              <button key={t} className={t === tage ? 'active' : ''} aria-pressed={t === tage} onClick={() => { setTage(t); setGespeichert(false); }}>{t} Tage</button>
-            ))}
-          </div>
+          <Auswahl label="Standard-Zeitraum" werte={zeitraeume} aktiv={tage} waehlen={t => { setTage(t); setGespeichert(false); }} format={t => `${t} Tage`} />
           <label className="lbl" htmlFor="stdwp">Standard-Wertpapier (aus Beobachtungsliste)</label>
           <select id="stdwp" className="input" value={ticker} disabled={!beobachtet.length}
             onChange={(e) => { setTicker(e.target.value); setGespeichert(false); }}>
             {!beobachtet.length && <option value="">Beobachtungsliste leer</option>}
             {beobachtet.map((w) => <option key={w.ticker} value={w.ticker}>{w.ticker} – {w.name}</option>)}
           </select>
+          {!beobachtet.length && <p>Füge zuerst auf der Seite <Link to="/wertpapiere">Wertpapiere</Link> einen Wert hinzu.</p>}
           <div className="row">
             <button className="btn primary" onClick={() => { setStandard({ ...standard, tage, ticker }); setGespeichert(true); }}>Speichern</button>
-            {gespeichert && <span className="lbl">{speicherFehler ? 'Speichern im Browser nicht möglich' : 'Gespeichert'}</span>}
+            {gespeichert && <span role="status" className={speicherFehler ? 'neg' : 'pos'}>{speicherFehler ? 'Speichern im Browser nicht möglich' : '✓ Gespeichert'}</span>}
           </div>
         </Karte>
 
-        <Karte titel="Schwellenwert-Benachrichtigungen" tag="Kann · LF-23" kann>
+        <Karte titel="Schwellenwert-Benachrichtigungen" tag="Optional">
           {regeln.map((r) => (
-            <div key={r.id} className="box row between" style={{ padding: '10px 12px', fontSize: 14 }}>
+            <div key={r.id} className="box row between">
               <span>{r.text}</span>
               <Klasse klasse={r.zustand === 'ausgelöst' ? 'negativ' : 'neutral'}>{r.zustand}</Klasse>
             </div>
           ))}
-          <span className="lbl" style={{ fontSize: 12 }}>Zustellung nur in der Anwendung. Anlegen und Löschen von Regeln folgt, falls die Kann-Anforderung umgesetzt wird.</span>
+          <span className="lbl">Beispiele. Eigene Regeln lassen sich noch nicht anlegen.</span>
         </Karte>
 
         <Karte titel="Konto">
-          <p style={{ fontSize: 14, lineHeight: 1.7 }}>{name}{profil?.rolle === 'admin' && ' (Admin)'}<br /><span className="lbl">Angemeldet mit Microsoft</span></p>
+          <p><b>{name}</b>{profil?.rolle === 'admin' && ' (Admin)'}</p>
+          <span className="lbl">Angemeldet mit Microsoft</span>
+          <a href={abmeldeAdresse} className="btn">Abmelden</a>
         </Karte>
       </div>
     </>
