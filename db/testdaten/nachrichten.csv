@@ -1,0 +1,659 @@
+ticker,headline,summary,source,datetime,url,sprache
+NVDA,[TEST] Improved forecast supports Nvidia,The new forecast is better than the previous one.,Muster Finance,2026-10-01T09:14:00Z,https://example.org/testdaten/0002,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2026-10-01T10:22:00Z,https://example.org/testdaten/0006,en
+MSFT,[TEST] Improved forecast supports Microsoft,The new forecast is better than the previous one.,Demo Wire,2026-10-01T12:47:00Z,https://example.org/testdaten/0003,en
+NVDA,[TEST] Nvidia in focus as new quarter begins,The next figures are due later in the quarter.,Muster Finance,2026-10-01T15:20:00Z,https://example.org/testdaten/0001,en
+TSLA,[TEST] Investors upbeat on strong Tesla outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-10-01T18:55:00Z,https://example.org/testdaten/0007,en
+SAP,[TEST] What to know about SAP this week,An overview of the dates for the coming days.,Beispiel News,2026-10-01T20:16:00Z,https://example.org/testdaten/0004,en
+SPY,[TEST] S&P 500 misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2026-10-01T21:38:00Z,https://example.org/testdaten/0005,en
+MSFT,[TEST] Microsoft beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-10-02T05:29:00Z,https://example.org/testdaten/0010,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Demo Wire,2026-10-02T07:29:00Z,https://example.org/testdaten/0012,en
+TSLA,[TEST] Weak demand weighs on Tesla outlook,Analysts expect a weaker quarter.,Beispiel News,2026-10-02T09:37:00Z,https://example.org/testdaten/0013,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Muster Finance,2026-10-02T12:51:00Z,https://example.org/testdaten/0009,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-10-02T20:37:00Z,https://example.org/testdaten/0008,en
+SAP,[TEST] Strong demand lifts SAP,Demand improved in most regions.,Beispiel News,2026-10-02T20:47:00Z,https://example.org/testdaten/0011,en
+NVDA,[TEST] Nvidia trades sideways in quiet session,There was no major news during the session.,Beispiel News,2026-10-03T00:49:00Z,https://example.org/testdaten/0014,en
+SAP,[TEST] SAP rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2026-10-03T08:31:00Z,https://example.org/testdaten/0015,en
+MSFT,[TEST] Strong demand lifts Microsoft,Demand improved in most regions.,Beispiel News,2026-10-04T04:36:00Z,https://example.org/testdaten/0017,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-10-04T09:25:00Z,https://example.org/testdaten/0016,en
+SPY,[TEST] S&P 500 beats expectations in fictional survey,Survey participants report improved confidence.,Muster Finance,2026-10-05T10:55:00Z,https://example.org/testdaten/0021,en
+TSLA,[TEST] Lower forecast puts Tesla under pressure,The new forecast is worse than the previous one.,Beispiel News,2026-10-05T12:10:00Z,https://example.org/testdaten/0022,en
+SAP,[TEST] SAP misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2026-10-05T15:29:00Z,https://example.org/testdaten/0020,en
+MSFT,[TEST] Microsoft reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2026-10-05T18:41:00Z,https://example.org/testdaten/0019,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Muster Finance,2026-10-05T22:39:00Z,https://example.org/testdaten/0018,en
+MSFT,[TEST] Microsoft rises after better than expected figures,The figures were stronger than expected.,Demo Wire,2026-10-06T03:45:00Z,https://example.org/testdaten/0025,en
+TSLA,[TEST] Tesla little changed ahead of jobs report,Trading volume was in line with the average.,Muster Finance,2026-10-06T04:00:00Z,https://example.org/testdaten/0029,en
+NVDA,[TEST] Nvidia closes flat,The closing price was close to the previous day.,Demo Wire,2026-10-06T05:43:00Z,https://example.org/testdaten/0023,en
+NVDA,[TEST] Nvidia in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-10-06T09:19:00Z,https://example.org/testdaten/0024,en
+SAP,[TEST] SAP little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-10-06T13:01:00Z,https://example.org/testdaten/0026,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2026-10-06T20:06:00Z,https://example.org/testdaten/0028,en
+SAP,[TEST] SAP extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-10-06T22:51:00Z,https://example.org/testdaten/0027,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2026-10-07T14:04:00Z,https://example.org/testdaten/0034,en
+NVDA,[TEST] Nvidia misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2026-10-07T17:28:00Z,https://example.org/testdaten/0031,en
+SAP,[TEST] Strong demand lifts SAP,Demand improved in most regions.,Muster Finance,2026-10-07T22:43:00Z,https://example.org/testdaten/0033,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-10-07T22:50:00Z,https://example.org/testdaten/0030,en
+MSFT,[TEST] Microsoft beats expectations in fictional survey,Survey participants report improved confidence.,Muster Finance,2026-10-07T23:57:00Z,https://example.org/testdaten/0032,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-10-08T02:04:00Z,https://example.org/testdaten/0036,en
+MSFT,[TEST] What to know about Microsoft this week,An overview of the dates for the coming days.,Beispiel News,2026-10-08T13:08:00Z,https://example.org/testdaten/0037,en
+SAP,[TEST] SAP little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-10-08T14:58:00Z,https://example.org/testdaten/0038,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-10-08T15:10:00Z,https://example.org/testdaten/0039,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-10-08T20:01:00Z,https://example.org/testdaten/0035,en
+TSLA,[TEST] Tesla in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2026-10-09T02:40:00Z,https://example.org/testdaten/0044,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-10-09T15:37:00Z,https://example.org/testdaten/0040,en
+SAP,[TEST] SAP reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2026-10-09T18:34:00Z,https://example.org/testdaten/0042,en
+SPY,[TEST] S&P 500 in focus as new quarter begins,The next figures are due later in the quarter.,Muster Finance,2026-10-09T20:37:00Z,https://example.org/testdaten/0043,en
+MSFT,[TEST] Strong demand lifts Microsoft,Demand improved in most regions.,Muster Finance,2026-10-09T21:34:00Z,https://example.org/testdaten/0041,en
+MSFT,[TEST] Microsoft trades sideways in quiet session,There was no major news during the session.,Beispiel News,2026-10-10T19:22:00Z,https://example.org/testdaten/0046,en
+TSLA,[TEST] Tesla in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2026-10-10T22:07:00Z,https://example.org/testdaten/0047,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Beispiel News,2026-10-10T23:51:00Z,https://example.org/testdaten/0045,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Beispiel News,2026-10-11T02:14:00Z,https://example.org/testdaten/0048,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Demo Wire,2026-10-12T12:52:00Z,https://example.org/testdaten/0053,en
+SAP,[TEST] Improved forecast supports SAP,The new forecast is better than the previous one.,Beispiel News,2026-10-12T14:54:00Z,https://example.org/testdaten/0052,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2026-10-12T19:39:00Z,https://example.org/testdaten/0050,en
+NVDA,[TEST] Nvidia rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2026-10-12T20:18:00Z,https://example.org/testdaten/0049,en
+MSFT,[TEST] Microsoft gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2026-10-12T21:06:00Z,https://example.org/testdaten/0051,en
+TSLA,[TEST] Strong demand lifts Tesla,Demand improved in most regions.,Demo Wire,2026-10-13T01:11:00Z,https://example.org/testdaten/0059,en
+NVDA,[TEST] Nvidia trades sideways in quiet session,There was no major news during the session.,Muster Finance,2026-10-13T07:32:00Z,https://example.org/testdaten/0055,en
+NVDA,[TEST] Nvidia closes flat,The closing price was close to the previous day.,Beispiel News,2026-10-13T13:21:00Z,https://example.org/testdaten/0054,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Beispiel News,2026-10-13T13:35:00Z,https://example.org/testdaten/0056,en
+SAP,[TEST] Improved forecast supports SAP,The new forecast is better than the previous one.,Muster Finance,2026-10-13T15:59:00Z,https://example.org/testdaten/0057,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Demo Wire,2026-10-13T17:36:00Z,https://example.org/testdaten/0058,en
+SAP,[TEST] What to know about SAP this week,An overview of the dates for the coming days.,Beispiel News,2026-10-14T00:24:00Z,https://example.org/testdaten/0063,en
+TSLA,[TEST] Lower forecast puts Tesla under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-10-14T02:16:00Z,https://example.org/testdaten/0065,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Muster Finance,2026-10-14T17:10:00Z,https://example.org/testdaten/0061,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-10-14T20:32:00Z,https://example.org/testdaten/0060,en
+SAP,[TEST] Improved forecast supports SAP,The new forecast is better than the previous one.,Muster Finance,2026-10-14T22:30:00Z,https://example.org/testdaten/0064,en
+MSFT,[TEST] Microsoft gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-10-14T22:37:00Z,https://example.org/testdaten/0062,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Muster Finance,2026-10-15T02:21:00Z,https://example.org/testdaten/0066,en
+SAP,[TEST] SAP slips after broad market selloff,The decline affected most sectors.,Beispiel News,2026-10-15T05:39:00Z,https://example.org/testdaten/0069,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2026-10-15T08:47:00Z,https://example.org/testdaten/0071,en
+SPY,[TEST] Lower forecast puts S&P 500 under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-10-15T11:19:00Z,https://example.org/testdaten/0070,en
+NVDA,[TEST] Lower forecast puts Nvidia under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-10-15T17:46:00Z,https://example.org/testdaten/0067,en
+MSFT,[TEST] Microsoft extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-10-15T19:19:00Z,https://example.org/testdaten/0068,en
+MSFT,[TEST] Microsoft little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2026-10-16T04:06:00Z,https://example.org/testdaten/0074,en
+MSFT,[TEST] Microsoft beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-10-16T07:54:00Z,https://example.org/testdaten/0073,en
+SAP,[TEST] Weak demand weighs on SAP outlook,Analysts expect a weaker quarter.,Muster Finance,2026-10-16T08:21:00Z,https://example.org/testdaten/0075,en
+TSLA,[TEST] Analysts keep their view on Tesla unchanged,The average rating remains the same.,Beispiel News,2026-10-16T17:47:00Z,https://example.org/testdaten/0076,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Muster Finance,2026-10-16T22:16:00Z,https://example.org/testdaten/0072,en
+TSLA,[TEST] Tesla little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-10-16T22:43:00Z,https://example.org/testdaten/0077,en
+MSFT,[TEST] Microsoft extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-10-17T03:37:00Z,https://example.org/testdaten/0079,en
+SPY,[TEST] S&P 500 trades sideways in quiet session,There was no major news during the session.,Muster Finance,2026-10-17T22:24:00Z,https://example.org/testdaten/0080,en
+NVDA,[TEST] Nvidia trades sideways in quiet session,There was no major news during the session.,Muster Finance,2026-10-17T23:46:00Z,https://example.org/testdaten/0078,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-10-18T10:55:00Z,https://example.org/testdaten/0081,en
+SAP,[TEST] SAP misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2026-10-18T11:48:00Z,https://example.org/testdaten/0082,en
+SPY,[TEST] S&P 500 misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2026-10-19T07:05:00Z,https://example.org/testdaten/0087,en
+TSLA,[TEST] Tesla reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2026-10-19T07:23:00Z,https://example.org/testdaten/0088,en
+SAP,[TEST] Lower forecast puts SAP under pressure,The new forecast is worse than the previous one.,Beispiel News,2026-10-19T07:24:00Z,https://example.org/testdaten/0086,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Beispiel News,2026-10-19T09:04:00Z,https://example.org/testdaten/0084,en
+NVDA,[TEST] Lower forecast puts Nvidia under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-10-19T09:08:00Z,https://example.org/testdaten/0083,en
+MSFT,[TEST] Microsoft extends losses in volatile session,Volatility increased towards the end of the session.,Muster Finance,2026-10-19T23:23:00Z,https://example.org/testdaten/0085,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Demo Wire,2026-10-20T02:55:00Z,https://example.org/testdaten/0094,en
+SAP,[TEST] SAP misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2026-10-20T05:28:00Z,https://example.org/testdaten/0092,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Beispiel News,2026-10-20T09:19:00Z,https://example.org/testdaten/0093,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-10-20T12:06:00Z,https://example.org/testdaten/0089,en
+MSFT,[TEST] Microsoft trades sideways in quiet session,There was no major news during the session.,Muster Finance,2026-10-20T17:43:00Z,https://example.org/testdaten/0091,en
+NVDA,[TEST] Nvidia in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-10-20T23:44:00Z,https://example.org/testdaten/0090,en
+NVDA,[TEST] Nvidia falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Beispiel News,2026-10-21T01:52:00Z,https://example.org/testdaten/0095,en
+SAP,[TEST] SAP falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Muster Finance,2026-10-21T03:09:00Z,https://example.org/testdaten/0098,en
+NVDA,[TEST] Nvidia rises after better than expected figures,The figures were stronger than expected.,Beispiel News,2026-10-21T05:26:00Z,https://example.org/testdaten/0096,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Beispiel News,2026-10-21T07:18:00Z,https://example.org/testdaten/0101,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Beispiel News,2026-10-21T09:43:00Z,https://example.org/testdaten/0097,en
+SPY,[TEST] S&P 500 falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Beispiel News,2026-10-21T12:38:00Z,https://example.org/testdaten/0099,en
+TSLA,[TEST] Tesla little changed ahead of jobs report,Trading volume was in line with the average.,Muster Finance,2026-10-21T16:38:00Z,https://example.org/testdaten/0100,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-10-22T03:15:00Z,https://example.org/testdaten/0102,en
+MSFT,[TEST] What to know about Microsoft this week,An overview of the dates for the coming days.,Muster Finance,2026-10-22T04:49:00Z,https://example.org/testdaten/0104,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Demo Wire,2026-10-22T07:10:00Z,https://example.org/testdaten/0107,en
+SAP,[TEST] SAP in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-10-22T17:29:00Z,https://example.org/testdaten/0105,en
+TSLA,[TEST] Weak demand weighs on Tesla outlook,Analysts expect a weaker quarter.,Demo Wire,2026-10-22T17:45:00Z,https://example.org/testdaten/0106,en
+NVDA,[TEST] Nvidia rises after better than expected figures,The figures were stronger than expected.,Beispiel News,2026-10-22T23:12:00Z,https://example.org/testdaten/0103,en
+SAP,[TEST] SAP in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-10-23T01:49:00Z,https://example.org/testdaten/0112,en
+SPY,[TEST] S&P 500 falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Beispiel News,2026-10-23T03:13:00Z,https://example.org/testdaten/0113,en
+TSLA,[TEST] Tesla slips after broad market selloff,The decline affected most sectors.,Demo Wire,2026-10-23T04:15:00Z,https://example.org/testdaten/0114,en
+NVDA,[TEST] Nvidia rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2026-10-23T09:02:00Z,https://example.org/testdaten/0108,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Beispiel News,2026-10-23T10:46:00Z,https://example.org/testdaten/0109,en
+MSFT,[TEST] Microsoft rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2026-10-23T17:22:00Z,https://example.org/testdaten/0110,en
+SAP,[TEST] SAP extends losses in volatile session,Volatility increased towards the end of the session.,Muster Finance,2026-10-23T20:31:00Z,https://example.org/testdaten/0111,en
+NVDA,[TEST] Nvidia little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-10-24T03:41:00Z,https://example.org/testdaten/0115,en
+SAP,[TEST] Investors upbeat on strong SAP outlook,The outlook improved compared with the previous quarter.,Muster Finance,2026-10-24T10:38:00Z,https://example.org/testdaten/0117,en
+MSFT,[TEST] Microsoft little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2026-10-24T12:31:00Z,https://example.org/testdaten/0116,en
+SAP,[TEST] SAP extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-10-25T09:21:00Z,https://example.org/testdaten/0119,en
+MSFT,[TEST] Analysts keep their view on Microsoft unchanged,The average rating remains the same.,Beispiel News,2026-10-25T21:42:00Z,https://example.org/testdaten/0118,en
+SAP,[TEST] Weak demand weighs on SAP outlook,Analysts expect a weaker quarter.,Demo Wire,2026-10-26T01:01:00Z,https://example.org/testdaten/0122,en
+MSFT,[TEST] Microsoft beats expectations in fictional survey,Survey participants report improved confidence.,Muster Finance,2026-10-26T04:31:00Z,https://example.org/testdaten/0121,en
+TSLA,[TEST] What to know about Tesla this week,An overview of the dates for the coming days.,Beispiel News,2026-10-26T06:03:00Z,https://example.org/testdaten/0124,en
+TSLA,[TEST] Tesla in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2026-10-26T14:16:00Z,https://example.org/testdaten/0123,en
+NVDA,[TEST] Nvidia trades sideways in quiet session,There was no major news during the session.,Demo Wire,2026-10-26T19:47:00Z,https://example.org/testdaten/0120,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Demo Wire,2026-10-27T01:08:00Z,https://example.org/testdaten/0125,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2026-10-27T05:38:00Z,https://example.org/testdaten/0126,en
+SPY,[TEST] S&P 500 gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-10-27T05:46:00Z,https://example.org/testdaten/0129,en
+TSLA,[TEST] Tesla in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-10-27T10:38:00Z,https://example.org/testdaten/0130,en
+SAP,[TEST] SAP closes flat,The closing price was close to the previous day.,Demo Wire,2026-10-27T17:53:00Z,https://example.org/testdaten/0128,en
+MSFT,[TEST] Lower forecast puts Microsoft under pressure,The new forecast is worse than the previous one.,Beispiel News,2026-10-27T23:50:00Z,https://example.org/testdaten/0127,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Muster Finance,2026-10-28T00:10:00Z,https://example.org/testdaten/0132,en
+MSFT,[TEST] Microsoft trades sideways in quiet session,There was no major news during the session.,Beispiel News,2026-10-28T02:45:00Z,https://example.org/testdaten/0133,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Muster Finance,2026-10-28T06:39:00Z,https://example.org/testdaten/0131,en
+SPY,[TEST] S&P 500 little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-10-28T07:19:00Z,https://example.org/testdaten/0136,en
+SAP,[TEST] SAP gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-10-28T17:31:00Z,https://example.org/testdaten/0135,en
+TSLA,[TEST] Analysts keep their view on Tesla unchanged,The average rating remains the same.,Muster Finance,2026-10-28T17:41:00Z,https://example.org/testdaten/0138,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Demo Wire,2026-10-28T20:02:00Z,https://example.org/testdaten/0134,en
+TSLA,[TEST] Weak demand weighs on Tesla outlook,Analysts expect a weaker quarter.,Beispiel News,2026-10-28T21:23:00Z,https://example.org/testdaten/0137,en
+SAP,[TEST] SAP extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-10-29T04:02:00Z,https://example.org/testdaten/0142,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2026-10-29T06:22:00Z,https://example.org/testdaten/0140,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2026-10-29T09:46:00Z,https://example.org/testdaten/0144,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Muster Finance,2026-10-29T14:35:00Z,https://example.org/testdaten/0139,en
+MSFT,[TEST] Lower forecast puts Microsoft under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-10-29T18:22:00Z,https://example.org/testdaten/0141,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Beispiel News,2026-10-29T23:58:00Z,https://example.org/testdaten/0143,en
+SAP,[TEST] SAP misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2026-10-30T00:20:00Z,https://example.org/testdaten/0147,en
+MSFT,[TEST] Analysts keep their view on Microsoft unchanged,The average rating remains the same.,Demo Wire,2026-10-30T04:22:00Z,https://example.org/testdaten/0146,en
+SPY,[TEST] S&P 500 little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-10-30T13:36:00Z,https://example.org/testdaten/0148,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-10-30T13:43:00Z,https://example.org/testdaten/0145,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Demo Wire,2026-10-30T15:03:00Z,https://example.org/testdaten/0149,en
+MSFT,[TEST] Weak demand weighs on Microsoft outlook,Analysts expect a weaker quarter.,Beispiel News,2026-10-31T01:32:00Z,https://example.org/testdaten/0151,en
+SPY,[TEST] Lower forecast puts S&P 500 under pressure,The new forecast is worse than the previous one.,Beispiel News,2026-10-31T02:31:00Z,https://example.org/testdaten/0153,en
+SAP,[TEST] SAP little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2026-10-31T08:12:00Z,https://example.org/testdaten/0152,en
+NVDA,[TEST] Nvidia misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2026-10-31T17:30:00Z,https://example.org/testdaten/0150,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-10-31T18:52:00Z,https://example.org/testdaten/0154,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Muster Finance,2026-11-01T02:22:00Z,https://example.org/testdaten/0156,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Muster Finance,2026-11-01T10:16:00Z,https://example.org/testdaten/0155,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Muster Finance,2026-11-02T02:02:00Z,https://example.org/testdaten/0157,en
+MSFT,[TEST] Microsoft in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-11-02T04:24:00Z,https://example.org/testdaten/0159,en
+SAP,[TEST] SAP misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2026-11-02T10:00:00Z,https://example.org/testdaten/0160,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Muster Finance,2026-11-02T10:32:00Z,https://example.org/testdaten/0158,en
+SPY,[TEST] What to know about S&P 500 this week,An overview of the dates for the coming days.,Muster Finance,2026-11-02T13:45:00Z,https://example.org/testdaten/0161,en
+TSLA,[TEST] Weak demand weighs on Tesla outlook,Analysts expect a weaker quarter.,Beispiel News,2026-11-02T21:16:00Z,https://example.org/testdaten/0162,en
+SPY,[TEST] Lower forecast puts S&P 500 under pressure,The new forecast is worse than the previous one.,Muster Finance,2026-11-03T01:37:00Z,https://example.org/testdaten/0167,en
+SAP,[TEST] Improved forecast supports SAP,The new forecast is better than the previous one.,Beispiel News,2026-11-03T02:00:00Z,https://example.org/testdaten/0166,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-11-03T02:08:00Z,https://example.org/testdaten/0163,en
+MSFT,[TEST] Lower forecast puts Microsoft under pressure,The new forecast is worse than the previous one.,Beispiel News,2026-11-03T06:00:00Z,https://example.org/testdaten/0165,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-11-03T22:06:00Z,https://example.org/testdaten/0164,en
+TSLA,[TEST] Analysts keep their view on Tesla unchanged,The average rating remains the same.,Muster Finance,2026-11-03T22:31:00Z,https://example.org/testdaten/0168,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Demo Wire,2026-11-04T01:26:00Z,https://example.org/testdaten/0175,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Beispiel News,2026-11-04T07:18:00Z,https://example.org/testdaten/0174,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Muster Finance,2026-11-04T10:12:00Z,https://example.org/testdaten/0170,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Demo Wire,2026-11-04T11:32:00Z,https://example.org/testdaten/0169,en
+SAP,[TEST] SAP beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-11-04T11:39:00Z,https://example.org/testdaten/0172,en
+MSFT,[TEST] What to know about Microsoft this week,An overview of the dates for the coming days.,Muster Finance,2026-11-04T13:28:00Z,https://example.org/testdaten/0171,en
+SPY,[TEST] S&P 500 slips after broad market selloff,The decline affected most sectors.,Beispiel News,2026-11-04T16:53:00Z,https://example.org/testdaten/0173,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Muster Finance,2026-11-05T07:49:00Z,https://example.org/testdaten/0176,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Muster Finance,2026-11-05T08:14:00Z,https://example.org/testdaten/0178,en
+SPY,[TEST] Investors upbeat on strong S&P 500 outlook,The outlook improved compared with the previous quarter.,Muster Finance,2026-11-05T15:19:00Z,https://example.org/testdaten/0180,en
+TSLA,[TEST] Lower forecast puts Tesla under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-11-05T15:57:00Z,https://example.org/testdaten/0181,en
+SAP,[TEST] What to know about SAP this week,An overview of the dates for the coming days.,Muster Finance,2026-11-05T17:23:00Z,https://example.org/testdaten/0179,en
+NVDA,[TEST] Improved forecast supports Nvidia,The new forecast is better than the previous one.,Muster Finance,2026-11-05T23:20:00Z,https://example.org/testdaten/0177,en
+MSFT,[TEST] Microsoft in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2026-11-06T00:31:00Z,https://example.org/testdaten/0184,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Muster Finance,2026-11-06T02:08:00Z,https://example.org/testdaten/0183,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2026-11-06T17:59:00Z,https://example.org/testdaten/0188,en
+SAP,[TEST] Lower forecast puts SAP under pressure,The new forecast is worse than the previous one.,Beispiel News,2026-11-06T18:03:00Z,https://example.org/testdaten/0185,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Muster Finance,2026-11-06T19:06:00Z,https://example.org/testdaten/0187,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-11-06T20:26:00Z,https://example.org/testdaten/0182,en
+SPY,[TEST] Lower forecast puts S&P 500 under pressure,The new forecast is worse than the previous one.,Muster Finance,2026-11-06T20:33:00Z,https://example.org/testdaten/0186,en
+MSFT,[TEST] Microsoft reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Beispiel News,2026-11-07T05:05:00Z,https://example.org/testdaten/0190,en
+SAP,[TEST] SAP in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-11-07T07:20:00Z,https://example.org/testdaten/0191,en
+TSLA,[TEST] Tesla beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-11-07T21:40:00Z,https://example.org/testdaten/0192,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Demo Wire,2026-11-07T21:44:00Z,https://example.org/testdaten/0189,en
+SPY,[TEST] S&P 500 rises after better than expected figures,The figures were stronger than expected.,Beispiel News,2026-11-08T05:30:00Z,https://example.org/testdaten/0194,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Beispiel News,2026-11-08T09:35:00Z,https://example.org/testdaten/0193,en
+SPY,[TEST] S&P 500 closes flat,The closing price was close to the previous day.,Beispiel News,2026-11-09T00:27:00Z,https://example.org/testdaten/0199,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Demo Wire,2026-11-09T06:28:00Z,https://example.org/testdaten/0196,en
+SAP,[TEST] SAP misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2026-11-09T08:02:00Z,https://example.org/testdaten/0198,en
+TSLA,[TEST] Tesla in focus as new quarter begins,The next figures are due later in the quarter.,Muster Finance,2026-11-09T10:56:00Z,https://example.org/testdaten/0200,en
+MSFT,[TEST] Microsoft beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-11-09T14:56:00Z,https://example.org/testdaten/0197,en
+NVDA,[TEST] Nvidia closes flat,The closing price was close to the previous day.,Muster Finance,2026-11-09T14:56:00Z,https://example.org/testdaten/0195,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Demo Wire,2026-11-10T00:57:00Z,https://example.org/testdaten/0201,en
+SAP,[TEST] SAP trades sideways in quiet session,There was no major news during the session.,Demo Wire,2026-11-10T02:26:00Z,https://example.org/testdaten/0204,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2026-11-10T05:02:00Z,https://example.org/testdaten/0202,en
+MSFT,[TEST] Analysts keep their view on Microsoft unchanged,The average rating remains the same.,Demo Wire,2026-11-10T06:18:00Z,https://example.org/testdaten/0203,en
+SPY,[TEST] Improved forecast supports S&P 500,The new forecast is better than the previous one.,Beispiel News,2026-11-10T08:46:00Z,https://example.org/testdaten/0205,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Muster Finance,2026-11-10T17:03:00Z,https://example.org/testdaten/0206,en
+TSLA,[TEST] Investors upbeat on strong Tesla outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-11-10T19:53:00Z,https://example.org/testdaten/0207,en
+SAP,[TEST] SAP rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2026-11-11T06:39:00Z,https://example.org/testdaten/0211,en
+MSFT,[TEST] Microsoft slips after broad market selloff,The decline affected most sectors.,Muster Finance,2026-11-11T13:00:00Z,https://example.org/testdaten/0210,en
+TSLA,[TEST] Investors upbeat on strong Tesla outlook,The outlook improved compared with the previous quarter.,Muster Finance,2026-11-11T13:38:00Z,https://example.org/testdaten/0214,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Demo Wire,2026-11-11T18:44:00Z,https://example.org/testdaten/0209,en
+NVDA,[TEST] Nvidia little changed ahead of jobs report,Trading volume was in line with the average.,Muster Finance,2026-11-11T19:22:00Z,https://example.org/testdaten/0208,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Muster Finance,2026-11-11T23:10:00Z,https://example.org/testdaten/0213,en
+SPY,[TEST] What to know about S&P 500 this week,An overview of the dates for the coming days.,Beispiel News,2026-11-11T23:11:00Z,https://example.org/testdaten/0212,en
+TSLA,[TEST] Tesla beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-11-12T01:50:00Z,https://example.org/testdaten/0219,en
+SAP,[TEST] Lower forecast puts SAP under pressure,The new forecast is worse than the previous one.,Beispiel News,2026-11-12T01:59:00Z,https://example.org/testdaten/0218,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-11-12T08:39:00Z,https://example.org/testdaten/0216,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2026-11-12T11:40:00Z,https://example.org/testdaten/0220,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Demo Wire,2026-11-12T18:04:00Z,https://example.org/testdaten/0215,en
+MSFT,[TEST] Investors upbeat on strong Microsoft outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-11-12T20:11:00Z,https://example.org/testdaten/0217,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-11-13T00:25:00Z,https://example.org/testdaten/0222,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Muster Finance,2026-11-13T06:11:00Z,https://example.org/testdaten/0226,en
+SAP,[TEST] Lower forecast puts SAP under pressure,The new forecast is worse than the previous one.,Muster Finance,2026-11-13T06:21:00Z,https://example.org/testdaten/0224,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-11-13T06:57:00Z,https://example.org/testdaten/0221,en
+MSFT,[TEST] Microsoft in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-11-13T08:12:00Z,https://example.org/testdaten/0223,en
+SPY,[TEST] S&P 500 extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-11-13T09:36:00Z,https://example.org/testdaten/0225,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2026-11-14T05:37:00Z,https://example.org/testdaten/0227,en
+TSLA,[TEST] Investors upbeat on strong Tesla outlook,The outlook improved compared with the previous quarter.,Muster Finance,2026-11-14T08:14:00Z,https://example.org/testdaten/0228,en
+SPY,[TEST] S&P 500 in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-11-15T09:38:00Z,https://example.org/testdaten/0230,en
+NVDA,[TEST] Nvidia trades sideways in quiet session,There was no major news during the session.,Beispiel News,2026-11-15T15:23:00Z,https://example.org/testdaten/0229,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Demo Wire,2026-11-15T16:14:00Z,https://example.org/testdaten/0231,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Beispiel News,2026-11-16T07:57:00Z,https://example.org/testdaten/0233,en
+TSLA,[TEST] Weak demand weighs on Tesla outlook,Analysts expect a weaker quarter.,Demo Wire,2026-11-16T07:57:00Z,https://example.org/testdaten/0237,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-11-16T11:26:00Z,https://example.org/testdaten/0232,en
+SAP,[TEST] Improved forecast supports SAP,The new forecast is better than the previous one.,Beispiel News,2026-11-16T17:17:00Z,https://example.org/testdaten/0235,en
+TSLA,[TEST] Strong demand lifts Tesla,Demand improved in most regions.,Muster Finance,2026-11-16T18:53:00Z,https://example.org/testdaten/0238,en
+SPY,[TEST] S&P 500 closes flat,The closing price was close to the previous day.,Muster Finance,2026-11-16T19:52:00Z,https://example.org/testdaten/0236,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Muster Finance,2026-11-16T23:01:00Z,https://example.org/testdaten/0234,en
+SPY,[TEST] S&P 500 misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2026-11-17T04:32:00Z,https://example.org/testdaten/0243,en
+MSFT,[TEST] Microsoft falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Demo Wire,2026-11-17T07:01:00Z,https://example.org/testdaten/0241,en
+SAP,[TEST] SAP little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2026-11-17T11:34:00Z,https://example.org/testdaten/0242,en
+NVDA,[TEST] Nvidia closes flat,The closing price was close to the previous day.,Demo Wire,2026-11-17T13:35:00Z,https://example.org/testdaten/0239,en
+TSLA,[TEST] Lower forecast puts Tesla under pressure,The new forecast is worse than the previous one.,Beispiel News,2026-11-17T14:24:00Z,https://example.org/testdaten/0244,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-11-17T19:31:00Z,https://example.org/testdaten/0240,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Muster Finance,2026-11-18T02:11:00Z,https://example.org/testdaten/0246,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2026-11-18T04:23:00Z,https://example.org/testdaten/0245,en
+SAP,[TEST] Analysts keep their view on SAP unchanged,The average rating remains the same.,Beispiel News,2026-11-18T04:24:00Z,https://example.org/testdaten/0248,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-11-18T04:59:00Z,https://example.org/testdaten/0250,en
+SPY,[TEST] S&P 500 misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2026-11-18T18:49:00Z,https://example.org/testdaten/0249,en
+MSFT,[TEST] Strong demand lifts Microsoft,Demand improved in most regions.,Beispiel News,2026-11-18T20:33:00Z,https://example.org/testdaten/0247,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-11-19T04:54:00Z,https://example.org/testdaten/0252,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2026-11-19T05:14:00Z,https://example.org/testdaten/0256,en
+SPY,[TEST] S&P 500 trades sideways in quiet session,There was no major news during the session.,Muster Finance,2026-11-19T09:50:00Z,https://example.org/testdaten/0255,en
+MSFT,[TEST] Microsoft in focus as new quarter begins,The next figures are due later in the quarter.,Muster Finance,2026-11-19T10:19:00Z,https://example.org/testdaten/0253,en
+SAP,[TEST] Investors upbeat on strong SAP outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-11-19T12:34:00Z,https://example.org/testdaten/0254,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Muster Finance,2026-11-19T16:59:00Z,https://example.org/testdaten/0251,en
+NVDA,[TEST] Nvidia little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-11-20T01:24:00Z,https://example.org/testdaten/0257,en
+TSLA,[TEST] Improved forecast supports Tesla,The new forecast is better than the previous one.,Beispiel News,2026-11-20T15:04:00Z,https://example.org/testdaten/0260,en
+MSFT,[TEST] Analysts keep their view on Microsoft unchanged,The average rating remains the same.,Demo Wire,2026-11-20T19:08:00Z,https://example.org/testdaten/0258,en
+SAP,[TEST] Strong demand lifts SAP,Demand improved in most regions.,Beispiel News,2026-11-20T23:27:00Z,https://example.org/testdaten/0259,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Beispiel News,2026-11-21T09:26:00Z,https://example.org/testdaten/0262,en
+NVDA,[TEST] Nvidia in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2026-11-21T12:00:00Z,https://example.org/testdaten/0261,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2026-11-22T02:07:00Z,https://example.org/testdaten/0263,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Muster Finance,2026-11-23T01:07:00Z,https://example.org/testdaten/0268,en
+MSFT,[TEST] Strong demand lifts Microsoft,Demand improved in most regions.,Muster Finance,2026-11-23T06:22:00Z,https://example.org/testdaten/0266,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2026-11-23T10:00:00Z,https://example.org/testdaten/0265,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-11-23T10:13:00Z,https://example.org/testdaten/0264,en
+SAP,[TEST] SAP beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-11-23T17:09:00Z,https://example.org/testdaten/0267,en
+TSLA,[TEST] Analysts keep their view on Tesla unchanged,The average rating remains the same.,Beispiel News,2026-11-24T01:27:00Z,https://example.org/testdaten/0275,en
+MSFT,[TEST] Microsoft in focus as new quarter begins,The next figures are due later in the quarter.,Muster Finance,2026-11-24T02:52:00Z,https://example.org/testdaten/0271,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Beispiel News,2026-11-24T04:04:00Z,https://example.org/testdaten/0269,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-11-24T08:59:00Z,https://example.org/testdaten/0274,en
+SAP,[TEST] SAP little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-11-24T09:30:00Z,https://example.org/testdaten/0272,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Muster Finance,2026-11-24T16:25:00Z,https://example.org/testdaten/0270,en
+SPY,[TEST] What to know about S&P 500 this week,An overview of the dates for the coming days.,Beispiel News,2026-11-24T21:59:00Z,https://example.org/testdaten/0273,en
+TSLA,[TEST] Tesla beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-11-25T00:53:00Z,https://example.org/testdaten/0280,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Muster Finance,2026-11-25T03:34:00Z,https://example.org/testdaten/0281,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-11-25T06:34:00Z,https://example.org/testdaten/0277,en
+MSFT,[TEST] Microsoft little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-11-25T14:42:00Z,https://example.org/testdaten/0278,en
+SAP,[TEST] Improved forecast supports SAP,The new forecast is better than the previous one.,Muster Finance,2026-11-25T18:57:00Z,https://example.org/testdaten/0279,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Beispiel News,2026-11-25T23:56:00Z,https://example.org/testdaten/0276,en
+NVDA,[TEST] Nvidia closes flat,The closing price was close to the previous day.,Muster Finance,2026-11-26T00:15:00Z,https://example.org/testdaten/0282,en
+SAP,[TEST] What to know about SAP this week,An overview of the dates for the coming days.,Beispiel News,2026-11-26T06:36:00Z,https://example.org/testdaten/0285,en
+NVDA,[TEST] Lower forecast puts Nvidia under pressure,The new forecast is worse than the previous one.,Muster Finance,2026-11-26T10:47:00Z,https://example.org/testdaten/0283,en
+SPY,[TEST] S&P 500 trades sideways in quiet session,There was no major news during the session.,Muster Finance,2026-11-26T15:08:00Z,https://example.org/testdaten/0286,en
+MSFT,[TEST] Microsoft gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2026-11-26T15:50:00Z,https://example.org/testdaten/0284,en
+TSLA,[TEST] Tesla gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Muster Finance,2026-11-26T17:29:00Z,https://example.org/testdaten/0287,en
+TSLA,[TEST] Tesla rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2026-11-26T20:31:00Z,https://example.org/testdaten/0288,en
+MSFT,[TEST] Strong demand lifts Microsoft,Demand improved in most regions.,Muster Finance,2026-11-27T00:59:00Z,https://example.org/testdaten/0291,en
+NVDA,[TEST] Nvidia little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-11-27T01:07:00Z,https://example.org/testdaten/0290,en
+SPY,[TEST] S&P 500 in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2026-11-27T01:32:00Z,https://example.org/testdaten/0293,en
+TSLA,[TEST] Strong demand lifts Tesla,Demand improved in most regions.,Muster Finance,2026-11-27T06:38:00Z,https://example.org/testdaten/0294,en
+SAP,[TEST] SAP beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-11-27T09:51:00Z,https://example.org/testdaten/0292,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Muster Finance,2026-11-27T17:48:00Z,https://example.org/testdaten/0289,en
+TSLA,[TEST] Strong demand lifts Tesla,Demand improved in most regions.,Demo Wire,2026-11-28T00:13:00Z,https://example.org/testdaten/0296,en
+MSFT,[TEST] Microsoft gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2026-11-28T09:18:00Z,https://example.org/testdaten/0295,en
+MSFT,[TEST] Investors upbeat on strong Microsoft outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-11-29T03:58:00Z,https://example.org/testdaten/0297,en
+SAP,[TEST] Analysts keep their view on SAP unchanged,The average rating remains the same.,Beispiel News,2026-11-29T06:20:00Z,https://example.org/testdaten/0298,en
+TSLA,[TEST] Investors upbeat on strong Tesla outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-11-30T06:58:00Z,https://example.org/testdaten/0303,en
+SAP,[TEST] SAP beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-11-30T16:07:00Z,https://example.org/testdaten/0301,en
+SAP,[TEST] Investors upbeat on strong SAP outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-11-30T18:24:00Z,https://example.org/testdaten/0302,en
+MSFT,[TEST] What to know about Microsoft this week,An overview of the dates for the coming days.,Demo Wire,2026-11-30T23:40:00Z,https://example.org/testdaten/0300,en
+NVDA,[TEST] Lower forecast puts Nvidia under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-11-30T23:47:00Z,https://example.org/testdaten/0299,en
+MSFT,[TEST] Strong demand lifts Microsoft,Demand improved in most regions.,Beispiel News,2026-12-01T04:40:00Z,https://example.org/testdaten/0306,en
+SAP,[TEST] SAP reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2026-12-01T09:25:00Z,https://example.org/testdaten/0307,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-12-01T10:56:00Z,https://example.org/testdaten/0305,en
+NVDA,[TEST] Nvidia little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2026-12-01T17:19:00Z,https://example.org/testdaten/0304,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Muster Finance,2026-12-01T20:41:00Z,https://example.org/testdaten/0308,en
+SAP,[TEST] SAP falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Muster Finance,2026-12-02T01:15:00Z,https://example.org/testdaten/0312,en
+NVDA,[TEST] Nvidia in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-12-02T03:28:00Z,https://example.org/testdaten/0309,en
+MSFT,[TEST] Microsoft gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Muster Finance,2026-12-02T11:42:00Z,https://example.org/testdaten/0310,en
+SAP,[TEST] What to know about SAP this week,An overview of the dates for the coming days.,Muster Finance,2026-12-02T13:21:00Z,https://example.org/testdaten/0311,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2026-12-02T16:37:00Z,https://example.org/testdaten/0313,en
+MSFT,[TEST] No profit warning expected from Microsoft,Analysts do not expect a change to the forecast.,Demo Wire,2026-12-02T18:12:00Z,https://example.org/testdaten/fall-t18,en
+NVDA,[TEST] Record revenue at Nvidia as data center demand surges,Revenue reached a new record in this fictional report.,Beispiel News,2026-12-02T21:40:00Z,https://example.org/testdaten/fall-t17,en
+SPY,[TEST] S&P 500 slips after broad market selloff,The decline affected most sectors.,Beispiel News,2026-12-03T11:36:00Z,https://example.org/testdaten/0318,en
+TSLA,[TEST] Tesla little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2026-12-03T12:00:00Z,https://example.org/testdaten/0319,en
+SAP,[TEST] What to know about SAP this week,An overview of the dates for the coming days.,Demo Wire,2026-12-03T13:10:00Z,https://example.org/testdaten/0317,en
+MSFT,[TEST] Microsoft gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Muster Finance,2026-12-03T18:43:00Z,https://example.org/testdaten/0316,en
+NVDA,[TEST] Improved forecast supports Nvidia,The new forecast is better than the previous one.,Muster Finance,2026-12-03T20:18:00Z,https://example.org/testdaten/0315,en
+SPY,[TEST] S&P 500 hits record,The index closed at a record high in this fictional report.,Muster Finance,2026-12-03T21:15:00Z,https://example.org/testdaten/fall-t13,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Demo Wire,2026-12-03T23:02:00Z,https://example.org/testdaten/0314,en
+MSFT,[TEST] Microsoft beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-12-04T06:01:00Z,https://example.org/testdaten/0322,en
+SAP,[TEST] Analysts keep their view on SAP unchanged,The average rating remains the same.,Beispiel News,2026-12-04T07:38:00Z,https://example.org/testdaten/0323,en
+SPY,[TEST] S&P 500 beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-12-04T14:59:00Z,https://example.org/testdaten/0324,en
+NVDA,[TEST] Nvidia in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-12-04T18:55:00Z,https://example.org/testdaten/0321,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Beispiel News,2026-12-04T19:32:00Z,https://example.org/testdaten/0325,en
+NVDA,[TEST] Lower forecast puts Nvidia under pressure,The new forecast is worse than the previous one.,Muster Finance,2026-12-04T22:56:00Z,https://example.org/testdaten/0320,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Muster Finance,2026-12-05T01:14:00Z,https://example.org/testdaten/0328,en
+SPY,[TEST] S&P 500 rises after better than expected figures,The figures were stronger than expected.,Beispiel News,2026-12-05T02:22:00Z,https://example.org/testdaten/0327,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-12-05T03:30:00Z,https://example.org/testdaten/0326,en
+MSFT,[TEST] Investors upbeat on strong Microsoft outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-12-06T14:36:00Z,https://example.org/testdaten/0329,en
+SAP,[TEST] SAP startet freundlich in die Handelswoche,Der Handel verlief insgesamt ruhig.,Beispiel News,2026-12-07T08:30:00Z,https://example.org/testdaten/fall-deutsch,de
+NVDA,[TEST] Improved forecast supports Nvidia,The new forecast is better than the previous one.,Muster Finance,2026-12-07T09:42:00Z,https://example.org/testdaten/0330,en
+SPY,[TEST] Analysts keep their view on S&P 500 unchanged,The average rating remains the same.,Muster Finance,2026-12-07T10:05:00Z,https://example.org/testdaten/0334,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Beispiel News,2026-12-07T10:37:00Z,https://example.org/testdaten/0331,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2026-12-07T17:32:00Z,https://example.org/testdaten/0335,en
+MSFT,[TEST] Microsoft gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-12-07T17:56:00Z,https://example.org/testdaten/0332,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-12-07T20:45:00Z,https://example.org/testdaten/0336,en
+SAP,[TEST] SAP slips after broad market selloff,The decline affected most sectors.,Muster Finance,2026-12-07T21:13:00Z,https://example.org/testdaten/0333,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Muster Finance,2026-12-08T02:24:00Z,https://example.org/testdaten/0338,en
+SPY,[TEST] S&P 500 reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2026-12-08T07:24:00Z,https://example.org/testdaten/0341,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Beispiel News,2026-12-08T09:23:00Z,https://example.org/testdaten/0339,en
+TSLA,[TEST] Tesla gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-12-08T09:44:00Z,https://example.org/testdaten/0342,en
+NVDA,[TEST] Nvidia little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-12-08T11:46:00Z,https://example.org/testdaten/0337,en
+MSFT,[TEST] Nvidia and Microsoft expand cloud partnership,Both companies plan further cooperation in this fictional report.,Beispiel News,2026-12-08T14:30:00Z,https://example.org/testdaten/fall-zwei-wertpapiere,en
+NVDA,[TEST] Nvidia and Microsoft expand cloud partnership,Both companies plan further cooperation in this fictional report.,Beispiel News,2026-12-08T14:30:00Z,https://example.org/testdaten/fall-zwei-wertpapiere,en
+SAP,[TEST] Investors upbeat on strong SAP outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-12-08T20:32:00Z,https://example.org/testdaten/0340,en
+MSFT,[TEST] Weak demand weighs on Microsoft outlook,Analysts expect a weaker quarter.,Muster Finance,2026-12-09T04:02:00Z,https://example.org/testdaten/0345,en
+NVDA,[TEST] Nvidia in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-12-09T06:05:00Z,https://example.org/testdaten/0344,en
+SAP,[TEST] Improved forecast supports SAP,The new forecast is better than the previous one.,Demo Wire,2026-12-09T06:57:00Z,https://example.org/testdaten/0346,en
+SPY,[TEST] Investors upbeat on strong S&P 500 outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-12-09T07:19:00Z,https://example.org/testdaten/0347,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Muster Finance,2026-12-09T18:48:00Z,https://example.org/testdaten/0343,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-12-09T23:34:00Z,https://example.org/testdaten/0348,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Demo Wire,2026-12-10T02:55:00Z,https://example.org/testdaten/0349,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-12-10T06:09:00Z,https://example.org/testdaten/0350,en
+MSFT,[TEST] Microsoft in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2026-12-10T07:29:00Z,https://example.org/testdaten/0351,en
+SPY,[TEST] Investors upbeat on strong S&P 500 outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-12-10T11:22:00Z,https://example.org/testdaten/0353,en
+SAP,[TEST] SAP beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-12-10T13:35:00Z,https://example.org/testdaten/0352,en
+TSLA,[TEST] What to know about Tesla this week,An overview of the dates for the coming days.,Beispiel News,2026-12-10T16:24:00Z,https://example.org/testdaten/0354,en
+TSLA,[TEST] Tesla in focus as new quarter begins,The next figures are due later in the quarter.,Muster Finance,2026-12-10T17:38:00Z,https://example.org/testdaten/0355,en
+NVDA,[TEST] Lower forecast puts Nvidia under pressure,The new forecast is worse than the previous one.,Beispiel News,2026-12-11T01:23:00Z,https://example.org/testdaten/0356,en
+TSLA,[TEST] Weak demand weighs on Tesla outlook,Analysts expect a weaker quarter.,Muster Finance,2026-12-11T04:30:00Z,https://example.org/testdaten/0360,en
+SAP,[TEST] Weak demand weighs on SAP outlook,Analysts expect a weaker quarter.,Beispiel News,2026-12-11T11:26:00Z,https://example.org/testdaten/0359,en
+MSFT,[TEST] Microsoft little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-12-11T11:36:00Z,https://example.org/testdaten/0358,en
+TSLA,[TEST] Tesla shares steady before the weekend,,Demo Wire,2026-12-11T19:05:00Z,https://example.org/testdaten/fall-ohne-zusammenfassung,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Muster Finance,2026-12-11T22:20:00Z,https://example.org/testdaten/0357,en
+NVDA,[TEST] Nvidia falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Muster Finance,2026-12-12T06:06:00Z,https://example.org/testdaten/0361,en
+SAP,[TEST] SAP rises after better than expected figures,The figures were stronger than expected.,Beispiel News,2026-12-12T07:02:00Z,https://example.org/testdaten/0362,en
+TSLA,[TEST] Lower forecast puts Tesla under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-12-12T10:02:00Z,https://example.org/testdaten/0364,en
+SPY,[TEST] S&P 500 misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2026-12-12T13:53:00Z,https://example.org/testdaten/0363,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2026-12-13T01:47:00Z,https://example.org/testdaten/0365,en
+TSLA,[TEST] What to know about Tesla this week,An overview of the dates for the coming days.,Muster Finance,2026-12-13T05:10:00Z,https://example.org/testdaten/0366,en
+NVDA,[TEST] Improved forecast supports Nvidia,The new forecast is better than the previous one.,Muster Finance,2026-12-14T01:59:00Z,https://example.org/testdaten/0368,en
+SAP,[TEST] SAP publishes dates for the coming year,The calendar lists the most important dates.,,2026-12-14T09:20:00Z,https://example.org/testdaten/fall-ohne-quelle,en
+SAP,[TEST] SAP misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2026-12-14T18:11:00Z,https://example.org/testdaten/0370,en
+TSLA,[TEST] Improved forecast supports Tesla,The new forecast is better than the previous one.,Muster Finance,2026-12-14T20:28:00Z,https://example.org/testdaten/0372,en
+MSFT,[TEST] Microsoft rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2026-12-14T20:54:00Z,https://example.org/testdaten/0369,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Muster Finance,2026-12-14T21:10:00Z,https://example.org/testdaten/0367,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Muster Finance,2026-12-14T23:50:00Z,https://example.org/testdaten/0371,en
+TSLA,[TEST] Analysts keep their view on Tesla unchanged,The average rating remains the same.,Beispiel News,2026-12-15T12:03:00Z,https://example.org/testdaten/0377,en
+SAP,[TEST] Weak demand weighs on SAP outlook,Analysts expect a weaker quarter.,Demo Wire,2026-12-15T13:49:00Z,https://example.org/testdaten/0375,en
+NVDA,[TEST] Nvidia presents at technology conference,The presentation is part of a regular event.,Muster Finance,2026-12-15T16:00:00Z,,en
+SPY,[TEST] S&P 500 closes flat,The closing price was close to the previous day.,Beispiel News,2026-12-15T16:22:00Z,https://example.org/testdaten/0376,en
+MSFT,[TEST] Lower forecast puts Microsoft under pressure,The new forecast is worse than the previous one.,Muster Finance,2026-12-15T18:27:00Z,https://example.org/testdaten/0374,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2026-12-15T18:35:00Z,https://example.org/testdaten/0373,en
+MSFT,[TEST] Microsoft reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2026-12-16T00:30:00Z,https://example.org/testdaten/0380,en
+SAP,[TEST] Weak demand weighs on SAP outlook,Analysts expect a weaker quarter.,Beispiel News,2026-12-16T01:51:00Z,https://example.org/testdaten/0383,en
+SAP,[TEST] Analysts keep their view on SAP unchanged,The average rating remains the same.,Muster Finance,2026-12-16T09:46:00Z,https://example.org/testdaten/0382,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Muster Finance,2026-12-16T10:04:00Z,https://example.org/testdaten/0378,en
+TSLA,[TEST] Investors upbeat on strong Tesla outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-12-16T10:24:00Z,https://example.org/testdaten/0384,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Demo Wire,2026-12-16T11:38:00Z,https://example.org/testdaten/0381,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Muster Finance,2026-12-16T21:49:00Z,https://example.org/testdaten/0379,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Beispiel News,2026-12-17T01:11:00Z,https://example.org/testdaten/0385,en
+TSLA,[TEST] Tesla little changed ahead of jobs report,Trading volume was in line with the average.,Muster Finance,2026-12-17T03:02:00Z,https://example.org/testdaten/0389,en
+MSFT,[TEST] Lower forecast puts Microsoft under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-12-17T05:19:00Z,https://example.org/testdaten/0386,en
+SPY,[TEST] S&P 500 in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2026-12-17T12:43:00Z,https://example.org/testdaten/0388,en
+SAP,[TEST] Analysts keep their view on SAP unchanged,The average rating remains the same.,Muster Finance,2026-12-17T13:17:00Z,https://example.org/testdaten/0387,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2026-12-18T13:17:00Z,https://example.org/testdaten/0391,en
+MSFT,[TEST] Investors upbeat on strong Microsoft outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-12-18T13:42:00Z,https://example.org/testdaten/0392,en
+SAP,[TEST] SAP misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2026-12-18T14:08:00Z,https://example.org/testdaten/0393,en
+TSLA,[TEST] Tesla rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2026-12-18T17:52:00Z,https://example.org/testdaten/0395,en
+NVDA,[TEST] Nvidia in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2026-12-18T19:20:00Z,https://example.org/testdaten/0390,en
+SPY,[TEST] S&P 500 in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2026-12-18T23:32:00Z,https://example.org/testdaten/0394,en
+MSFT,[TEST] Microsoft misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2026-12-19T13:36:00Z,https://example.org/testdaten/0396,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Beispiel News,2026-12-19T15:24:00Z,https://example.org/testdaten/0397,en
+SPY,[TEST] S&P 500 trades sideways in quiet session,There was no major news during the session.,Muster Finance,2026-12-20T01:39:00Z,https://example.org/testdaten/0400,en
+NVDA,[TEST] Weak demand weighs on Nvidia outlook,Analysts expect a weaker quarter.,Demo Wire,2026-12-20T14:17:00Z,https://example.org/testdaten/0398,en
+SAP,[TEST] What to know about SAP this week,An overview of the dates for the coming days.,Muster Finance,2026-12-20T23:03:00Z,https://example.org/testdaten/0399,en
+NVDA,[TEST] Lower forecast puts Nvidia under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-12-21T00:05:00Z,https://example.org/testdaten/0402,en
+SAP,[TEST] Weak demand weighs on SAP outlook,Analysts expect a weaker quarter.,Demo Wire,2026-12-21T00:31:00Z,https://example.org/testdaten/0404,en
+NVDA,[TEST] Nvidia misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2026-12-21T05:06:00Z,https://example.org/testdaten/0401,en
+TSLA,[TEST] Weak demand weighs on Tesla outlook,Analysts expect a weaker quarter.,Demo Wire,2026-12-21T08:49:00Z,https://example.org/testdaten/0406,en
+SPY,[TEST] What to know about S&P 500 this week,An overview of the dates for the coming days.,Muster Finance,2026-12-21T16:52:00Z,https://example.org/testdaten/0405,en
+MSFT,[TEST] Microsoft little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-12-21T21:01:00Z,https://example.org/testdaten/0403,en
+SAP,[TEST] Lower forecast puts SAP under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-12-22T00:29:00Z,https://example.org/testdaten/0410,en
+NVDA,[TEST] Nvidia falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Muster Finance,2026-12-22T00:37:00Z,https://example.org/testdaten/0408,en
+MSFT,[TEST] What to know about Microsoft this week,An overview of the dates for the coming days.,Demo Wire,2026-12-22T05:03:00Z,https://example.org/testdaten/0409,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-12-22T12:04:00Z,https://example.org/testdaten/0412,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2026-12-22T19:14:00Z,https://example.org/testdaten/0407,en
+TSLA,[TEST] Tesla slips after broad market selloff,The decline affected most sectors.,Muster Finance,2026-12-22T20:07:00Z,https://example.org/testdaten/0411,en
+TSLA,[TEST] Tesla slips after broad market selloff,The decline affected most sectors.,Muster Finance,2026-12-23T00:32:00Z,https://example.org/testdaten/0417,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Muster Finance,2026-12-23T02:07:00Z,https://example.org/testdaten/0414,en
+SAP,[TEST] SAP reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2026-12-23T13:40:00Z,https://example.org/testdaten/0416,en
+MSFT,[TEST] Lower forecast puts Microsoft under pressure,The new forecast is worse than the previous one.,Muster Finance,2026-12-23T20:10:00Z,https://example.org/testdaten/0415,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-12-23T21:48:00Z,https://example.org/testdaten/0413,en
+NVDA,[TEST] Nvidia trades sideways in quiet session,There was no major news during the session.,Beispiel News,2026-12-24T04:49:00Z,https://example.org/testdaten/0418,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Beispiel News,2026-12-24T07:14:00Z,https://example.org/testdaten/0419,en
+SPY,[TEST] S&P 500 extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-12-24T11:57:00Z,https://example.org/testdaten/0422,en
+SAP,[TEST] SAP beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-12-24T12:01:00Z,https://example.org/testdaten/0421,en
+MSFT,[TEST] Microsoft rises after better than expected figures,The figures were stronger than expected.,Beispiel News,2026-12-24T13:07:00Z,https://example.org/testdaten/0420,en
+TSLA,[TEST] Tesla beats expectations in fictional survey,Survey participants report improved confidence.,Muster Finance,2026-12-24T14:28:00Z,https://example.org/testdaten/0423,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Muster Finance,2026-12-24T15:52:00Z,https://example.org/testdaten/0424,en
+TSLA,[TEST] Tesla in focus as new quarter begins,The next figures are due later in the quarter.,Muster Finance,2026-12-25T05:35:00Z,https://example.org/testdaten/0430,en
+TSLA,[TEST] Tesla little changed ahead of jobs report,Trading volume was in line with the average.,Muster Finance,2026-12-25T08:36:00Z,https://example.org/testdaten/0431,en
+SAP,[TEST] SAP extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2026-12-25T10:41:00Z,https://example.org/testdaten/0428,en
+SPY,[TEST] S&P 500 rises after better than expected figures,The figures were stronger than expected.,Demo Wire,2026-12-25T15:38:00Z,https://example.org/testdaten/0429,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Muster Finance,2026-12-25T16:27:00Z,https://example.org/testdaten/0425,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Muster Finance,2026-12-25T20:07:00Z,https://example.org/testdaten/0426,en
+MSFT,[TEST] Lower forecast puts Microsoft under pressure,The new forecast is worse than the previous one.,Demo Wire,2026-12-25T23:25:00Z,https://example.org/testdaten/0427,en
+NVDA,[TEST] Lower forecast puts Nvidia under pressure,The new forecast is worse than the previous one.,Muster Finance,2026-12-26T05:17:00Z,https://example.org/testdaten/0432,en
+SPY,[TEST] S&P 500 rises after better than expected figures,The figures were stronger than expected.,Demo Wire,2026-12-27T15:41:00Z,https://example.org/testdaten/0434,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-12-27T18:39:00Z,https://example.org/testdaten/0433,en
+TSLA,[TEST] Tesla beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-12-27T19:52:00Z,https://example.org/testdaten/0435,en
+TSLA,[TEST] Tesla beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2026-12-28T00:37:00Z,https://example.org/testdaten/0440,en
+MSFT,[TEST] Microsoft gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-12-28T11:05:00Z,https://example.org/testdaten/0438,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Demo Wire,2026-12-28T18:25:00Z,https://example.org/testdaten/0436,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2026-12-28T20:19:00Z,https://example.org/testdaten/0437,en
+SAP,[TEST] Weak demand weighs on SAP outlook,Analysts expect a weaker quarter.,Beispiel News,2026-12-28T20:26:00Z,https://example.org/testdaten/0439,en
+MSFT,[TEST] Microsoft slips after broad market selloff,The decline affected most sectors.,Demo Wire,2026-12-29T03:35:00Z,https://example.org/testdaten/0443,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Demo Wire,2026-12-29T04:32:00Z,https://example.org/testdaten/0442,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2026-12-29T15:38:00Z,https://example.org/testdaten/0441,en
+TSLA,[TEST] Tesla slips after broad market selloff,The decline affected most sectors.,Beispiel News,2026-12-29T20:18:00Z,https://example.org/testdaten/0446,en
+SPY,[TEST] Weak demand weighs on S&P 500 outlook,Analysts expect a weaker quarter.,Beispiel News,2026-12-29T20:41:00Z,https://example.org/testdaten/0445,en
+SAP,[TEST] SAP slips after broad market selloff,The decline affected most sectors.,Demo Wire,2026-12-29T21:51:00Z,https://example.org/testdaten/0444,en
+TSLA,[TEST] Tesla in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2026-12-30T02:45:00Z,https://example.org/testdaten/0452,en
+MSFT,[TEST] Microsoft slips after broad market selloff,The decline affected most sectors.,Demo Wire,2026-12-30T08:44:00Z,https://example.org/testdaten/0449,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2026-12-30T12:12:00Z,https://example.org/testdaten/0447,en
+NVDA,[TEST] Nvidia rises after better than expected figures,The figures were stronger than expected.,Beispiel News,2026-12-30T12:22:00Z,https://example.org/testdaten/0448,en
+SAP,[TEST] SAP reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2026-12-30T14:17:00Z,https://example.org/testdaten/0450,en
+SPY,[TEST] S&P 500 little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2026-12-30T16:56:00Z,https://example.org/testdaten/0451,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Beispiel News,2026-12-31T00:02:00Z,https://example.org/testdaten/0459,en
+MSFT,[TEST] Weak demand weighs on Microsoft outlook,Analysts expect a weaker quarter.,Demo Wire,2026-12-31T03:14:00Z,https://example.org/testdaten/0456,en
+SAP,[TEST] SAP extends losses in volatile session,Volatility increased towards the end of the session.,Muster Finance,2026-12-31T06:55:00Z,https://example.org/testdaten/0458,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Demo Wire,2026-12-31T09:18:00Z,https://example.org/testdaten/0454,en
+MSFT,[TEST] Microsoft falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Demo Wire,2026-12-31T10:59:00Z,https://example.org/testdaten/0455,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Demo Wire,2026-12-31T11:11:00Z,https://example.org/testdaten/0453,en
+TSLA,[TEST] Analysts keep their view on Tesla unchanged,The average rating remains the same.,Demo Wire,2026-12-31T16:31:00Z,https://example.org/testdaten/0460,en
+SAP,[TEST] SAP in focus as new quarter begins,The next figures are due later in the quarter.,Muster Finance,2026-12-31T16:46:00Z,https://example.org/testdaten/0457,en
+SPY,[TEST] What to know about S&P 500 this week,An overview of the dates for the coming days.,Beispiel News,2027-01-01T08:08:00Z,https://example.org/testdaten/0464,en
+MSFT,[TEST] Microsoft misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2027-01-01T08:18:00Z,https://example.org/testdaten/0462,en
+TSLA,[TEST] Improved forecast supports Tesla,The new forecast is better than the previous one.,Demo Wire,2027-01-01T09:24:00Z,https://example.org/testdaten/0465,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Demo Wire,2027-01-01T09:59:00Z,https://example.org/testdaten/0461,en
+TSLA,[TEST] Tesla little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2027-01-01T18:18:00Z,https://example.org/testdaten/0466,en
+SAP,[TEST] Improved forecast supports SAP,The new forecast is better than the previous one.,Muster Finance,2027-01-01T21:21:00Z,https://example.org/testdaten/0463,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Beispiel News,2027-01-02T04:20:00Z,https://example.org/testdaten/0467,en
+SAP,[TEST] SAP slips after broad market selloff,The decline affected most sectors.,Demo Wire,2027-01-02T22:42:00Z,https://example.org/testdaten/0468,en
+MSFT,[TEST] Microsoft reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2027-01-03T01:48:00Z,https://example.org/testdaten/0470,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Demo Wire,2027-01-03T02:50:00Z,https://example.org/testdaten/0469,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Beispiel News,2027-01-04T02:14:00Z,https://example.org/testdaten/0473,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Demo Wire,2027-01-04T03:23:00Z,https://example.org/testdaten/0471,en
+SAP,[TEST] SAP little changed ahead of jobs report,Trading volume was in line with the average.,Muster Finance,2027-01-04T04:30:00Z,https://example.org/testdaten/0475,en
+SAP,[TEST] SAP closes flat,The closing price was close to the previous day.,Muster Finance,2027-01-04T06:20:00Z,https://example.org/testdaten/0474,en
+TSLA,[TEST] Tesla little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2027-01-04T10:12:00Z,https://example.org/testdaten/0477,en
+SPY,[TEST] S&P 500 misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2027-01-04T11:45:00Z,https://example.org/testdaten/0476,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2027-01-04T12:39:00Z,https://example.org/testdaten/0472,en
+MSFT,[TEST] Lower forecast puts Microsoft under pressure,The new forecast is worse than the previous one.,Beispiel News,2027-01-05T00:06:00Z,https://example.org/testdaten/0480,en
+SAP,[TEST] SAP little changed ahead of jobs report,Trading volume was in line with the average.,Muster Finance,2027-01-05T09:20:00Z,https://example.org/testdaten/0481,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Muster Finance,2027-01-05T11:12:00Z,https://example.org/testdaten/0483,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Beispiel News,2027-01-05T17:55:00Z,https://example.org/testdaten/0478,en
+NVDA,[TEST] Nvidia falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Beispiel News,2027-01-05T18:10:00Z,https://example.org/testdaten/0479,en
+SPY,[TEST] S&P 500 rises after better than expected figures,The figures were stronger than expected.,Beispiel News,2027-01-05T23:33:00Z,https://example.org/testdaten/0482,en
+NVDA,[TEST] Improved forecast supports Nvidia,The new forecast is better than the previous one.,Demo Wire,2027-01-06T00:12:00Z,https://example.org/testdaten/0484,en
+NVDA,[TEST] Nvidia little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2027-01-06T05:19:00Z,https://example.org/testdaten/0485,en
+TSLA,[TEST] Tesla little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2027-01-06T07:47:00Z,https://example.org/testdaten/0488,en
+MSFT,[TEST] Microsoft beats expectations in fictional survey,Survey participants report improved confidence.,Muster Finance,2027-01-06T09:30:00Z,https://example.org/testdaten/0486,en
+SAP,[TEST] Lower forecast puts SAP under pressure,The new forecast is worse than the previous one.,Demo Wire,2027-01-06T09:54:00Z,https://example.org/testdaten/0487,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Beispiel News,2027-01-07T02:27:00Z,https://example.org/testdaten/0495,en
+SPY,[TEST] S&P 500 reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Beispiel News,2027-01-07T06:19:00Z,https://example.org/testdaten/0493,en
+MSFT,[TEST] Improved forecast supports Microsoft,The new forecast is better than the previous one.,Demo Wire,2027-01-07T08:58:00Z,https://example.org/testdaten/0491,en
+SAP,[TEST] SAP reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Beispiel News,2027-01-07T09:06:00Z,https://example.org/testdaten/0492,en
+NVDA,[TEST] Improved forecast supports Nvidia,The new forecast is better than the previous one.,Muster Finance,2027-01-07T09:25:00Z,https://example.org/testdaten/0490,en
+TSLA,[TEST] Lower forecast puts Tesla under pressure,The new forecast is worse than the previous one.,Beispiel News,2027-01-07T10:45:00Z,https://example.org/testdaten/0494,en
+NVDA,[TEST] Nvidia closes flat,The closing price was close to the previous day.,Muster Finance,2027-01-07T22:48:00Z,https://example.org/testdaten/0489,en
+TSLA,[TEST] Tesla rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2027-01-08T04:04:00Z,https://example.org/testdaten/0501,en
+SAP,[TEST] SAP falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Muster Finance,2027-01-08T06:05:00Z,https://example.org/testdaten/0499,en
+SPY,[TEST] S&P 500 extends losses in volatile session,Volatility increased towards the end of the session.,Muster Finance,2027-01-08T06:59:00Z,https://example.org/testdaten/0500,en
+MSFT,[TEST] Analysts keep their view on Microsoft unchanged,The average rating remains the same.,Muster Finance,2027-01-08T10:25:00Z,https://example.org/testdaten/0498,en
+NVDA,[TEST] Improved forecast supports Nvidia,The new forecast is better than the previous one.,Demo Wire,2027-01-08T12:23:00Z,https://example.org/testdaten/0496,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Muster Finance,2027-01-08T18:47:00Z,https://example.org/testdaten/0497,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Demo Wire,2027-01-08T20:52:00Z,https://example.org/testdaten/0502,en
+MSFT,[TEST] Microsoft trades sideways in quiet session,There was no major news during the session.,Muster Finance,2027-01-09T02:04:00Z,https://example.org/testdaten/0504,en
+SAP,[TEST] SAP trades sideways in quiet session,There was no major news during the session.,Demo Wire,2027-01-09T12:26:00Z,https://example.org/testdaten/0505,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2027-01-09T13:36:00Z,https://example.org/testdaten/0506,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2027-01-09T15:39:00Z,https://example.org/testdaten/0503,en
+NVDA,[TEST] Investors upbeat on strong Nvidia outlook,The outlook improved compared with the previous quarter.,Muster Finance,2027-01-10T15:24:00Z,https://example.org/testdaten/0507,en
+TSLA,[TEST] Tesla gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2027-01-10T17:59:00Z,https://example.org/testdaten/0508,en
+NVDA,[TEST] Nvidia closes flat,The closing price was close to the previous day.,Muster Finance,2027-01-11T00:12:00Z,https://example.org/testdaten/0510,en
+TSLA,[TEST] Tesla gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2027-01-11T06:08:00Z,https://example.org/testdaten/0513,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Muster Finance,2027-01-11T14:10:00Z,https://example.org/testdaten/0509,en
+MSFT,[TEST] Lower forecast puts Microsoft under pressure,The new forecast is worse than the previous one.,Beispiel News,2027-01-11T18:45:00Z,https://example.org/testdaten/0511,en
+SAP,[TEST] SAP misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2027-01-11T20:15:00Z,https://example.org/testdaten/0512,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Muster Finance,2027-01-12T05:59:00Z,https://example.org/testdaten/0514,en
+SAP,[TEST] Analysts keep their view on SAP unchanged,The average rating remains the same.,Beispiel News,2027-01-12T06:01:00Z,https://example.org/testdaten/0516,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Demo Wire,2027-01-12T12:51:00Z,https://example.org/testdaten/0517,en
+MSFT,[TEST] Microsoft extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2027-01-12T21:28:00Z,https://example.org/testdaten/0515,en
+TSLA,[TEST] Tesla beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2027-01-13T04:15:00Z,https://example.org/testdaten/0522,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Muster Finance,2027-01-13T04:17:00Z,https://example.org/testdaten/0518,en
+SAP,[TEST] SAP closes flat,The closing price was close to the previous day.,Muster Finance,2027-01-13T09:57:00Z,https://example.org/testdaten/0520,en
+MSFT,[TEST] Improved forecast supports Microsoft,The new forecast is better than the previous one.,Muster Finance,2027-01-13T12:22:00Z,https://example.org/testdaten/0519,en
+SPY,[TEST] S&P 500 closes flat,The closing price was close to the previous day.,Beispiel News,2027-01-13T19:05:00Z,https://example.org/testdaten/0521,en
+TSLA,[TEST] Investors upbeat on strong Tesla outlook,The outlook improved compared with the previous quarter.,Beispiel News,2027-01-14T03:00:00Z,https://example.org/testdaten/0528,en
+MSFT,[TEST] Strong demand lifts Microsoft,Demand improved in most regions.,Demo Wire,2027-01-14T04:30:00Z,https://example.org/testdaten/0525,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Beispiel News,2027-01-14T05:30:00Z,https://example.org/testdaten/0524,en
+NVDA,[TEST] Nvidia rises after better than expected figures,The figures were stronger than expected.,Demo Wire,2027-01-14T08:56:00Z,https://example.org/testdaten/0523,en
+SAP,[TEST] SAP reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Beispiel News,2027-01-14T17:55:00Z,https://example.org/testdaten/0526,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2027-01-14T21:47:00Z,https://example.org/testdaten/0527,en
+SPY,[TEST] S&P 500 in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2027-01-15T09:42:00Z,https://example.org/testdaten/0534,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Demo Wire,2027-01-15T10:00:00Z,https://example.org/testdaten/0529,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Demo Wire,2027-01-15T12:23:00Z,https://example.org/testdaten/0530,en
+TSLA,[TEST] Improved forecast supports Tesla,The new forecast is better than the previous one.,Demo Wire,2027-01-15T17:01:00Z,https://example.org/testdaten/0535,en
+MSFT,[TEST] Analysts keep their view on Microsoft unchanged,The average rating remains the same.,Demo Wire,2027-01-15T19:33:00Z,https://example.org/testdaten/0531,en
+MSFT,[TEST] Microsoft trades sideways in quiet session,There was no major news during the session.,Demo Wire,2027-01-15T19:51:00Z,https://example.org/testdaten/0532,en
+TSLA,[TEST] Weak demand weighs on Tesla outlook,Analysts expect a weaker quarter.,Demo Wire,2027-01-15T21:22:00Z,https://example.org/testdaten/0536,en
+SAP,[TEST] SAP reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2027-01-15T21:46:00Z,https://example.org/testdaten/0533,en
+MSFT,[TEST] Investors upbeat on strong Microsoft outlook,The outlook improved compared with the previous quarter.,Demo Wire,2027-01-16T02:31:00Z,https://example.org/testdaten/0537,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2027-01-17T01:42:00Z,https://example.org/testdaten/0538,en
+MSFT,[TEST] Microsoft trades sideways in quiet session,There was no major news during the session.,Muster Finance,2027-01-17T10:43:00Z,https://example.org/testdaten/0539,en
+SPY,[TEST] Strong demand lifts S&P 500,Demand improved in most regions.,Demo Wire,2027-01-17T17:57:00Z,https://example.org/testdaten/0540,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Demo Wire,2027-01-17T18:19:00Z,https://example.org/testdaten/0541,en
+MSFT,[TEST] Microsoft trades sideways in quiet session,There was no major news during the session.,Demo Wire,2027-01-18T01:53:00Z,https://example.org/testdaten/0544,en
+SAP,[TEST] Analysts keep their view on SAP unchanged,The average rating remains the same.,Beispiel News,2027-01-18T04:11:00Z,https://example.org/testdaten/0546,en
+NVDA,[TEST] Improved forecast supports Nvidia,The new forecast is better than the previous one.,Demo Wire,2027-01-18T04:35:00Z,https://example.org/testdaten/0542,en
+NVDA,[TEST] Nvidia rises after better than expected figures,The figures were stronger than expected.,Demo Wire,2027-01-18T06:01:00Z,https://example.org/testdaten/0543,en
+TSLA,[TEST] Tesla slips after broad market selloff,The decline affected most sectors.,Demo Wire,2027-01-18T08:32:00Z,https://example.org/testdaten/0547,en
+SAP,[TEST] SAP falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Muster Finance,2027-01-18T21:21:00Z,https://example.org/testdaten/0545,en
+NVDA,[TEST] Improved forecast supports Nvidia,The new forecast is better than the previous one.,Muster Finance,2027-01-19T03:48:00Z,https://example.org/testdaten/0548,en
+SPY,[TEST] Improved forecast supports S&P 500,The new forecast is better than the previous one.,Muster Finance,2027-01-19T07:25:00Z,https://example.org/testdaten/0552,en
+TSLA,[TEST] Tesla beats expectations in fictional survey,Survey participants report improved confidence.,Demo Wire,2027-01-19T12:35:00Z,https://example.org/testdaten/0554,en
+NVDA,[TEST] Nvidia rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2027-01-19T12:44:00Z,https://example.org/testdaten/0549,en
+SAP,[TEST] SAP little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2027-01-19T15:39:00Z,https://example.org/testdaten/0551,en
+TSLA,[TEST] Strong demand lifts Tesla,Demand improved in most regions.,Beispiel News,2027-01-19T18:14:00Z,https://example.org/testdaten/0553,en
+MSFT,[TEST] Microsoft rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2027-01-19T21:47:00Z,https://example.org/testdaten/0550,en
+SAP,[TEST] Improved forecast supports SAP,The new forecast is better than the previous one.,Demo Wire,2027-01-20T00:31:00Z,https://example.org/testdaten/0558,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Beispiel News,2027-01-20T01:10:00Z,https://example.org/testdaten/0556,en
+MSFT,[TEST] Microsoft beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2027-01-20T09:28:00Z,https://example.org/testdaten/0557,en
+TSLA,[TEST] Tesla little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2027-01-20T10:43:00Z,https://example.org/testdaten/0559,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Muster Finance,2027-01-20T20:55:00Z,https://example.org/testdaten/0555,en
+TSLA,[TEST] Lower forecast puts Tesla under pressure,The new forecast is worse than the previous one.,Demo Wire,2027-01-20T22:06:00Z,https://example.org/testdaten/0560,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2027-01-21T08:13:00Z,https://example.org/testdaten/0562,en
+TSLA,[TEST] Investors upbeat on strong Tesla outlook,The outlook improved compared with the previous quarter.,Muster Finance,2027-01-21T09:21:00Z,https://example.org/testdaten/0565,en
+MSFT,[TEST] Microsoft misses expectations in fictional survey,Survey participants report declining confidence.,Demo Wire,2027-01-21T10:22:00Z,https://example.org/testdaten/0563,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Beispiel News,2027-01-21T12:21:00Z,https://example.org/testdaten/0566,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2027-01-21T15:04:00Z,https://example.org/testdaten/0561,en
+SAP,[TEST] SAP rises after better than expected figures,The figures were stronger than expected.,Beispiel News,2027-01-21T15:53:00Z,https://example.org/testdaten/0564,en
+SAP,[TEST] SAP closes flat,The closing price was close to the previous day.,Muster Finance,2027-01-22T07:01:00Z,https://example.org/testdaten/0569,en
+TSLA,[TEST] Tesla in focus as new quarter begins,The next figures are due later in the quarter.,Muster Finance,2027-01-22T08:34:00Z,https://example.org/testdaten/0570,en
+NVDA,[TEST] Weak demand weighs on Nvidia outlook,Analysts expect a weaker quarter.,Muster Finance,2027-01-22T15:02:00Z,https://example.org/testdaten/0567,en
+MSFT,[TEST] Strong demand lifts Microsoft,Demand improved in most regions.,Beispiel News,2027-01-22T17:42:00Z,https://example.org/testdaten/0568,en
+TSLA,[TEST] What to know about Tesla this week,An overview of the dates for the coming days.,Demo Wire,2027-01-22T23:15:00Z,https://example.org/testdaten/0571,en
+SAP,[TEST] What to know about SAP this week,An overview of the dates for the coming days.,Beispiel News,2027-01-23T11:20:00Z,https://example.org/testdaten/0574,en
+NVDA,[TEST] Analysts keep their view on Nvidia unchanged,The average rating remains the same.,Beispiel News,2027-01-23T14:10:00Z,https://example.org/testdaten/0572,en
+MSFT,[TEST] Microsoft reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2027-01-23T16:01:00Z,https://example.org/testdaten/0573,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Muster Finance,2027-01-24T05:34:00Z,https://example.org/testdaten/0575,en
+MSFT,[TEST] Analysts keep their view on Microsoft unchanged,The average rating remains the same.,Beispiel News,2027-01-24T14:47:00Z,https://example.org/testdaten/0576,en
+SAP,[TEST] SAP falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Beispiel News,2027-01-24T14:54:00Z,https://example.org/testdaten/0577,en
+SPY,[TEST] S&P 500 reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Demo Wire,2027-01-24T21:58:00Z,https://example.org/testdaten/0578,en
+TSLA,[TEST] Tesla reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Beispiel News,2027-01-25T04:48:00Z,https://example.org/testdaten/0583,en
+NVDA,[TEST] Lower forecast puts Nvidia under pressure,The new forecast is worse than the previous one.,Beispiel News,2027-01-25T05:52:00Z,https://example.org/testdaten/0580,en
+MSFT,[TEST] Microsoft rises after better than expected figures,The figures were stronger than expected.,Demo Wire,2027-01-25T12:30:00Z,https://example.org/testdaten/0581,en
+SAP,[TEST] Strong demand lifts SAP,Demand improved in most regions.,Demo Wire,2027-01-25T13:23:00Z,https://example.org/testdaten/0582,en
+NVDA,[TEST] Nvidia trades sideways in quiet session,There was no major news during the session.,Muster Finance,2027-01-25T13:44:00Z,https://example.org/testdaten/0579,en
+TSLA,[TEST] Tesla rises after better than expected figures,The figures were stronger than expected.,Demo Wire,2027-01-25T13:48:00Z,https://example.org/testdaten/0584,en
+SPY,[TEST] S&P 500 reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Muster Finance,2027-01-26T02:57:00Z,https://example.org/testdaten/0590,en
+MSFT,[TEST] What to know about Microsoft this week,An overview of the dates for the coming days.,Muster Finance,2027-01-26T04:22:00Z,https://example.org/testdaten/0587,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Muster Finance,2027-01-26T04:58:00Z,https://example.org/testdaten/0586,en
+SAP,[TEST] SAP little changed ahead of jobs report,Trading volume was in line with the average.,Beispiel News,2027-01-26T13:19:00Z,https://example.org/testdaten/0589,en
+NVDA,[TEST] Nvidia trades sideways in quiet session,There was no major news during the session.,Demo Wire,2027-01-26T15:28:00Z,https://example.org/testdaten/0585,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Beispiel News,2027-01-26T18:08:00Z,https://example.org/testdaten/0591,en
+SAP,[TEST] SAP in focus as new quarter begins,The next figures are due later in the quarter.,Beispiel News,2027-01-26T22:26:00Z,https://example.org/testdaten/0588,en
+TSLA,[TEST] Tesla rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2027-01-27T02:08:00Z,https://example.org/testdaten/0597,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Muster Finance,2027-01-27T04:23:00Z,https://example.org/testdaten/0594,en
+NVDA,[TEST] Nvidia beats expectations in fictional survey,Survey participants report improved confidence.,Beispiel News,2027-01-27T09:01:00Z,https://example.org/testdaten/0592,en
+NVDA,[TEST] Strong demand lifts Nvidia,Demand improved in most regions.,Beispiel News,2027-01-27T13:29:00Z,https://example.org/testdaten/0593,en
+SAP,[TEST] SAP trades sideways in quiet session,There was no major news during the session.,Demo Wire,2027-01-27T16:11:00Z,https://example.org/testdaten/0595,en
+SPY,[TEST] S&P 500 slips after broad market selloff,The decline affected most sectors.,Muster Finance,2027-01-27T18:32:00Z,https://example.org/testdaten/0596,en
+TSLA,[TEST] Tesla in focus as new quarter begins,The next figures are due later in the quarter.,Demo Wire,2027-01-28T02:37:00Z,https://example.org/testdaten/0604,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Muster Finance,2027-01-28T03:52:00Z,https://example.org/testdaten/0599,en
+MSFT,[TEST] Microsoft gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2027-01-28T04:22:00Z,https://example.org/testdaten/0600,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Beispiel News,2027-01-28T05:05:00Z,https://example.org/testdaten/0598,en
+SPY,[TEST] S&P 500 trades sideways in quiet session,There was no major news during the session.,Muster Finance,2027-01-28T16:15:00Z,https://example.org/testdaten/0602,en
+TSLA,[TEST] Strong demand lifts Tesla,Demand improved in most regions.,Muster Finance,2027-01-28T17:17:00Z,https://example.org/testdaten/0603,en
+SAP,[TEST] SAP gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2027-01-28T18:43:00Z,https://example.org/testdaten/0601,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Beispiel News,2027-01-29T07:51:00Z,https://example.org/testdaten/0605,en
+TSLA,[TEST] Tesla misses expectations in fictional survey,Survey participants report declining confidence.,Muster Finance,2027-01-29T08:16:00Z,https://example.org/testdaten/0610,en
+NVDA,[TEST] What to know about Nvidia this week,An overview of the dates for the coming days.,Beispiel News,2027-01-29T08:48:00Z,https://example.org/testdaten/0606,en
+MSFT,[TEST] Microsoft little changed ahead of jobs report,Trading volume was in line with the average.,Muster Finance,2027-01-29T11:28:00Z,https://example.org/testdaten/0608,en
+MSFT,[TEST] Investors upbeat on strong Microsoft outlook,The outlook improved compared with the previous quarter.,Muster Finance,2027-01-29T13:36:00Z,https://example.org/testdaten/0607,en
+SAP,[TEST] SAP rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2027-01-29T14:53:00Z,https://example.org/testdaten/0609,en
+TSLA,[TEST] Tesla falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Demo Wire,2027-01-29T19:03:00Z,https://example.org/testdaten/0611,en
+TSLA,[TEST] Lower forecast puts Tesla under pressure,The new forecast is worse than the previous one.,Demo Wire,2027-01-30T07:20:00Z,https://example.org/testdaten/0615,en
+SPY,[TEST] Investors upbeat on strong S&P 500 outlook,The outlook improved compared with the previous quarter.,Beispiel News,2027-01-30T10:28:00Z,https://example.org/testdaten/0614,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Muster Finance,2027-01-30T13:52:00Z,https://example.org/testdaten/0613,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Beispiel News,2027-01-30T20:04:00Z,https://example.org/testdaten/0612,en
+TSLA,[TEST] Weak demand weighs on Tesla outlook,Analysts expect a weaker quarter.,Beispiel News,2027-01-31T14:37:00Z,https://example.org/testdaten/0616,en
+SAP,[TEST] SAP reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Beispiel News,2027-02-01T03:10:00Z,https://example.org/testdaten/0620,en
+NVDA,[TEST] Nvidia little changed ahead of jobs report,Trading volume was in line with the average.,Muster Finance,2027-02-01T09:24:00Z,https://example.org/testdaten/0618,en
+NVDA,[TEST] Nvidia falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Beispiel News,2027-02-01T11:20:00Z,https://example.org/testdaten/0617,en
+MSFT,[TEST] Investors upbeat on strong Microsoft outlook,The outlook improved compared with the previous quarter.,Muster Finance,2027-02-01T12:18:00Z,https://example.org/testdaten/0619,en
+TSLA,[TEST] Tesla trades sideways in quiet session,There was no major news during the session.,Muster Finance,2027-02-01T13:37:00Z,https://example.org/testdaten/0622,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Muster Finance,2027-02-01T14:57:00Z,https://example.org/testdaten/0621,en
+TSLA,[TEST] Lower forecast puts Tesla under pressure,The new forecast is worse than the previous one.,Beispiel News,2027-02-02T03:48:00Z,https://example.org/testdaten/0627,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Muster Finance,2027-02-02T04:14:00Z,https://example.org/testdaten/0623,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2027-02-02T06:47:00Z,https://example.org/testdaten/0624,en
+MSFT,[TEST] Improved forecast supports Microsoft,The new forecast is better than the previous one.,Beispiel News,2027-02-02T07:03:00Z,https://example.org/testdaten/0625,en
+SAP,[TEST] SAP closes flat,The closing price was close to the previous day.,Demo Wire,2027-02-02T11:44:00Z,https://example.org/testdaten/0626,en
+MSFT,[TEST] Microsoft little changed ahead of jobs report,Trading volume was in line with the average.,Demo Wire,2027-02-03T04:01:00Z,https://example.org/testdaten/0630,en
+TSLA,[TEST] Lower forecast puts Tesla under pressure,The new forecast is worse than the previous one.,Muster Finance,2027-02-03T08:10:00Z,https://example.org/testdaten/0634,en
+SPY,[TEST] Analysts keep their view on S&P 500 unchanged,The average rating remains the same.,Beispiel News,2027-02-03T09:34:00Z,https://example.org/testdaten/0632,en
+TSLA,[TEST] Weak demand weighs on Tesla outlook,Analysts expect a weaker quarter.,Beispiel News,2027-02-03T11:20:00Z,https://example.org/testdaten/0633,en
+SAP,[TEST] SAP rises after better than expected figures,The figures were stronger than expected.,Muster Finance,2027-02-03T16:38:00Z,https://example.org/testdaten/0631,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Beispiel News,2027-02-03T22:58:00Z,https://example.org/testdaten/0628,en
+NVDA,[TEST] Nvidia gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Demo Wire,2027-02-03T23:30:00Z,https://example.org/testdaten/0629,en
+TSLA,[TEST] Tesla extends losses in volatile session,Volatility increased towards the end of the session.,Demo Wire,2027-02-04T03:42:00Z,https://example.org/testdaten/0640,en
+NVDA,[TEST] Nvidia reaches highest level in weeks on positive mood,Traders point to improving sentiment.,Beispiel News,2027-02-04T07:51:00Z,https://example.org/testdaten/0635,en
+TSLA,[TEST] Tesla slips after broad market selloff,The decline affected most sectors.,Demo Wire,2027-02-04T10:35:00Z,https://example.org/testdaten/0641,en
+MSFT,[TEST] Analysts keep their view on Microsoft unchanged,The average rating remains the same.,Demo Wire,2027-02-04T11:32:00Z,https://example.org/testdaten/0637,en
+NVDA,[TEST] Nvidia slips after broad market selloff,The decline affected most sectors.,Muster Finance,2027-02-04T12:47:00Z,https://example.org/testdaten/0636,en
+SPY,[TEST] S&P 500 gains as analysts turn more optimistic,Several analysts describe a strong start to the quarter.,Muster Finance,2027-02-04T20:44:00Z,https://example.org/testdaten/0639,en
+SAP,[TEST] Lower forecast puts SAP under pressure,The new forecast is worse than the previous one.,Beispiel News,2027-02-04T21:47:00Z,https://example.org/testdaten/0638,en
+NVDA,[TEST] Nvidia falls as investors turn cautious,Concerns about slowing growth put pressure on prices.,Demo Wire,2027-02-05T01:11:00Z,https://example.org/testdaten/0643,en
+MSFT,[TEST] Microsoft misses expectations in fictional survey,Survey participants report declining confidence.,Beispiel News,2027-02-05T05:24:00Z,https://example.org/testdaten/0644,en
+SPY,[TEST] What to know about S&P 500 this week,An overview of the dates for the coming days.,Beispiel News,2027-02-05T08:29:00Z,https://example.org/testdaten/0647,en
+NVDA,[TEST] Nvidia extends losses in volatile session,Volatility increased towards the end of the session.,Beispiel News,2027-02-05T10:34:00Z,https://example.org/testdaten/0642,en
+TSLA,[TEST] Tesla slips after broad market selloff,The decline affected most sectors.,Demo Wire,2027-02-05T12:53:00Z,https://example.org/testdaten/0649,en
+TSLA,[TEST] Tesla closes flat,The closing price was close to the previous day.,Beispiel News,2027-02-05T13:42:00Z,https://example.org/testdaten/0648,en
+SAP,[TEST] What to know about SAP this week,An overview of the dates for the coming days.,Demo Wire,2027-02-05T19:19:00Z,https://example.org/testdaten/0646,en
+MSFT,[TEST] Microsoft closes flat,The closing price was close to the previous day.,Muster Finance,2027-02-05T20:11:00Z,https://example.org/testdaten/0645,en
