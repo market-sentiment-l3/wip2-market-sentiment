@@ -39,15 +39,15 @@ test('/api/methodik liefert die Werte für LF-26 auch ohne Datenbank', async () 
     assert.equal(antwort.status, 200);
     const m = antwort.jsonBody;
     assert.deepEqual(m.quellen.map((q) => q.name), ['Finnhub', 'RSS', 'Alpha Vantage']);
-    assert.ok(m.quellen.every((q) => q.letzterImport === null));
+    assert.ok(m.quellen.every((q) => q.letzter_import === null));
     assert.equal(m.verfahren.version, '1.0');
     assert.equal(m.verfahren.schritte.length, 6);
     assert.deepEqual(m.schwellen, { positiv: 0.05, negativ: -0.05 });
     assert.equal(m.gewichtung.nachrichten + m.gewichtung.kurse, 1);
-    assert.equal(m.gewichtung.halbwertszeitTage, 7);
-    assert.equal(m.gewichtung.mindestanzahlNachrichten, 5);
+    assert.equal(m.gewichtung.halbwertszeit_tage, 7);
+    assert.equal(m.gewichtung.mindestanzahl_nachrichten, 5);
     assert.deepEqual(m.skala, { min: 0, neutral: 50, max: 100 });
-    assert.equal(m.kalibrierung.trefferquoteProzent, null);
+    assert.equal(m.kalibrierung.trefferquote_prozent, null);
     assert.equal(m.lexikon.groesse, null);
     assert.ok(Object.isFrozen(METHODIK));
   } finally {

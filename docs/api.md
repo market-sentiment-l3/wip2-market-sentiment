@@ -1,6 +1,6 @@
 # API-Schnittstelle zwischen Backend und Frontend
 
-Ticket MS-53 · Stand 26.12.2026 · Backend: Natnael Keleta · Frontend: Luisa Cordes (abgestimmt, PR 15)
+Ticket MS-53 · Stand 27.12.2026 · Backend: Natnael Keleta · Frontend: Luisa Cordes (abgestimmt, PR 15)
 
 Dieses Dokument legt fest, welche Endpunkte es gibt und wie die Daten aussehen. Backend (MS-33 bis MS-35) und Frontend
 (MS-44, MS-46, MS-47) können damit parallel arbeiten. Grundlage ist das Pflichtenheft v0.4, Kap. 5, 6 und 8. Wo das
@@ -21,18 +21,18 @@ Alle Zahlen und Nachrichten in den Beispielen sind erfunden. Lange Listen sind a
 | [`DELETE /api/beobachtungsliste/{wertpapier_id}`](#delete-apibeobachtungslistewertpapier_id) | Wertpapier entfernen | Muss | MS-34, umgesetzt |
 | [`GET /api/einstellungen`](#get-apieinstellungen) | Eigene Einstellungen | Muss | MS-34, umgesetzt |
 | [`PUT /api/einstellungen`](#put-apieinstellungen) | Einstellungen speichern | Muss | MS-34, umgesetzt |
-| [`GET /api/sentiment`](#get-apisentiment) | Score, Verteilung, Trend, Verlauf | Muss | MS-35 |
-| [`GET /api/nachrichten`](#get-apinachrichten) | Bewertete Nachrichten, 25 je Seite | Muss | MS-35 |
-| [`GET /api/nachrichten/{id}`](#get-apinachrichtenid) | Detail mit Treffern und Rechnung | Muss | MS-35 |
-| [`GET /api/kurse`](#get-apikurse) | Kursverlauf und Kurs-Score | Muss | noch keinem Ticket zugeordnet |
-| [`GET /api/datenstatus`](#get-apidatenstatus) | Datenstand je Wertpapier | Muss | Daten MS-39, Endpunkt noch keinem Ticket zugeordnet |
-| [`GET /api/auswertungen`](#get-apiauswertungen) | Eigene Auswertungen | Muss | MS-35 |
-| [`POST /api/auswertungen`](#post-apiauswertungen) | Auswertung speichern | Muss | MS-35 |
-| [`GET /api/auswertungen/{id}`](#get-apiauswertungenid) | Eine Auswertung öffnen | Muss | MS-35 |
-| [`DELETE /api/auswertungen/{id}`](#delete-apiauswertungenid) | Eine Auswertung löschen | Muss | MS-35 |
-| [`GET /api/auswertungen/vergleich`](#get-apiauswertungenvergleich) | Zwei Auswertungen vergleichen | Muss | MS-35 |
-| [`GET /api/rangliste`](#get-apirangliste) | Scores aller beobachteten Wertpapiere | Soll | noch keinem Ticket zugeordnet |
-| [`GET /api/lexikon`](#get-apilexikon) | Lexikon durchsuchen | Soll, Ergänzung | noch keinem Ticket zugeordnet |
+| [`GET /api/sentiment`](#get-apisentiment) | Score, Verteilung, Trend, Verlauf | Muss | MS-35, umgesetzt |
+| [`GET /api/nachrichten`](#get-apinachrichten) | Bewertete Nachrichten, 25 je Seite | Muss | MS-35, umgesetzt |
+| [`GET /api/nachrichten/{id}`](#get-apinachrichtenid) | Detail mit Treffern und Rechnung | Muss | MS-35, umgesetzt |
+| [`GET /api/kurse`](#get-apikurse) | Kursverlauf und Kurs-Score | Muss | Milad (Daten MS-38) |
+| [`GET /api/datenstatus`](#get-apidatenstatus) | Datenstand je Wertpapier | Muss | Milad (Daten MS-39) |
+| [`GET /api/auswertungen`](#get-apiauswertungen) | Eigene Auswertungen | Muss | MS-35, umgesetzt |
+| [`POST /api/auswertungen`](#post-apiauswertungen) | Auswertung speichern | Muss | MS-35, umgesetzt |
+| [`GET /api/auswertungen/{id}`](#get-apiauswertungenid) | Eine Auswertung öffnen | Muss | MS-35, umgesetzt |
+| [`DELETE /api/auswertungen/{id}`](#delete-apiauswertungenid) | Eine Auswertung löschen | Muss | MS-35, umgesetzt |
+| [`GET /api/auswertungen/vergleich`](#get-apiauswertungenvergleich) | Zwei Auswertungen vergleichen | Muss | MS-35, umgesetzt |
+| [`GET /api/rangliste`](#get-apirangliste) | Scores aller beobachteten Wertpapiere | Soll | Sesina (Daten MS-42) |
+| [`GET /api/lexikon`](#get-apilexikon) | Lexikon durchsuchen | Soll, Ergänzung | Sesina (Daten MS-40) |
 | [`GET /api/korrelation`](#get-apikorrelation) | Korrelation Sentiment und Kurs | Kann | – |
 | [`GET`, `POST`, `DELETE /api/alarme`](#apialarme) | Schwellenwert-Regeln | Kann | – |
 | [`GET`, `PUT /api/benachrichtigungen`](#apibenachrichtigungen) | Benachrichtigungen | Kann | – |
@@ -134,9 +134,6 @@ Fragt die Datenbank nicht an. Mit `?pruefen=datenbank` wird die Verbindung getes
 
 Werte für das Panel „Datenquellen & Analyseweg“ und die Seite Sentiment-Analyse. Ohne Datenbank sind `letzter_import` und
 `lexikon.groesse` gleich `null`. `trefferquote_prozent` bleibt `null` bis zur Kalibrierung (MS-43).
-
-> **Noch anzupassen:** Der Endpunkt liefert sieben Felder zurzeit in anderer Schreibweise, siehe
-> [Offene Punkte](#offene-punkte), Nr. 1. Das Beispiel zeigt die vereinbarten Namen.
 
 ```json
 {
@@ -305,11 +302,15 @@ Fehler: 400, wenn der Zeitraum nicht 7, 30 oder 90 ist oder das Wertpapier nicht
 ```
 
 - `anzahl` zählt nur bewertete Nachrichten. Sie stimmt mit `gesamt` von `/api/nachrichten` ohne Klassenfilter überein.
-- `trend` ist der Gesamt-Score am Ende minus der am Anfang des Verlaufs, in Punkten.
+- `trend` ist der Gesamt-Score am Ende minus der am Anfang des Verlaufs, in Punkten. Bei weniger als zwei Tageswerten ist
+  er `null`.
 - `verlauf` hat höchstens einen Eintrag je Tag, aufsteigend sortiert. Tage ohne Werte fehlen.
 - `wenig_daten` ist `true` bei weniger als 5 Nachrichten. Das Frontend graut den Score dann aus.
 - Fehlen Kurse, ist `score.kurse` gleich `null` und `score.gesamt` gleich dem Nachrichten-Score. Das Frontend zeigt
   dazu einen Hinweis.
+- Fehlen Nachrichten, sind `score.nachrichten` und `score.gesamt` gleich `null`, auch wenn es Kurse gibt.
+- `aktualitaet` beschreibt die Nachrichten: `letzter_import` ist der letzte Lauf von Finnhub, `letzte_nachricht` die neueste
+  im Zeitraum. `status` ist `veraltet`, wenn der Import länger als 16 Stunden zurückliegt oder es noch keinen gab.
 
 Gibt es im Zeitraum keine Daten, ist das kein Fehler. Die Antwort hat Status 200, und das Frontend zeigt „Keine Daten im
 Zeitraum“:
@@ -386,6 +387,7 @@ alle Klassen. Die neuesten Nachrichten stehen zuerst. Das Dashboard nimmt die er
 
 - `gesamt`, `seiten` und `enthaelt_testdaten` gelten für alle Treffer, nicht nur für die aktuelle Seite.
 - `fehlende_felder` kann `zusammenfassung`, `url` und `quelle` enthalten. Daraus entsteht der Tooltip „unvollständig, fehlt …“.
+  Das fehlende Feld selbst ist `null`, auch `quelle` (in der Datenbank steht dann `unbekannt`).
 - Nicht bewertete Nachrichten (zum Beispiel deutsche) erscheinen nicht.
 
 ### GET /api/nachrichten/{id}
@@ -788,11 +790,9 @@ Diese Punkte legt das Pflichtenheft nicht oder anders fest:
 
 | Nr. | Punkt | Mit wem |
 |---|---|---|
-| 1 | `/api/methodik` umbenennen, bevor das Frontend es nutzt: `letzterImport`, `gewichtUeberschrift`, `verneinungFensterWoerter`, `halbwertszeitTage`, `mindestanzahlNachrichten`, `trefferquoteProzent`, `anzahlSchlagzeilen` in die Schreibweise mit Unterstrich | Natnael |
 | 3 | Die Bewertung (MS-41) muss `treffer` mit `begriff`, `polaritaet`, `verneint`, `feld` und `gewicht` speichern | Sesina |
 | 4 | Rangliste und Dashboard müssen für dasselbe Wertpapier denselben Score zeigen. Kap. 6.7 berechnet die Rangliste aus `score_tag`, Kap. 6.5 den Zeitraum-Score aus den einzelnen Bewertungen. Vorschlag: überall die Formel aus Kap. 6.5 | Sesina |
-| 5 | Die Sicht `v_datenstatus` aus Kap. 6.3 fehlt noch in `db/`. `import_lauf` speichert den Import je Quelle und nicht je Wertpapier | Milad, Ewa |
-| 6 | `kurse`, `datenstatus`, `rangliste` und `lexikon` stehen in keinem Backend-Ticket. Vorschlag: in MS-35 aufnehmen | Natnael, Elisabeth |
+| 5 | Die Sicht `v_datenstatus` aus Kap. 6.3 fehlt noch in `db/`. `import_lauf` speichert den Import je Quelle und nicht je Wertpapier. `/api/sentiment` nutzt deshalb bis dahin den letzten Lauf von Finnhub | Milad, Ewa |
 
 ## Gemeinsamer Test vor der Freigabe
 

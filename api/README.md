@@ -13,6 +13,9 @@ App `stapp-marketsentiment` und sind unter `/api/...` derselben Adresse wie das 
 | `GET /api/wertpapiere?suche=&typ=` | Aktive Wertpapiere nach Ticker oder Name suchen, Filter nach Typ (LF-02) |
 | `GET`, `POST /api/beobachtungsliste`, `DELETE /api/beobachtungsliste/{wertpapier_id}` | Eigene Beobachtungsliste, höchstens 20 Einträge (LF-02) |
 | `GET`, `PUT /api/einstellungen` | Standard-Zeitraum und Standard-Wertpapier (LF-03) |
+| `GET /api/sentiment?wertpapier=&von=&bis=` | Score, Verteilung, Trend und Verlauf für das Dashboard (LF-13 bis LF-16) |
+| `GET /api/nachrichten?wertpapier=&von=&bis=&klasse=&seite=`, `GET /api/nachrichten/{id}` | Bewertete Nachrichten, 25 je Seite, und Detail mit Rechenweg (LF-12) |
+| `GET`, `POST /api/auswertungen`, `GET`, `DELETE /api/auswertungen/{id}`, `GET /api/auswertungen/vergleich?ids=` | Eigene Auswertungen, höchstens 50 (LF-18) |
 | `GET /api/methodik` | Datenquellen und Analyseweg (LF-14, LF-26): Quellen mit letztem Import, Verfahren und Version, Schwellen, Skala, Gewichtung, Kalibrierung, Lexikongröße. Ohne Datenbank sind letzter Import und Lexikongröße `null`. |
 
 ## Zugriff nur nach Anmeldung
@@ -107,6 +110,10 @@ Fehler „The key has been set as read_only for this session“.
 
 Wer erst prüft und dann schreibt (z. B. ein Limit), ruft vorher `sperreBenutzer(anfrage, benutzerId)` auf. Dann laufen
 solche Anfragen derselben Person nacheinander.
+
+Für weitere Endpunkte mit Wertpapier und Zeitraum: `leseAuswahl(request)` aus `src/lib/eingabe.js` prüft `wertpapier`, `von`
+und `bis`, `holeWertpapier(anfrage, ticker)` aus `src/lib/wertpapier.js` sucht die ID. `berechneSentiment()` aus
+`src/lib/sentiment.js` liefert den Score für einen Zeitraum, damit Dashboard und Rangliste denselben Wert zeigen.
 
 Tabellen ohne Schutz (z. B. `benutzer`, `wertpapier`) gehen über `ohneBenutzer()`, genauso aufgebaut.
 

@@ -29,22 +29,22 @@ export const METHODIK = Object.freeze({
       'positiv > 0,05 · negativ < −0,05 · sonst neutral',
     ],
     formel: 's = (P − N) / (P + N + 2)',
-    gewichtUeberschrift: 2,
-    verneinungFensterWoerter: 3,
+    gewicht_ueberschrift: 2,
+    verneinung_fenster_woerter: 3,
   },
   schwellen: { positiv: 0.05, negativ: -0.05 },
   skala: { min: 0, neutral: 50, max: 100 },
   gewichtung: {
     nachrichten: 0.8,
     kurse: 0.2,
-    halbwertszeitTage: 7,
-    mindestanzahlNachrichten: 5,
+    halbwertszeit_tage: 7,
+    mindestanzahl_nachrichten: 5,
     formel: 'Score = 50 + 50 · Σ(wᵢ · sᵢ) / Σwᵢ mit wᵢ = 0,5^(tᵢ / 7)',
   },
   kalibrierung: {
     // Wird vor der Vorabversion ermittelt (Kap. 6.4). Bis dahin null, das Frontend zeigt dann "– %".
-    trefferquoteProzent: null,
-    anzahlSchlagzeilen: 50,
+    trefferquote_prozent: null,
+    anzahl_schlagzeilen: 50,
   },
   lexikon: { quelle: 'Loughran-McDonald Master Dictionary und projekteigene Liste' },
 });
@@ -75,7 +75,7 @@ export async function methodik(request, context) {
   const { importe, lexikongroesse } = await datenbankWerte(context);
   const quellen = QUELLEN.map((q) => ({
     ...q,
-    letzterImport: importe.get(q.name)?.toISOString() ?? null,
+    letzter_import: importe.get(q.name)?.toISOString() ?? null,
   }));
   return {
     status: 200,
