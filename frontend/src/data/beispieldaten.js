@@ -35,15 +35,21 @@ export const verlauf = news.map((n, i) => {
   };
 });
 
+// treffer und rechnung heißen wie in GET /api/nachrichten/{id} (docs/api.md). Treffer in der Überschrift zählen doppelt.
+const treffer = (begriff, polaritaet, verneint = false) => [{ begriff, polaritaet, verneint, feld: 'titel', gewicht: 2 }];
+const POSITIV = { klasse: 'positiv', wert: 0.5, rechnung: { positiv: 2, negativ: 0, formel: '(2 - 0) / (2 + 0 + 2) = 0.5' } };
+const NEGATIV = { klasse: 'negativ', wert: -0.5, rechnung: { positiv: 0, negativ: 2, formel: '(0 - 2) / (0 + 2 + 2) = -0.5' } };
+const NEUTRAL = { klasse: 'neutral', wert: 0, rechnung: { positiv: 0, negativ: 0, formel: '(0 - 0) / (0 + 0 + 2) = 0' }, treffer: [] };
+
 export const nachrichten = [
-  { id: 1, zeit: '02.12. 21:40', ticker: 'NVDA', titel: 'Nvidia posts record revenue as data center demand surges', quelle: 'Reuters', klasse: 'positiv', wert: 0.5 },
-  { id: 2, zeit: '02.12. 18:12', ticker: 'NVDA', titel: 'Analysts see no profit warning ahead of earnings', quelle: 'Finnhub', klasse: 'positiv', wert: 0.25 },
-  { id: 3, zeit: '02.12. 14:03', ticker: 'NVDA', titel: 'Chip export rules remain unchanged, says ministry', quelle: 'CNBC (RSS)', klasse: 'neutral', wert: 0 },
-  { id: 4, zeit: '01.12. 22:30', ticker: 'NVDA', titel: 'Supply constraints weigh on next-quarter outlook', quelle: 'Bloomberg', klasse: 'negativ', wert: -0.4 },
-  { id: 5, zeit: '01.12. 16:55', ticker: 'NVDA', titel: 'Nvidia shares slip after broad tech selloff', quelle: 'MarketWatch', klasse: 'negativ', wert: -0.33, unvollstaendig: true },
-  { id: 6, zeit: '01.12. 09:20', ticker: 'NVDA', titel: 'New AI partnership announced with European cloud firm', quelle: 'TEST', klasse: 'positiv', wert: 0.33, test: true },
-  { id: 7, zeit: '30.11. 19:44', ticker: 'NVDA', titel: 'Market closes flat ahead of jobs report', quelle: 'Finnhub', klasse: 'neutral', wert: 0.02 },
-  { id: 8, zeit: '30.11. 11:05', ticker: 'NVDA', titel: 'Investors upbeat on strong guidance', quelle: 'Reuters', klasse: 'positiv', wert: 0.5 },
+  { id: 1, zeit: '02.12. 21:40', ticker: 'NVDA', titel: 'Nvidia posts record revenue as data center demand surges', quelle: 'Reuters', ...POSITIV, treffer: treffer('record revenue', 1) },
+  { id: 2, zeit: '02.12. 18:12', ticker: 'NVDA', titel: 'Analysts see no profit warning ahead of earnings', quelle: 'Finnhub', ...POSITIV, treffer: treffer('profit warning', -1, true) },
+  { id: 3, zeit: '02.12. 14:03', ticker: 'NVDA', titel: 'Chip export rules remain unchanged, says ministry', quelle: 'CNBC (RSS)', ...NEUTRAL },
+  { id: 4, zeit: '01.12. 22:30', ticker: 'NVDA', titel: 'Supply constraints weigh on next-quarter outlook', quelle: 'Bloomberg', ...NEGATIV, treffer: treffer('constraints', -1) },
+  { id: 5, zeit: '01.12. 16:55', ticker: 'NVDA', titel: 'Nvidia shares slip after broad tech selloff', quelle: 'MarketWatch', ...NEGATIV, treffer: treffer('slip', -1), unvollstaendig: true },
+  { id: 6, zeit: '01.12. 09:20', ticker: 'NVDA', titel: 'New AI partnership announced with European cloud firm', quelle: 'TEST', ...POSITIV, treffer: treffer('partnership', 1), test: true },
+  { id: 7, zeit: '30.11. 19:44', ticker: 'NVDA', titel: 'Market closes flat ahead of jobs report', quelle: 'Finnhub', ...NEUTRAL },
+  { id: 8, zeit: '30.11. 11:05', ticker: 'NVDA', titel: 'Investors upbeat on strong guidance', quelle: 'Reuters', ...POSITIV, treffer: treffer('strong', 1) },
 ];
 
 // Kursverlauf als Index (Start = 100), weil echte Kurse erst über die API kommen
@@ -64,10 +70,10 @@ export const lexikon = [
 ];
 
 export const auswertungen = [
-  { id: 1, name: 'NVDA Dezember', ticker: 'NVDA', zeitraum: '03.11.–02.12.2026', score: 63.4, meldungen: 412, positiv: 46, negativ: 23, trend: 4.2 },
-  { id: 2, name: 'NVDA November', ticker: 'NVDA', zeitraum: '04.10.–02.11.2026', score: 56.1, meldungen: 358, positiv: 39, negativ: 29, trend: 1.8 },
-  { id: 3, name: 'TSLA nach Quartalszahlen', ticker: 'TSLA', zeitraum: '20.10.–26.10.2026', score: 41.8, meldungen: 96, positiv: 28, negativ: 41, trend: -3.1 },
-  { id: 4, name: 'SPY Wochenblick', ticker: 'SPY', zeitraum: '25.11.–02.12.2026', score: 51.0, meldungen: 74, positiv: 33, negativ: 31, trend: 0.0 },
+  { id: 1, name: 'NVDA Dezember', ticker: 'NVDA', zeitraum: '03.11.–02.12.2026', score: 63.4, meldungen: 412, positiv: 46, negativ: 23, trend: 4.2, verfahren_version: '1.0' },
+  { id: 2, name: 'NVDA November', ticker: 'NVDA', zeitraum: '04.10.–02.11.2026', score: 56.1, meldungen: 358, positiv: 39, negativ: 29, trend: 1.8, verfahren_version: '1.0' },
+  { id: 3, name: 'TSLA nach Quartalszahlen', ticker: 'TSLA', zeitraum: '20.10.–26.10.2026', score: 41.8, meldungen: 96, positiv: 28, negativ: 41, trend: -3.1, verfahren_version: '1.0' },
+  { id: 4, name: 'SPY Wochenblick', ticker: 'SPY', zeitraum: '25.11.–02.12.2026', score: 51.0, meldungen: 74, positiv: 33, negativ: 31, trend: 0.0, verfahren_version: '1.0' },
 ];
 
 export const regeln = [

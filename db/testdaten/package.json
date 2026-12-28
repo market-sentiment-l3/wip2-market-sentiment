@@ -1,0 +1,19 @@
+{
+  "name": "market-sentiment-testdaten",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "erzeugen": "node erzeugen.js",
+    "laden": "node laden.js",
+    "entfernen": "node laden.js --entfernen",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "mssql": "^12.8.9"
+  }
+}
