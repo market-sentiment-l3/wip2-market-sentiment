@@ -86,6 +86,10 @@ h2 { font-size: 18px; font-weight: 600; }
 .liste li:last-child { border-bottom: 0; }
 .meldung { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
 .meldung .pill { justify-self: start; }
+.sprungziel { min-height: 70vh; scroll-margin-top: 16px; }
+.sprungziel:focus { outline: none; }
+.treffer { border-radius: 4px; padding: 0 4px; background: var(--bg); color: var(--pos-ink); }
+.treffer.negativ { color: var(--neg-ink); }
 .schritte { margin: 0; padding-left: 20px; line-height: 1.7; }
 .rang { display: grid; grid-template-columns: 52px 1fr 28px; gap: 10px; align-items: center; min-height: 44px; padding: 4px 8px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .rang:hover, .rang[aria-pressed="true"] { background: var(--bg); }
@@ -98,7 +102,7 @@ h2 { font-size: 18px; font-weight: 600; }
 .pill.positiv { background: var(--pos-bg); color: var(--pos-ink); }
 .pill.neutral { background: var(--neu-bg); color: var(--neu-ink); }
 .pill.negativ { background: var(--neg-bg); color: var(--neg-ink); }
-.pill.hinweis { background: var(--warn-bg); color: var(--warn-ink); }
+.pill.hinweis { background: var(--warn-bg); color: var(--warn-ink); white-space: normal; }
 .btn { font: inherit; font-size: 14px; border-radius: 8px; padding: 10px 16px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 600; }
 .input { font: inherit; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; background: var(--card); color: var(--ink); }
