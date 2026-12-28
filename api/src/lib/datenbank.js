@@ -98,6 +98,15 @@ export async function mitBenutzer(benutzerId, arbeit) {
 }
 
 /**
+ * Innerhalb von mitBenutzer(): Schreibende Anfragen derselben Person laufen nacheinander, bis die Transaktion endet.
+ * Nötig, wenn erst geprüft und dann geschrieben wird (z. B. Limit von 20 Einträgen). Andere Personen warten nicht.
+ */
+export async function sperreBenutzer(anfrage, benutzerId) {
+  await anfrage().input('id', sql.Int, benutzerId)
+    .query('SELECT benutzer_id FROM dbo.benutzer WITH (UPDLOCK, HOLDLOCK) WHERE benutzer_id = @id');
+}
+
+/**
  * Abfragen ohne angemeldete Person, z. B. Tabelle benutzer beim Login oder Wertpapiere.
  *
  *   const liste = await ohneBenutzer(async (anfrage) => (await anfrage().query('SELECT ...')).recordset);

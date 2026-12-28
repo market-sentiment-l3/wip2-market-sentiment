@@ -77,7 +77,7 @@ test('/api/methodik liest letzten Import und Lexikongröße', { skip: !aktiv && 
   try {
     const antwort = await methodik({}, { warn: (...a) => assert.fail(String(a)) });
     const finnhub = antwort.jsonBody.quellen.find((q) => q.name === 'Finnhub');
-    assert.equal(finnhub.letzterImport, '2026-12-01T07:06:00.000Z', 'fehlerhafte Läufe zählen nicht');
+    assert.equal(finnhub.letzter_import, '2026-12-01T07:06:00.000Z', 'fehlerhafte Läufe zählen nicht');
     assert.ok(antwort.jsonBody.lexikon.groesse >= 2);
   } finally {
     await abfrage(`

@@ -86,5 +86,51 @@ SELECT @n = HAS_PERMS_BY_NAME(N'dbo.benutzer', N'OBJECT', N'SELECT') + HAS_PERMS
 IF @n = 0 PRINT 'OK     Importe sehen keine Benutzerdaten und loeschen nichts' ELSE BEGIN PRINT 'FEHLER Importe haben zu viele Rechte'; SET @fehler += 1; END;
 REVERT;
 
+-- 6. Rechte der API (MS-80): dieselben Befehle wie in api/src, danach alles zurückrollen
+CREATE USER test_api WITHOUT LOGIN;
+ALTER ROLE rolle_api ADD MEMBER test_api;
+EXEC sp_set_session_context N'benutzer_id', @b;
+SET @ok = 0;
+BEGIN TRANSACTION;
+EXECUTE AS USER = N'test_api';
+BEGIN TRY
+    MERGE dbo.benutzer WITH (HOLDLOCK) AS ziel
+    USING (VALUES (N'test-b'), (N'test-c')) AS quelle (principal_id) ON ziel.principal_id = quelle.principal_id
+    WHEN MATCHED THEN UPDATE SET letzter_login_am = SYSUTCDATETIME()
+    WHEN NOT MATCHED THEN INSERT (principal_id, identity_provider, anzeigename, letzter_login_am)
+        VALUES (quelle.principal_id, N'aad', N'Test C', SYSUTCDATETIME());
+    SELECT @n = benutzer_id FROM dbo.benutzer WITH (UPDLOCK, HOLDLOCK) WHERE benutzer_id = @b;
+    INSERT INTO dbo.beobachtung (benutzer_id, wertpapier_id) VALUES (@b, @nvda);
+    MERGE dbo.einstellung AS ziel
+    USING (SELECT @b AS benutzer_id) AS quelle ON ziel.benutzer_id = quelle.benutzer_id
+    WHEN MATCHED THEN UPDATE SET standard_zeitraum_tage = 7, standard_wertpapier_id = @nvda, geaendert_am = SYSUTCDATETIME()
+    WHEN NOT MATCHED THEN INSERT (benutzer_id, standard_zeitraum_tage, standard_wertpapier_id) VALUES (@b, 7, @nvda);
+    UPDATE dbo.einstellung SET standard_wertpapier_id = NULL, geaendert_am = SYSUTCDATETIME() WHERE benutzer_id = @b;
+    DELETE FROM dbo.beobachtung WHERE benutzer_id = @b AND wertpapier_id = @nvda;
+    INSERT INTO dbo.auswertung (benutzer_id, wertpapier_id, bezeichnung, von, bis, anzahl, gewichtung, verfahren_version)
+    OUTPUT inserted.auswertung_id
+    VALUES (@b, @nvda, N'Test', '2026-11-03', '2026-12-02', 0, N'{"nachrichten":0.8,"kurse":0.2}', N'1.0');
+    DELETE FROM dbo.auswertung WHERE benutzer_id = @b;
+    SELECT @n = COUNT(*) FROM dbo.nachricht AS n LEFT JOIN dbo.bewertung AS b ON b.nachricht_id = n.nachricht_id;
+    SELECT @n = (SELECT COUNT(*) FROM dbo.kurs) + (SELECT COUNT(*) FROM dbo.score_tag) + (SELECT COUNT(*) FROM dbo.import_lauf)
+              + (SELECT COUNT(*) FROM dbo.lexikon_eintrag) + (SELECT COUNT(*) FROM dbo.wertpapier);
+    SET @ok = 1;
+END TRY
+BEGIN CATCH PRINT ERROR_MESSAGE(); END CATCH;
+REVERT;
+IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION;
+IF @ok = 1 PRINT 'OK     API darf alle noetigen Befehle ausfuehren' ELSE BEGIN PRINT 'FEHLER API fehlen Rechte'; SET @fehler += 1; END;
+
+EXECUTE AS USER = N'test_api';
+SELECT @n = HAS_PERMS_BY_NAME(N'dbo.benutzer', N'OBJECT', N'UPDATE', N'rolle', N'COLUMN')
+          + HAS_PERMS_BY_NAME(N'dbo.benutzer', N'OBJECT', N'UPDATE', N'ist_aktiv', N'COLUMN')
+          + HAS_PERMS_BY_NAME(N'dbo.benutzer', N'OBJECT', N'DELETE') + HAS_PERMS_BY_NAME(N'dbo.auswertung', N'OBJECT', N'UPDATE')
+          + HAS_PERMS_BY_NAME(N'dbo.wertpapier', N'OBJECT', N'INSERT') + HAS_PERMS_BY_NAME(N'dbo.nachricht', N'OBJECT', N'INSERT')
+          + HAS_PERMS_BY_NAME(N'dbo.bewertung', N'OBJECT', N'UPDATE') + HAS_PERMS_BY_NAME(N'dbo.kurs', N'OBJECT', N'INSERT')
+          + HAS_PERMS_BY_NAME(N'dbo.score_tag', N'OBJECT', N'UPDATE') + HAS_PERMS_BY_NAME(N'dbo.nachricht', N'OBJECT', N'DELETE');
+SELECT @i = HAS_PERMS_BY_NAME(N'dbo.benutzer', N'OBJECT', N'UPDATE', N'letzter_login_am', N'COLUMN');
+REVERT;
+IF @n = 0 AND @i = 1 PRINT 'OK     API kann Rollen, Sperren und Marktdaten nicht aendern' ELSE BEGIN PRINT 'FEHLER API hat falsche Rechte'; SET @fehler += 1; END;
+
 IF @fehler > 0 THROW 50001, 'Mindestens eine Pruefung ist fehlgeschlagen.', 1;
 PRINT 'Alle Pruefungen bestanden.';
