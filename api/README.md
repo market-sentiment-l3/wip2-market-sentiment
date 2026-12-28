@@ -10,6 +10,9 @@ App `stapp-marketsentiment` und sind unter `/api/...` derselben Adresse wie das 
 | `GET /api/health` | `{ "status": "ok", "zeit": "…", "datenbank": "konfiguriert" }`. Fragt die Datenbank nicht an. |
 | `GET /api/health?pruefen=datenbank` | Zusätzlich `SELECT 1`. Weckt eine pausierte Datenbank auf, deshalb nur bei Bedarf. |
 | `GET /api/me` | Eigenes Profil (LF-01): `benutzer_id`, `anzeigename`, `rolle`, `erstellt_am`, `letzter_login_am`. Legt den Benutzer beim ersten Aufruf an. Gesperrtes Konto: 403 `KONTO_GESPERRT`. |
+| `GET /api/wertpapiere?suche=&typ=` | Aktive Wertpapiere nach Ticker oder Name suchen, Filter nach Typ (LF-02) |
+| `GET`, `POST /api/beobachtungsliste`, `DELETE /api/beobachtungsliste/{wertpapier_id}` | Eigene Beobachtungsliste, höchstens 20 Einträge (LF-02) |
+| `GET`, `PUT /api/einstellungen` | Standard-Zeitraum und Standard-Wertpapier (LF-03) |
 | `GET /api/methodik` | Datenquellen und Analyseweg (LF-14, LF-26): Quellen mit letztem Import, Verfahren und Version, Schwellen, Skala, Gewichtung, Kalibrierung, Lexikongröße. Ohne Datenbank sind letzter Import und Lexikongröße `null`. |
 
 ## Zugriff nur nach Anmeldung
@@ -19,7 +22,8 @@ gestartet wird. Das gilt auch für `/api/health?pruefen=datenbank`, so kann niem
 Regel steht in `frontend/public/staticwebapp.config.json` (MS-33). Zum Testen in Azure zuerst `/.auth/login/aad` öffnen und
 sich anmelden, dann den Endpunkt im selben Browser aufrufen. Lokal mit `npm start` gilt die Sperre nicht.
 
-Im Code liefert `leseAnmeldung(request)` aus `src/lib/anmeldung.js` die angemeldete Person oder wirft 401.
+Persönliche Endpunkte holen die ID der angemeldeten Person mit `holeBenutzerId(request)` aus `src/lib/benutzer.js`. Die
+Funktion wirft 401 ohne Anmeldung und 403 bei gesperrtem Konto.
 
 Angemeldet ist jede Person mit einem Microsoft-Konto, nicht nur das Projektteam. Die Anmeldung über GitHub ist gesperrt.
 
@@ -56,6 +60,8 @@ npm start
 
 Danach antwortet <http://localhost:7071/api/health>. Läuft gleichzeitig das Frontend (`cd frontend && npm run dev`),
 leitet Vite alle Anfragen an `/api` dorthin weiter.
+
+Alle Felder und Fehler stehen in [docs/api.md](../docs/api.md).
 
 Tests: `npm test`. Der Datenbanktest läuft nur mit `SQL_TEST=1` (siehe unten).
 
@@ -98,6 +104,9 @@ const liste = await mitBenutzer(benutzerId, async (anfrage) => {
 und führt dann die Abfragen auf derselben Verbindung aus. Jede Verbindung wird beim Herausgeben aus dem Pool
 zurückgesetzt. Ohne das bliebe die schreibgeschützte ID auf der Verbindung stehen, und die nächste Person bekäme den
 Fehler „The key has been set as read_only for this session“.
+
+Wer erst prüft und dann schreibt (z. B. ein Limit), ruft vorher `sperreBenutzer(anfrage, benutzerId)` auf. Dann laufen
+solche Anfragen derselben Person nacheinander.
 
 Tabellen ohne Schutz (z. B. `benutzer`, `wertpapier`) gehen über `ohneBenutzer()`, genauso aufgebaut.
 
