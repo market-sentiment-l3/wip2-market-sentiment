@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useFilter } from '../FilterContext.jsx';
-import { Karte, Kennzahl, Klasse, Seitenkopf, klasseVonScore, vorzeichen } from '../components/Bausteine.jsx';
+import { ApiStatus, Karte, Kennzahl, Klasse, Seitenkopf, klasseVonScore, vorzeichen } from '../components/Bausteine.jsx';
 import { FARBEN, Klassenring, Verlaufsdiagramm } from '../components/Diagramme.jsx';
 import Filterleiste from '../components/Filterleiste.jsx';
 import { kennzahlen, nachrichten, verlauf, wertpapiere } from '../data/beispieldaten.js';
@@ -13,7 +13,7 @@ const ANALYSEWEG = [
 ];
 
 export default function Dashboard() {
-  const { ticker } = useFilter();
+  const { ticker, liste } = useFilter();
   const k = kennzahlen;
   const wertpapier = wertpapiere.find((w) => w.ticker === k.ticker);
 
@@ -32,7 +32,7 @@ export default function Dashboard() {
           <button type="button" className="btn" disabled aria-describedby="speichern-hinweis">Auswertung speichern</button>
         </div>
       </div>
-      {ticker !== k.ticker && (
+      {liste.daten && ticker !== k.ticker && (
         <p className="notice" role="status">
           {ticker ? `Ausgewählt ist ${ticker}.` : 'Es ist kein Wertpapier ausgewählt.'} Beispielwerte gibt es bisher nur für {k.ticker}, sie stehen unten.
         </p>
@@ -105,8 +105,11 @@ export default function Dashboard() {
 
 // Beobachtete Wertpapiere nach Score. Ein Klick wählt das Wertpapier für alle Seiten aus.
 function Rangliste() {
-  const { ticker, art, setArt, setTicker, beobachtet } = useFilter();
-  const rang = [...beobachtet].sort((a, b) => b.score - a.score);
+  const { ticker, art, setArt, setTicker, beobachtet, liste } = useFilter();
+  // Die Scores sind noch Beispielwerte, bis MS-44 die Rangliste der API lädt.
+  const rang = beobachtet
+    .map((w) => ({ ...w, score: wertpapiere.find((b) => b.ticker === w.ticker)?.score ?? null }))
+    .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
 
   function waehlen(w) {
     if (art !== 'Alle' && art !== w.art) setArt('Alle');
@@ -115,13 +118,14 @@ function Rangliste() {
 
   return (
     <Karte titel="Beobachtungsliste nach Score">
-      {!rang.length && <p>Deine Beobachtungsliste ist leer. <Link to="/wertpapiere">Wertpapier hinzufügen</Link></p>}
+      <ApiStatus anfrage={liste} />
+      {liste.daten?.length === 0 && <p>Deine Beobachtungsliste ist leer. <Link to="/wertpapiere">Wertpapier hinzufügen</Link></p>}
       {rang.map((w) => (
         <button type="button" key={w.ticker} className="rang" aria-pressed={w.ticker === ticker}
-          aria-label={`${w.ticker} auswählen, Score ${w.score}`} onClick={() => waehlen(w)}>
+          aria-label={`${w.ticker} auswählen, Score ${w.score ?? 'fehlt'}`} onClick={() => waehlen(w)}>
           <b>{w.ticker}</b>
-          <span className="rang-balken"><span style={{ width: `${w.score}%`, background: FARBEN[klasseVonScore(w.score)] }} /></span>
-          <span>{w.score}</span>
+          <span className="rang-balken">{w.score != null && <span style={{ width: `${w.score}%`, background: FARBEN[klasseVonScore(w.score)] }} />}</span>
+          <span>{w.score ?? '–'}</span>
         </button>
       ))}
     </Karte>

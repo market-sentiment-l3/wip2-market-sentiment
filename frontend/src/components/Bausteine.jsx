@@ -57,18 +57,29 @@ export function vorzeichen(wert, stellen = 2) {
   return `±${text}`;
 }
 
+// Datum der API (2026-12-02) in deutscher Schreibweise
+export function datumText(tag) {
+  return tag.split('-').reverse().join('.');
+}
+
 export function klasseVonScore(score) {
   if (score >= 55) return 'positiv';
   if (score <= 45) return 'negativ';
   return 'neutral';
 }
 
-export function Seitenkopf({ titel, text }) {
+export function ApiStatus({ anfrage }) {
+  if (anfrage.laden) return <p role="status">Daten werden geladen …</p>;
+  if (anfrage.fehler) return <div role="alert" className="error">{anfrage.fehler} <button className="btn" onClick={anfrage.neu}>Erneut versuchen</button></div>;
+  return null;
+}
+
+export function Seitenkopf({ titel, text, beispiele = true }) {
   return (
     <div>
       <div className="page-head">
         <h1>{titel}</h1>
-        <span className="pill hinweis">Fiktive Beispieldaten</span>
+        {beispiele && <span className="pill hinweis">Fiktive Beispieldaten</span>}
       </div>
       {text && <p className="sub">{text}</p>}
     </div>

@@ -68,15 +68,3 @@ export const lexikon = [
   { begriff: 'decline', polaritaet: -1, herkunft: 'Loughran-McDonald' },
   { begriff: 'lawsuit', polaritaet: -1, herkunft: 'Loughran-McDonald' },
 ];
-
-export const auswertungen = [
-  { id: 1, name: 'NVDA Dezember', ticker: 'NVDA', zeitraum: '03.11.–02.12.2026', score: 63.4, meldungen: 412, positiv: 46, negativ: 23, trend: 4.2, verfahren_version: '1.0' },
-  { id: 2, name: 'NVDA November', ticker: 'NVDA', zeitraum: '04.10.–02.11.2026', score: 56.1, meldungen: 358, positiv: 39, negativ: 29, trend: 1.8, verfahren_version: '1.0' },
-  { id: 3, name: 'TSLA nach Quartalszahlen', ticker: 'TSLA', zeitraum: '20.10.–26.10.2026', score: 41.8, meldungen: 96, positiv: 28, negativ: 41, trend: -3.1, verfahren_version: '1.0' },
-  { id: 4, name: 'SPY Wochenblick', ticker: 'SPY', zeitraum: '25.11.–02.12.2026', score: 51.0, meldungen: 74, positiv: 33, negativ: 31, trend: 0.0, verfahren_version: '1.0' },
-];
-
-export const regeln = [
-  { id: 1, text: 'TSLA unter 40', zustand: 'ausgelöst' },
-  { id: 2, text: 'NVDA über 70', zustand: 'aktiv' },
-];
