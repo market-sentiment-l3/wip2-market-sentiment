@@ -29,6 +29,8 @@ Die API liegt im Ordner `api` (Azure Functions, Node.js 22). Start und Einstellu
 
 ## Deployment
 
+Einrichtung in Azure, Veröffentlichung, Weg zurück und häufige Fehler: **[docs/deployment.md](docs/deployment.md)**
+
 Der Workflow `.github/workflows/swa-deploy.yml` veröffentlicht Frontend und API auf Azure Static Web Apps:
 
 - **Merge nach `main`:** Die Anwendung wird unter <https://ambitious-tree-0fbf6380f.8.azurestaticapps.net> aktualisiert.
