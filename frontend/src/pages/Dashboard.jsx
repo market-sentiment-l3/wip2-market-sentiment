@@ -96,8 +96,7 @@ function Speichern({ daten }) {
         ' Meldungen · Trend ' + (a.trend == null ? '–' : vorzeichen(a.trend, 1)) +
         ' · positiv ' + prozent(a.positiv) + ' · neutral ' + prozent(a.neutral) + ' · negativ ' + prozent(a.negativ));
     } catch (err) {
-      setMeldung(err.code === 'LIMIT_ERREICHT' ? 'Maximal 50 Auswertungen möglich.'
-        : err.code ? err.message : 'Speichern fehlgeschlagen. Bitte erneut versuchen.');
+      setMeldung(err.code ? err.message : 'Speichern fehlgeschlagen. Bitte erneut versuchen.');
     } finally {
       setAktiv(false);
     }

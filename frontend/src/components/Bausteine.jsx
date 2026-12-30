@@ -57,6 +57,11 @@ export function vorzeichen(wert, stellen = 2) {
   return `±${text}`;
 }
 
+// Datum der API (2026-12-02) in deutscher Schreibweise
+export function datumText(tag) {
+  return tag.split('-').reverse().join('.');
+}
+
 export function klasseVonScore(score) {
   if (score >= 55) return 'positiv';
   if (score <= 45) return 'negativ';
