@@ -38,8 +38,11 @@ Die Tabelle `benutzer` ist wie im Pflichtenheft nicht geschützt, weil die API s
 
 Die RLS-geschützte Tabelle `beobachtung` ist pro Nutzer isoliert. Der Import braucht aber die Vereinigungsmenge aller
 beobachteten Wertpapiere. `006_import_wertpapier.sql` erstellt daher eine Tabelle mit nur `wertpapier_id` und der Anzahl
-der Beobachtungen. Ein Trigger pflegt den Zähler bei Einfügen und Löschen; die Importrolle erhält ausschließlich Leserechte
-auf diese aggregierte Tabelle. Persönliche Beobachtungslisten und Benutzer-IDs werden nicht offengelegt.
+der Beobachtungen. Für den initialen Abgleich wird die RLS-Policy innerhalb derselben SQL-Transaktion kurz deaktiviert
+und vor dem Commit wieder aktiviert; ein Fehler rollt die gesamte Migration zurück. Ein Trigger pflegt den Zähler bei
+Einfügen und Löschen; die Importrolle erhält ausschließlich Leserechte auf diese aggregierte Tabelle. Persönliche
+Beobachtungslisten und Benutzer-IDs werden nicht offengelegt. Das Skript muss von einer Person mit Berechtigung zum
+Ändern der Security Policy ausgeführt werden.
 
 ## API-Aufrufslimits
 
