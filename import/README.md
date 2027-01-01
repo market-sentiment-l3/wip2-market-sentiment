@@ -52,7 +52,9 @@ hinterlegen.
 Vor dem Einsatz müssen die Datenbankskripte in Reihenfolge ausgeführt werden, insbesondere
 `db/006_import_wertpapier.sql` und `db/007_import_api_abruf.sql`. Beide sind wiederholt ausführbar. Das erste Skript
 füllt die anonymisierte Zähltabelle anhand bestehender Beobachtungen und richtet den Trigger für künftige Änderungen ein.
-Das zweite Skript richtet das gemeinsame Quotenprotokoll ein.
+Für den initialen Abgleich wird die bestehende RLS-Policy innerhalb derselben Transaktion kurz deaktiviert und vor dem
+Commit wieder aktiviert; bei einem Fehler wird alles zurückgerollt. Daher muss die Migration von einer Person mit
+Berechtigung zum Ändern der Security Policy ausgeführt werden. Das zweite Skript richtet das gemeinsame Quotenprotokoll ein.
 
 ## Lokal starten und testen
 
