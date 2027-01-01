@@ -9,6 +9,8 @@ Skripte für `sqldb-marketsentiment` (Azure SQL). Grundlage: Pflichtenheft v0.3,
 | `003_startwertpapiere.sql` | NVDA, MSFT, SAP, SPY, TSLA |
 | `004_rolle_import.sql` | Rolle `rolle_import`: Rechte der Import-Functions (MS-80) |
 | `005_rolle_api.sql` | Rolle `rolle_api`: Rechte der API (MS-80) |
+| `006_import_wertpapier.sql` | Anonymisierte Zähler beobachteter Wertpapiere für die Importe (MS-36/MS-38) |
+| `007_import_api_abruf.sql` | Gemeinsames API-Quota-Ledger zur Einhaltung der Provider-Limits (MS-36/MS-38) |
 | `tests/pruefung.sql` | Automatische Prüfung, läuft nie in Azure |
 
 ## Ausführen
@@ -31,6 +33,20 @@ EXEC sp_set_session_context @key = N'benutzer_id', @value = @id, @read_only = 1;
 
 Ohne diese ID sind `beobachtung`, `einstellung` und `auswertung` scheinbar leer, auch im Azure-Portal.
 Die Tabelle `benutzer` ist wie im Pflichtenheft nicht geschützt, weil die API sie beim Login ohne ID lesen muss.
+
+## Aggregierte Beobachtungsliste für Importe
+
+Die RLS-geschützte Tabelle `beobachtung` ist pro Nutzer isoliert. Der Import braucht aber die Vereinigungsmenge aller
+beobachteten Wertpapiere. `006_import_wertpapier.sql` erstellt daher eine Tabelle mit nur `wertpapier_id` und der Anzahl
+der Beobachtungen. Ein Trigger pflegt den Zähler bei Einfügen und Löschen; die Importrolle erhält ausschließlich Leserechte
+auf diese aggregierte Tabelle. Persönliche Beobachtungslisten und Benutzer-IDs werden nicht offengelegt.
+
+## API-Aufrufslimits
+
+`007_import_api_abruf.sql` erstellt das gemeinsame Protokoll der reservierten Provider-Aufrufe. Die Importrolle darf die
+Zeitstempel lesen, neue Aufrufe eintragen und alte Einträge nach zwei Tagen entfernen. Die Quotenreservierung verwendet
+eine SQL-Sperre und zählt providerweit über alle Function-Instanzen: Finnhub maximal 60 Aufrufe in 60 Sekunden; Alpha Vantage
+maximal 5 in 60 Sekunden sowie maximal 25 in einem rollierenden 24-Stunden-Fenster.
 
 ## Entscheidungen, bei denen das Pflichtenheft nicht eindeutig ist
 
