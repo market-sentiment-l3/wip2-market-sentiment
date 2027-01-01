@@ -1,11 +1,11 @@
 import { holeJson, zeitpunkt, hashText } from './provider.js';
 
-const MIN_ABSTAND_MS = 1000; // 60 Aufrufe/Minute als konservatives, gleitendes Limit.
+const MIN_ABSTAND_MS = 1001; // mit Sicherheitsabstand höchstens 60 Abrufe pro Minute.
 
 export class FinnhubClient {
   #apiKey;
   #fetch;
-  #letzterAufruf = 0;
+  #letzterAufruf = null;
 
   constructor({ apiKey, fetchFn = fetch, now = () => Date.now(), sleepFn = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
     if (!apiKey) throw new Error('FINNHUB_API_KEY fehlt.');
@@ -16,8 +16,10 @@ export class FinnhubClient {
   }
 
   async #get(url) {
-    const warten = MIN_ABSTAND_MS - (this.now() - this.#letzterAufruf);
-    if (warten > 0) await this.sleep(warten);
+    if (this.#letzterAufruf !== null) {
+      const warten = MIN_ABSTAND_MS - (this.now() - this.#letzterAufruf);
+      if (warten > 0) await this.sleep(warten);
+    }
     this.#letzterAufruf = this.now();
     const separator = url.includes('?') ? '&' : '?';
     return holeJson(`${url}${separator}token=${encodeURIComponent(this.#apiKey)}`, { fetchFn: this.#fetch });
