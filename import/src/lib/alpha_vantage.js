@@ -1,6 +1,6 @@
 import { holeJson, zeitpunkt } from './provider.js';
 
-const MIN_ABSTAND_MS = 12_000; // höchstens fünf Aufrufe pro Minute
+const MIN_ABSTAND_MS = 12_100; // Sicherheitsabstand: maximal fünf Aufrufe in jedem 60-Sekunden-Fenster.
 const TAGESLIMIT = 25;
 
 export class AlphaVantageClient {
@@ -8,7 +8,7 @@ export class AlphaVantageClient {
   #fetch;
   #aufrufeHeute = 0;
   #tag = '';
-  #letzterAufruf = 0;
+  #letzterAufruf = null;
 
   constructor({ apiKey, fetchFn = fetch, now = () => Date.now(), sleepFn = (ms) => new Promise((r) => setTimeout(r, ms)) }) {
     if (!apiKey) throw new Error('ALPHAVANTAGE_API_KEY fehlt.');
@@ -21,9 +21,15 @@ export class AlphaVantageClient {
   async kurse(ticker) {
     const heute = new Date(this.now()).toISOString().slice(0, 10);
     if (heute !== this.#tag) { this.#tag = heute; this.#aufrufeHeute = 0; }
-    if (this.#aufrufeHeute >= TAGESLIMIT) throw new Error('Alpha-Vantage-Tageslimit (25 API-Aufrufe) erreicht.');
-    const warten = MIN_ABSTAND_MS - (this.now() - this.#letzterAufruf);
-    if (warten > 0) await this.sleep(warten);
+    if (this.#aufrufeHeute >= TAGESLIMIT) {
+      const err = new Error('Alpha-Vantage-Tageslimit (25 API-Aufrufe) erreicht.');
+      err.code = 'ALPHA_VANTAGE_DAILY_LIMIT';
+      throw err;
+    }
+    if (this.#letzterAufruf !== null) {
+      const warten = MIN_ABSTAND_MS - (this.now() - this.#letzterAufruf);
+      if (warten > 0) await this.sleep(warten);
+    }
     this.#letzterAufruf = this.now();
     this.#aufrufeHeute += 1;
 
