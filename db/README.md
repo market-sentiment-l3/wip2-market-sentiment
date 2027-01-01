@@ -10,7 +10,7 @@ Skripte für `sqldb-marketsentiment` (Azure SQL). Grundlage: Pflichtenheft v0.3,
 | `004_rolle_import.sql` | Rolle `rolle_import`: Rechte der Import-Functions (MS-80) |
 | `005_rolle_api.sql` | Rolle `rolle_api`: Rechte der API (MS-80) |
 | `006_import_wertpapier.sql` | Anonymisierte Zähler beobachteter Wertpapiere (MS-36) |
-| `007_import_api_abruf.sql` | Gemeinsames API-Quota-Ledger (MS-36) |
+| `007_import_api_abruf.sql` | Gemeinsames API-Quota-Ledger für Finnhub und Alpha Vantage (MS-36/MS-38) |
 | `tests/pruefung.sql` | Automatische Prüfung, läuft nie in Azure |
 
 ## Ausführen
@@ -36,7 +36,7 @@ Die Tabelle `benutzer` ist wie im Pflichtenheft nicht geschützt, weil die API s
 
 ## Aggregierte Beobachtungsliste für Importe
 
-Die RLS-geschützte Tabelle `beobachtung` ist pro Nutzer isoliert. Der Finnhub-Import braucht die Vereinigungsmenge aller
+Die RLS-geschützte Tabelle `beobachtung` ist pro Nutzer isoliert. Die Importe brauchen aber die Vereinigungsmenge aller
 beobachteten Wertpapiere. `006_import_wertpapier.sql` erstellt daher eine Tabelle mit nur `wertpapier_id` und der Anzahl
 der Beobachtungen. Für den initialen Abgleich wird die RLS-Policy innerhalb derselben Transaktion kurz deaktiviert und
 vor dem Commit wieder aktiviert; bei einem Fehler wird die gesamte Migration zurückgerollt. Ein Trigger pflegt den Zähler
@@ -46,7 +46,10 @@ bei Einfügen und Löschen. Die Importrolle erhält nur Leserechte auf die aggre
 
 `007_import_api_abruf.sql` erstellt das gemeinsame Protokoll reservierter Provider-Aufrufe. Die Importrolle darf die
 Zeitstempel lesen, neue Aufrufe eintragen und alte Einträge nach zwei Tagen entfernen. Die Quotenreservierung verwendet
-eine SQL-Sperre und zählt providerweit über alle Function-Instanzen: Finnhub maximal 60 Aufrufe in 60 Sekunden.
+eine SQL-Sperre und zählt providerweit über alle Function-Instanzen:
+
+- Finnhub: maximal 60 Aufrufe in 60 Sekunden.
+- Alpha Vantage: maximal 5 Aufrufe in 60 Sekunden und maximal 25 Aufrufe in 24 Stunden.
 
 ## Entscheidungen, bei denen das Pflichtenheft nicht eindeutig ist
 
