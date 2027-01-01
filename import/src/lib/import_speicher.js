@@ -9,11 +9,12 @@ export async function aktiveWertpapiere() {
 export async function beginneImport(typ, quelle) {
   const pool = await holePool();
   const r = await pool.request().input('typ', sql.NVarChar(20), typ).input('quelle', sql.NVarChar(50), quelle)
-    .query(`INSERT dbo.import_lauf (typ, quelle) OUTPUT INSERTED.import_lauf_id VALUES (@typ, @quelle)`);
+    .query('INSERT dbo.import_lauf (typ, quelle) OUTPUT INSERTED.import_lauf_id VALUES (@typ, @quelle)');
   return r.recordset[0].import_lauf_id;
 }
 
-export async function speichereNachricht(pool, importLaufId, wertpapierId, n) {
+export async function speichereNachricht(_pool, importLaufId, wertpapierId, n) {
+  const pool = await holePool();
   const result = await pool.request()
     .input('wertpapier', sql.Int, wertpapierId)
     .input('lauf', sql.Int, importLaufId)
@@ -23,7 +24,7 @@ export async function speichereNachricht(pool, importLaufId, wertpapierId, n) {
     .input('quelleTyp', sql.NVarChar(10), n.quelle_typ)
     .input('url', sql.NVarChar(1000), n.url)
     .input('datum', sql.DateTime2, n.veroeffentlicht_am)
-    .input('hash', sql.Char(64), n.inhalt_hash.padEnd(64, '0').slice(0, 64))
+    .input('hash', sql.Char(64), n.inhalt_hash)
     .query(`
       IF NOT EXISTS (SELECT 1 FROM dbo.nachricht WHERE wertpapier_id=@wertpapier AND
         (inhalt_hash=@hash OR (@url IS NOT NULL AND url=@url)))
@@ -36,10 +37,13 @@ export async function speichereNachricht(pool, importLaufId, wertpapierId, n) {
   return Boolean(result.recordset[0].gespeichert);
 }
 
-export async function speichereKurs(pool, wertpapierId, importLaufId, kurs) {
+export async function speichereKurs(_pool, wertpapierId, _importLaufId, kurs) {
+  const pool = await holePool();
   const result = await pool.request()
-    .input('wertpapier', sql.Int, wertpapierId).input('tag', sql.Date, kurs.handelstag)
-    .input('schluss', sql.Decimal(12,4), kurs.schlusskurs).input('quelle', sql.NVarChar(50), kurs.quelle)
+    .input('wertpapier', sql.Int, wertpapierId)
+    .input('tag', sql.Date, kurs.handelstag)
+    .input('schluss', sql.Decimal(12,4), kurs.schlusskurs)
+    .input('quelle', sql.NVarChar(50), kurs.quelle)
     .query(`
       MERGE dbo.kurs AS ziel USING (SELECT @wertpapier wertpapier_id, @tag handelstag) AS quelle
         ON ziel.wertpapier_id=quelle.wertpapier_id AND ziel.handelstag=quelle.handelstag
@@ -59,18 +63,4 @@ export async function beendeImport(id, { gelesen, gespeichert, duplikate = 0, fe
     .input('duplikate', sql.Int, duplikate).input('fehler', sql.Int, fehlerhaft)
     .query(`UPDATE dbo.import_lauf SET ende=SYSUTCDATETIME(), status=@status, gelesen=@gelesen,
       gespeichert=@gespeichert, duplikate=@duplikate, fehlerhaft=@fehler WHERE import_lauf_id=@id`);
-}
-
-export async function mitTransaktion(arbeit) {
-  const pool = await holePool();
-  const transaction = new sql.Transaction(pool);
-  await transaction.begin();
-  try {
-    const ergebnis = await arbeit(transaction);
-    await transaction.commit();
-    return ergebnis;
-  } catch (err) {
-    await transaction.rollback();
-    throw err;
-  }
 }
