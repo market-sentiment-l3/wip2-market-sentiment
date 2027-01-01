@@ -6,10 +6,7 @@ import { aktiveWertpapiere, beginneImport, beendeImport, speichereNachricht, spe
 export async function importiereNachrichten(context, deps = {}) {
   const wertpapiere = await (deps.aktiveWertpapiere || aktiveWertpapiere)();
   const client = deps.client || new FinnhubClient({ apiKey: schluessel('FINNHUB_API_KEY') });
-  const start = deps.beginneImport || beginneImport;
-  const ende = deps.beendeImport || beendeImport;
-  const lauf = await start('nachrichten', 'Finnhub');
-  const pool = deps.pool || undefined;
+  const lauf = await (deps.beginneImport || beginneImport)('nachrichten', 'Finnhub');
   let gelesen = 0, gespeichert = 0, duplikate = 0, fehlerhaft = 0;
   for (const wp of wertpapiere) {
     try {
@@ -17,7 +14,7 @@ export async function importiereNachrichten(context, deps = {}) {
       gelesen += news.length;
       for (const n of news) {
         try {
-          const neu = await (deps.speichereNachricht || speichereNachricht)(pool, lauf, wp.wertpapier_id, n);
+          const neu = await (deps.speichereNachricht || speichereNachricht)(undefined, lauf, wp.wertpapier_id, n);
           if (neu) gespeichert++; else duplikate++;
         } catch (err) {
           fehlerhaft++;
@@ -29,17 +26,14 @@ export async function importiereNachrichten(context, deps = {}) {
       context.error(`Finnhub: Import für ${wp.ticker} fehlgeschlagen:`, err);
     }
   }
-  await ende(lauf, { gelesen, gespeichert, duplikate, fehlerhaft });
+  await (deps.beendeImport || beendeImport)(lauf, { gelesen, gespeichert, duplikate, fehlerhaft });
   return { lauf, gelesen, gespeichert, duplikate, fehlerhaft };
 }
 
 export async function importiereKurse(context, deps = {}) {
   const wertpapiere = await (deps.aktiveWertpapiere || aktiveWertpapiere)();
   const client = deps.client || new AlphaVantageClient({ apiKey: schluessel('ALPHAVANTAGE_API_KEY') });
-  const start = deps.beginneImport || beginneImport;
-  const ende = deps.beendeImport || beendeImport;
-  const lauf = await start('kurse', 'Alpha Vantage');
-  const pool = deps.pool || undefined;
+  const lauf = await (deps.beginneImport || beginneImport)('kurse', 'Alpha Vantage');
   let gelesen = 0, gespeichert = 0, fehlerhaft = 0;
   for (const wp of wertpapiere) {
     try {
@@ -47,7 +41,7 @@ export async function importiereKurse(context, deps = {}) {
       gelesen += kurse.length;
       for (const kurs of kurse) {
         try {
-          await (deps.speichereKurs || speichereKurs)(pool, wp.wertpapier_id, lauf, kurs);
+          await (deps.speichereKurs || speichereKurs)(undefined, wp.wertpapier_id, lauf, kurs);
           gespeichert++;
         } catch (err) {
           fehlerhaft++;
@@ -59,6 +53,6 @@ export async function importiereKurse(context, deps = {}) {
       context.error(`Alpha Vantage: Import für ${wp.ticker} fehlgeschlagen:`, err);
     }
   }
-  await ende(lauf, { gelesen, gespeichert, fehlerhaft });
+  await (deps.beendeImport || beendeImport)(lauf, { gelesen, gespeichert, fehlerhaft });
   return { lauf, gelesen, gespeichert, fehlerhaft };
 }
