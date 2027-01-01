@@ -1,5 +1,76 @@
 import { holePool, sql } from './datenbank.js';
 
+const schlafe = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+/**
+ * Reserviert einen API-Aufruf atomar und instanzübergreifend in Azure SQL.
+ * Fehlerhafte Provider-Aufrufe bleiben als verbrauchte Quote gespeichert.
+ */
+export async function reserviereApiAbruf(quelle, { minutenLimit, tagesLimit = null }) {
+  if (!Number.isInteger(minutenLimit) || minutenLimit < 1) throw new Error('Ungültiges Minutenlimit.');
+  while (true) {
+    const pool = await holePool();
+    const tx = new sql.Transaction(pool);
+    await tx.begin(sql.ISOLATION_LEVEL.SERIALIZABLE);
+    try {
+      const request = new sql.Request(tx);
+      const lock = await request
+        .input('ressource', sql.NVarChar(255), `api-kontingent:${quelle}`)
+        .query(`
+          DECLARE @ergebnis INT;
+          EXEC @ergebnis = sys.sp_getapplock
+            @Resource = @ressource, @LockMode = 'Exclusive',
+            @LockOwner = 'Transaction', @LockTimeout = 60000;
+          SELECT @ergebnis AS lock_ergebnis;
+        `);
+      if (lock.recordset[0].lock_ergebnis < 0) throw new Error('SQL-Sperre für API-Kontingent konnte nicht erworben werden.');
+
+      const stats = await new sql.Request(tx)
+        .input('quelle', sql.NVarChar(30), quelle)
+        .query(`
+          DECLARE @jetzt DATETIME2(3) = SYSUTCDATETIME();
+          DELETE FROM dbo.import_api_abruf
+           WHERE quelle = @quelle AND abgerufen_am < DATEADD(day, -2, @jetzt);
+
+          SELECT
+            @jetzt AS jetzt,
+            (SELECT COUNT_BIG(*) FROM dbo.import_api_abruf
+              WHERE quelle = @quelle
+                AND abgerufen_am >= CONVERT(DATETIME2(3), CONVERT(DATE, @jetzt))) AS heute,
+            (SELECT COUNT_BIG(*) FROM dbo.import_api_abruf
+              WHERE quelle = @quelle AND abgerufen_am >= DATEADD(second, -60, @jetzt)) AS letzte_minute,
+            (SELECT MIN(abgerufen_am) FROM dbo.import_api_abruf
+              WHERE quelle = @quelle AND abgerufen_am >= DATEADD(second, -60, @jetzt)) AS aeltester_abruf;
+        `);
+      const zeile = stats.recordset[0];
+      if (tagesLimit !== null && Number(zeile.heute) >= tagesLimit) {
+        const err = new Error(`${quelle}-Tageslimit (${tagesLimit} API-Aufrufe) erreicht.`);
+        err.code = 'ALPHA_VANTAGE_DAILY_LIMIT';
+        await tx.commit();
+        throw err;
+      }
+
+      if (Number(zeile.letzte_minute) >= minutenLimit) {
+        const warten = Math.max(100, new Date(zeile.aeltester_abruf).getTime() + 60_000 - new Date(zeile.jetzt).getTime() + 50);
+        await tx.commit();
+        await schlafe(warten);
+        continue;
+      }
+
+      await new sql.Request(tx)
+        .input('quelle', sql.NVarChar(30), quelle)
+        .query('INSERT dbo.import_api_abruf (quelle) VALUES (@quelle)');
+      await tx.commit();
+      return;
+    } catch (err) {
+      if (tx._aborted !== true) {
+        try { await tx.rollback(); } catch { /* Transaktion kann bereits beendet sein. */ }
+      }
+      throw err;
+    }
+  }
+}
+
 export async function beobachteteWertpapiere() {
   const pool = await holePool();
   const r = await pool.request().query(`
