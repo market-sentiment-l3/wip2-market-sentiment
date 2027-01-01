@@ -1,7 +1,13 @@
 import { createHash } from 'node:crypto';
 
 export async function holeJson(url, { signal, fetchFn = fetch } = {}) {
-  const response = await fetchFn(url, { signal, headers: { Accept: 'application/json' } });
+  let response;
+  try {
+    response = await fetchFn(url, { signal, headers: { Accept: 'application/json' } });
+  } catch {
+    // Die URL kann einen API-Schlüssel enthalten. Netzwerkfehler daher ohne URL/Cause melden.
+    throw new Error('Datenquelle konnte nicht erreicht werden.');
+  }
   if (!response.ok) throw new Error(`Datenquelle antwortet mit HTTP ${response.status}`);
   return response.json();
 }
