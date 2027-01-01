@@ -7,6 +7,7 @@ liegt in der Function App `func-ms-import`.
 
 `src/lib/finnhub.js` ruft Finnhub Company News für alle aktiven Wertpapiere mit mindestens einer Beobachtung ab.
 `src/lib/finnhub_import.js` ordnet die Nachrichten dem jeweiligen Wertpapier zu und protokolliert den Importlauf.
+Finnhub verlangt einen Start- und Endtag; ohne eigene Vorgabe verwendet der Import die letzten 30 Tage.
 Gespeichert werden Überschrift, Zusammenfassung, Quelle, Veröffentlichungszeitpunkt, URL und Ticker-Zuordnung.
 Dubletten werden anhand URL bzw. SHA-256-Inhaltshash erkannt. Ein Fehler bei einem Wertpapier oder Datensatz wird
 protokolliert und stoppt die übrigen Wertpapiere nicht.
