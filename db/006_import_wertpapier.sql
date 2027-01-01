@@ -31,7 +31,7 @@ BEGIN TRY
     BEGIN
         CREATE TABLE dbo.import_wertpapier (
             wertpapier_id        INT NOT NULL CONSTRAINT PK_import_wertpapier PRIMARY KEY
-                                 CONSTRAINT FK_import_wertpapier_wertpapier REFERENCES dbo.wertpapier(wertpapier_id),
+                                 CONSTRAINT FK_import_wertpapier_wertpapier REFERENCES dbo.wertpapier(wertpapier_id) ON DELETE CASCADE,
             anzahl_beobachtungen INT NOT NULL CONSTRAINT CK_import_wertpapier_anzahl CHECK (anzahl_beobachtungen >= 0)
         );
     END;
