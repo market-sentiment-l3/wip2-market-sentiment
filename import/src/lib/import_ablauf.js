@@ -1,10 +1,10 @@
 import { schluessel } from './schluessel.js';
 import { FinnhubClient } from './finnhub.js';
 import { AlphaVantageClient } from './alpha_vantage.js';
-import { aktiveWertpapiere, beginneImport, beendeImport, speichereNachricht, speichereKurs } from './import_speicher.js';
+import { beobachteteWertpapiere, beginneImport, beendeImport, speichereNachricht, speichereKurs } from './import_speicher.js';
 
 export async function importiereNachrichten(context, deps = {}) {
-  const wertpapiere = await (deps.aktiveWertpapiere || aktiveWertpapiere)();
+  const wertpapiere = await (deps.beobachteteWertpapiere || beobachteteWertpapiere)();
   const client = deps.client || new FinnhubClient({ apiKey: schluessel('FINNHUB_API_KEY') });
   const lauf = await (deps.beginneImport || beginneImport)('nachrichten', 'Finnhub');
   let gelesen = 0, gespeichert = 0, duplikate = 0, fehlerhaft = 0;
@@ -31,7 +31,7 @@ export async function importiereNachrichten(context, deps = {}) {
 }
 
 export async function importiereKurse(context, deps = {}) {
-  const wertpapiere = await (deps.aktiveWertpapiere || aktiveWertpapiere)();
+  const wertpapiere = await (deps.beobachteteWertpapiere || beobachteteWertpapiere)();
   const client = deps.client || new AlphaVantageClient({ apiKey: schluessel('ALPHAVANTAGE_API_KEY') });
   const lauf = await (deps.beginneImport || beginneImport)('kurse', 'Alpha Vantage');
   let gelesen = 0, gespeichert = 0, fehlerhaft = 0;
@@ -51,6 +51,7 @@ export async function importiereKurse(context, deps = {}) {
     } catch (err) {
       fehlerhaft++;
       context.error(`Alpha Vantage: Import für ${wp.ticker} fehlgeschlagen:`, err);
+      if (err.code === 'ALPHA_VANTAGE_DAILY_LIMIT') break;
     }
   }
   await (deps.beendeImport || beendeImport)(lauf, { gelesen, gespeichert, fehlerhaft });
