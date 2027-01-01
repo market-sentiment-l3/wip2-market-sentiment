@@ -15,4 +15,6 @@ BEGIN
 END;
 
 IF DATABASE_PRINCIPAL_ID(N'rolle_import') IS NOT NULL
-    GRANT SELECT, INSERT ON dbo.import_api_abruf TO rolle_import;
+BEGIN
+    GRANT SELECT, INSERT, DELETE ON dbo.import_api_abruf TO rolle_import;
+END;
