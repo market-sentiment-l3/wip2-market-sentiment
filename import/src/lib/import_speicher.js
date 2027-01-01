@@ -1,8 +1,14 @@
 import { holePool, sql } from './datenbank.js';
 
-export async function aktiveWertpapiere() {
+export async function beobachteteWertpapiere() {
   const pool = await holePool();
-  const r = await pool.request().query('SELECT wertpapier_id, ticker FROM dbo.wertpapier WHERE ist_aktiv = 1 ORDER BY ticker');
+  const r = await pool.request().query(`
+    SELECT wp.wertpapier_id, wp.ticker
+      FROM dbo.import_wertpapier AS iw
+      JOIN dbo.wertpapier AS wp ON wp.wertpapier_id = iw.wertpapier_id
+     WHERE iw.anzahl_beobachtungen > 0 AND wp.ist_aktiv = 1
+     ORDER BY wp.ticker
+  `);
   return r.recordset;
 }
 
