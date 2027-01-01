@@ -12,7 +12,22 @@ Gespeichert werden Überschrift, Zusammenfassung, Quelle, Veröffentlichungszeit
 Dubletten werden anhand URL bzw. SHA-256-Inhaltshash erkannt. Ein Fehler bei einem Wertpapier oder Datensatz wird
 protokolliert und stoppt die übrigen Wertpapiere nicht.
 
-## API-Limit
+## MS-38 – Alpha-Vantage-Kursimport
+
+`src/lib/alpha_vantage.js` ruft `TIME_SERIES_DAILY` ab und mappt die täglichen Schlusskurse.
+`src/lib/alpha_vantage_import.js` speichert oder aktualisiert die Werte je Wertpapier und Handelstag. Wiederholte
+Importe erzeugen dadurch keine doppelten Tageskurse.
+
+Für Alpha Vantage gelten gemeinsame, in Azure SQL reservierte Quoten: maximal fünf Aufrufe je rollierenden
+60 Sekunden sowie 25 Aufrufe je rollierenden 24 Stunden. Wird eine Grenze erreicht, stoppt der Kursimport weitere
+Provider-Aufrufe und protokolliert den Lauf. Das vorhandene Quotenprotokoll aus `db/007_import_api_abruf.sql`
+wird gemeinsam mit Finnhub verwendet.
+
+Das Alpha-Vantage-Free-Tier kann bei vielen beobachteten Wertpapieren zu klein sein. Für das Bildungsprojekt ist daher
+ein höheres Kontingent beim Anbieter anzufragen. Als mögliche Alternative ist **Twelve Data** dokumentiert; dafür wäre
+ein eigener Provider-Adapter nötig.
+
+## API-Limits für Finnhub
 
 Jeder Finnhub-Aufruf wird vorab in `dbo.import_api_abruf` reserviert. Eine transaktionale SQL-Sperre stellt sicher,
 dass auch parallele Function-Instanzen zusammen höchstens 60 Abrufe in jedem rollierenden 60-Sekunden-Fenster ausführen.
@@ -20,13 +35,16 @@ Fehlgeschlagene Provider-Aufrufe zählen vorsichtshalber mit.
 
 ## API-Schlüssel und Key Vault
 
-Der API-Schlüssel gehört **nicht** ins Repository, in Jira oder in einen Chat. Er wird im Key Vault
-`kv-marketsentiment-l3` unter `finnhub-api-key` abgelegt und von der Function App als
-`FINNHUB_API_KEY` bereitgestellt. Die vorhandene Hilfsfunktion `schluessel('FINNHUB_API_KEY')` prüft,
-ob die Einstellung aufgelöst wurde, ohne den Schlüsselwert auszugeben.
+API-Schlüssel gehören **nicht** ins Repository, in Jira oder in einen Chat. Sie werden im Key Vault
+`kv-marketsentiment-l3` hinterlegt:
 
-Die Bereitstellung des kostenlosen Finnhub-Schlüssels und das Eintragen in den Key Vault müssen durch eine dazu
-berechtigte Person erfolgen.
+| Datenquelle | Key-Vault-Geheimnis | Function-App-Einstellung |
+|---|---|---|
+| Finnhub | `finnhub-api-key` | `FINNHUB_API_KEY` |
+| Alpha Vantage | `alphavantage-api-key` | `ALPHAVANTAGE_API_KEY` |
+
+Die Werte werden der Function App über Key-Vault-Verweise bereitgestellt. Die Schlüsselbeantragung und das Hinterlegen
+müssen durch eine dazu berechtigte Person erfolgen.
 
 ## Datenbankvoraussetzungen
 
@@ -41,8 +59,8 @@ Der Import liest keine persönlichen Beobachtungslisten oder Benutzer-IDs.
 
 ## Ausführung und Tests
 
-Die Importfunktion `importiereNachrichten(context)` ist für den späteren Aufruf durch die geplante Function aus MS-39
-vorgesehen. Die Zeitplanung selbst ist nicht Bestandteil von MS-36.
+Die Funktionen `importiereNachrichten(context)` und `importiereKurse(context)` sind für den späteren Aufruf durch
+die geplanten Functions aus MS-39 vorgesehen. Die Zeitplanung selbst ist nicht Bestandteil von MS-36 oder MS-38.
 
 Voraussetzung für Tests: Node.js 22.
 
