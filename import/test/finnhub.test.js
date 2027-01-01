@@ -5,22 +5,31 @@ import { importiereNachrichten } from '../src/lib/finnhub_import.js';
 
 test('Finnhub mappt Überschrift, Zusammenfassung, Quelle, Zeit, URL und Ticker', async () => {
   const reservierungen = [];
+  let aufgerufeneUrl;
   const client = new FinnhubClient({
     apiKey: 'test',
+    now: () => new Date('2027-01-01T10:00:00.000Z'),
     reserveCall: async (...args) => reservierungen.push(args),
-    fetchFn: async () => ({
-      ok: true,
-      json: async () => [{
-        headline: 'Titel',
-        summary: 'Zusammenfassung',
-        source: 'Nachrichtenquelle',
-        datetime: 1700000000,
-        url: 'https://example.test/article',
-      }],
-    }),
+    fetchFn: async (url) => {
+      aufgerufeneUrl = String(url);
+      return {
+        ok: true,
+        json: async () => [{
+          headline: 'Titel',
+          summary: 'Zusammenfassung',
+          source: 'Nachrichtenquelle',
+          datetime: 1700000000,
+          url: 'https://example.test/article',
+        }],
+      };
+    },
   });
 
   const [news] = await client.nachrichten('ABC');
+  const query = new URL(aufgerufeneUrl).searchParams;
+  assert.equal(query.get('symbol'), 'ABC');
+  assert.equal(query.get('from'), '2026-12-02');
+  assert.equal(query.get('to'), '2027-01-01');
   assert.equal(news.ticker, 'ABC');
   assert.equal(news.ueberschrift, 'Titel');
   assert.equal(news.zusammenfassung, 'Zusammenfassung');
@@ -30,6 +39,34 @@ test('Finnhub mappt Überschrift, Zusammenfassung, Quelle, Zeit, URL und Ticker'
   assert.equal(news.quelle_typ, 'API');
   assert.match(news.inhalt_hash, /^[a-f0-9]{64}$/);
   assert.deepEqual(reservierungen, [['Finnhub', { minutenLimit: 60 }]]);
+});
+
+test('Finnhub akzeptiert einen ausdrücklich vorgegebenen Zeitraum', async () => {
+  let aufgerufeneUrl;
+  const client = new FinnhubClient({
+    apiKey: 'test',
+    reserveCall: async () => {},
+    fetchFn: async (url) => {
+      aufgerufeneUrl = String(url);
+      return { ok: true, json: async () => [] };
+    },
+  });
+
+  await client.nachrichten('ABC', { from: '2026-12-20', to: '2026-12-31' });
+  const query = new URL(aufgerufeneUrl).searchParams;
+  assert.equal(query.get('from'), '2026-12-20');
+  assert.equal(query.get('to'), '2026-12-31');
+});
+
+test('Finnhub weist ungültige Datumsangaben und umgekehrte Zeiträume zurück', async () => {
+  const client = new FinnhubClient({
+    apiKey: 'test',
+    reserveCall: async () => {},
+    fetchFn: async () => ({ ok: true, json: async () => [] }),
+  });
+
+  await assert.rejects(client.nachrichten('ABC', { from: '2026-02-31', to: '2026-03-01' }), /kein gültiges Datum/);
+  await assert.rejects(client.nachrichten('ABC', { from: '2026-12-31', to: '2026-12-20' }), /from darf nicht nach to liegen/);
 });
 
 test('Finnhub verwirft Datensätze ohne gültige Pflichtfelder', async () => {
