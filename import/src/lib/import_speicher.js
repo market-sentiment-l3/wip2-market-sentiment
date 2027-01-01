@@ -163,6 +163,33 @@ export async function speichereNachricht(importLaufId, wertpapierId, nachricht) 
   }
 }
 
+/**
+ * Speichert den Schlusskurs für einen Wertpapier-Handelstag.
+ * Ein erneuter Import aktualisiert denselben Tag statt einen Duplikatdatensatz anzulegen.
+ */
+export async function speichereKurs(wertpapierId, kurs) {
+  const pool = await holePool();
+  await pool.request()
+    .input('wertpapier', sql.Int, wertpapierId)
+    .input('tag', sql.Date, kurs.handelstag)
+    .input('schluss', sql.Decimal(12, 4), kurs.schlusskurs)
+    .input('quelle', sql.NVarChar(50), kurs.quelle)
+    .query(`
+      MERGE dbo.kurs AS ziel
+      USING (SELECT @wertpapier AS wertpapier_id, @tag AS handelstag) AS quelle
+         ON ziel.wertpapier_id = quelle.wertpapier_id
+        AND ziel.handelstag = quelle.handelstag
+      WHEN MATCHED THEN
+        UPDATE SET
+          schlusskurs = @schluss,
+          quelle = @quelle,
+          abgerufen_am = SYSUTCDATETIME()
+      WHEN NOT MATCHED THEN
+        INSERT (wertpapier_id, handelstag, schlusskurs, quelle)
+        VALUES (@wertpapier, @tag, @schluss, @quelle);
+    `);
+}
+
 export async function beendeImport(id, { gelesen, gespeichert, duplikate = 0, fehlerhaft = 0 }) {
   const pool = await holePool();
   const status = fehlerhaft === 0
