@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { leseFilter, zeitraumFehler } from './lib/filter.js';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useApi } from './useApi.js';
 import { listeAendern, speichern } from './api.js';
 
@@ -27,16 +28,18 @@ export function FilterProvider({ children }) {
   const liste = useApi('beobachtungsliste');
   const einstellungen = useApi('einstellungen');
   const [aktion, setAktion] = useState({});
-  const { pathname } = useLocation();
+  const { pathname, search, hash } = useLocation();
+  const navigiere = useNavigate();
+  const [start] = useState(() => leseFilter(search));
   // „Gespeichert“ und Fehler gehören zur Seite, auf der sie entstanden sind.
   useEffect(() => setAktion({}), [pathname]);
   const standard = {
     ticker: einstellungen.daten?.standard_wertpapier ?? '',
     tage: einstellungen.daten?.standard_zeitraum_tage ?? 30,
   };
-  const [art, setzeArt] = useState('Alle');
-  const [wahl, setWahl] = useState(null);
-  const [auswahl, setBereich] = useState(null);
+  const [art, setzeArt] = useState(start.art);
+  const [wahl, setWahl] = useState(start.ticker);
+  const [auswahl, setBereich] = useState(start.bereich);
   const bereich = auswahl ?? zeitraum(standard.tage);
   const beobachtet = (liste.daten ?? []).map(w => ({ ...w, art: w.typ }));
   const optionen = beobachtet.filter((w) => art === 'Alle' || w.art === art);
@@ -63,8 +66,20 @@ export function FilterProvider({ children }) {
   }
 
   const { von, bis } = bereich;
-  const fehler = !von || !bis ? 'Bitte beide Daten eingeben.'
-    : von >= bis ? 'Von muss vor Bis liegen.' : '';
+  const fehler = zeitraumFehler(von, bis);
+  const bereit = Boolean(liste.daten && einstellungen.daten);
+
+  // Erst nach dem Laden der Kontodaten ist der gewählte Ticker verlässlich.
+  useEffect(() => {
+    if (!bereit || !['/', '/marktdaten', '/nachrichten'].includes(pathname)) return;
+    const parameter = new URLSearchParams(search);
+    parameter.set('art', art);
+    parameter.set('ticker', ticker);
+    parameter.set('von', von);
+    parameter.set('bis', bis);
+    const neu = '?' + parameter.toString();
+    if (neu !== search) navigiere({ pathname, search: neu, hash }, { replace: true });
+  }, [bereit, pathname, search, hash, art, ticker, von, bis, navigiere]);
 
   return (
     <FilterContext.Provider value={{
