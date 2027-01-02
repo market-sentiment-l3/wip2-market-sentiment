@@ -120,6 +120,9 @@ Tabellen ohne Schutz (z. B. `benutzer`, `wertpapier`) gehen über `ohneBenutzer(
 Ist die Datenbank pausiert oder bricht die Verbindung ab, melden `mitBenutzer()` und `ohneBenutzer()` das als
 `503 DATENBANK_NICHT_ERREICHBAR`, auch wenn der Pool schon besteht. Andere Datenbankfehler werden zu 500.
 
+Azure Static Web Apps beendet jeden API-Aufruf nach 45 Sekunden mit einem eigenen 500. Die Wartezeiten in
+`src/lib/einstellungen.js` bleiben deshalb zusammen darunter. Das Warten auf die startende Datenbank übernimmt das Frontend.
+
 ### Datenbanktest lokal
 
 Mit Docker und den Skripten aus `db/`:

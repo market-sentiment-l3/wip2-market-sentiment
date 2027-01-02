@@ -30,6 +30,8 @@ export function istVerbindungsfehler(err) {
   if (!err || err instanceof ApiFehler) return false;
   if (err.name === 'ConnectionError') return true; // Verbindungsaufbau oder Anmeldung fehlgeschlagen
   if (ABBRUCHCODES.has(err.code)) return true;
+  // Der Pool (Paket tarn) konnte in der Wartezeit keine Verbindung herausgeben. Der Fehler hat weder name noch code.
+  if (err.constructor?.name === 'TimeoutError') return true;
   const nummern = [err.number, err.originalError?.number, ...(err.precedingErrors ?? []).map((e) => e.number)];
   return nummern.some((n) => VORUEBERGEHEND.has(n));
 }

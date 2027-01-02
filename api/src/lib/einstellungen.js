@@ -61,12 +61,17 @@ export function datenbankKonfiguration(env = process.env) {
     authentication,
     options: {
       encrypt: true,
+      // Meldet Azure „Datenbank pausiert“ (40613), sofort 503 liefern. Den neuen Versuch macht das Frontend.
+      maxRetriesOnTransientErrors: 0,
       // Nur für den lokalen Test-SQL-Server in Docker, der ein selbst signiertes Zertifikat hat
       trustServerCertificate: wert(env, 'SQL_TRUST_SERVER_CERTIFICATE') === 'true',
     },
     // Die Datenbank pausiert nach 15 Minuten ohne Verbindung. Das Aufwachen dauert bis zu etwa einer Minute.
-    connectionTimeout: 60_000,
-    requestTimeout: 30_000,
-    pool: { max: 5, min: 0, idleTimeoutMillis: 30_000 },
+    // So lange darf die API nicht warten: Azure Static Web Apps bricht jeden Aufruf nach 45 Sekunden mit einem
+    // eigenen 500 ab, und das Frontend erkennt den Start der Datenbank nicht (MS-86). Deshalb müssen Verbindung
+    // aufbauen, Verbindung aus dem Pool holen und eine Abfrage zusammen unter 45 Sekunden bleiben.
+    connectionTimeout: 10_000,
+    requestTimeout: 20_000,
+    pool: { max: 5, min: 0, idleTimeoutMillis: 30_000, acquireTimeoutMillis: 12_000 },
   };
 }
