@@ -9,6 +9,8 @@ Skripte für `sqldb-marketsentiment` (Azure SQL). Grundlage: Pflichtenheft v0.3,
 | `003_startwertpapiere.sql` | NVDA, MSFT, SAP, SPY, TSLA |
 | `004_rolle_import.sql` | Rolle `rolle_import`: Rechte der Import-Functions (MS-80) |
 | `005_rolle_api.sql` | Rolle `rolle_api`: Rechte der API (MS-80) |
+| `006_import_wertpapier.sql` | Anonymisierte Zähler beobachteter Wertpapiere (MS-36) |
+| `007_import_api_abruf.sql` | Gemeinsames API-Quota-Ledger (MS-36) |
 | `tests/pruefung.sql` | Automatische Prüfung, läuft nie in Azure |
 
 ## Ausführen
@@ -16,14 +18,14 @@ Skripte für `sqldb-marketsentiment` (Azure SQL). Grundlage: Pflichtenheft v0.3,
 Der Technical Lead führt die Skripte in der Reihenfolge der Nummern in Azure aus. Alle lassen sich beliebig oft
 wiederholen, vorhandene Tabellen und Daten bleiben unverändert.
 
-**Änderungen:** Sobald ein Skript in Azure gelaufen ist, kommt jede Änderung in ein neues Skript mit der nächsten freien Nummer. Eine
-geänderte `001_schema.sql` hätte auf vorhandene Tabellen keine Wirkung.
+**Änderungen:** Sobald ein Skript in Azure gelaufen ist, kommt jede Änderung in ein neues Skript mit der nächsten freien Nummer.
+Eine geänderte `001_schema.sql` hätte auf vorhandene Tabellen keine Wirkung.
 
 **Test:** Bei jeder Änderung unter `db/` führt GitHub alle Skripte in einem Wegwerf-SQL-Server mehrfach aus und prüft sie.
 
 ## Row-Level Security in der API verwenden
 
-Die API setzt auf derselben Verbindung vor jeder Abfrage die ID des angemeldeten Nutzers:
+Die API setzt auf derselben Verbindung vor jeder Abfrage die ID der angemeldeten Person:
 
 ```sql
 EXEC sp_set_session_context @key = N'benutzer_id', @value = @id, @read_only = 1;
@@ -31,6 +33,20 @@ EXEC sp_set_session_context @key = N'benutzer_id', @value = @id, @read_only = 1;
 
 Ohne diese ID sind `beobachtung`, `einstellung` und `auswertung` scheinbar leer, auch im Azure-Portal.
 Die Tabelle `benutzer` ist wie im Pflichtenheft nicht geschützt, weil die API sie beim Login ohne ID lesen muss.
+
+## Aggregierte Beobachtungsliste für Importe
+
+Die RLS-geschützte Tabelle `beobachtung` ist pro Nutzer isoliert. Der Finnhub-Import braucht die Vereinigungsmenge aller
+beobachteten Wertpapiere. `006_import_wertpapier.sql` erstellt daher eine Tabelle mit nur `wertpapier_id` und der Anzahl
+der Beobachtungen. Für den initialen Abgleich wird die RLS-Policy innerhalb derselben Transaktion kurz deaktiviert und
+vor dem Commit wieder aktiviert; bei einem Fehler wird die gesamte Migration zurückgerollt. Ein Trigger pflegt den Zähler
+bei Einfügen und Löschen. Die Importrolle erhält nur Leserechte auf die aggregierte Tabelle.
+
+## API-Aufrufslimits
+
+`007_import_api_abruf.sql` erstellt das gemeinsame Protokoll reservierter Provider-Aufrufe. Die Importrolle darf die
+Zeitstempel lesen, neue Aufrufe eintragen und alte Einträge nach zwei Tagen entfernen. Die Quotenreservierung verwendet
+eine SQL-Sperre und zählt providerweit über alle Function-Instanzen: Finnhub maximal 60 Aufrufe in 60 Sekunden.
 
 ## Entscheidungen, bei denen das Pflichtenheft nicht eindeutig ist
 

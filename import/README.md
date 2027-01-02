@@ -1,51 +1,56 @@
 # Importe
 
-Azure Functions (JavaScript, Node.js 22, Programmiermodell v4) für Nachrichten, Kurse und Bewertung. In Azure laufen sie
-in der Function App `func-ms-import`. Bisher gibt es nur das Grundgerüst (MS-81), die Importe folgen mit MS-36 bis MS-39.
+Azure Functions (JavaScript, Node.js 22, Programmiermodell v4) für Nachrichten- und Kursdaten. Das Import-Grundgerüst
+liegt in der Function App `func-ms-import`.
 
-| Ordner | Inhalt |
-|---|---|
-| `src/functions` | eine Datei je Function, z. B. später `import_nachrichten.js` und `import_kurse.js` |
-| `src/lib/datenbank.js` | Datenbankverbindung ohne Passwort: `const pool = await holePool()` |
-| `src/lib/schluessel.js` | API-Schlüssel lesen: `schluessel('FINNHUB_API_KEY')` |
-| `test` | Tests mit `node --test` |
+## MS-36 – Finnhub-Nachrichtenimport
 
-## API-Schlüssel ablegen
+`src/lib/finnhub.js` ruft Finnhub Company News für alle aktiven Wertpapiere mit mindestens einer Beobachtung ab.
+`src/lib/finnhub_import.js` ordnet die Nachrichten dem jeweiligen Wertpapier zu und protokolliert den Importlauf.
+Finnhub verlangt einen Start- und Endtag; ohne eigene Vorgabe verwendet der Import die letzten 30 Tage.
+Gespeichert werden Überschrift, Zusammenfassung, Quelle, Veröffentlichungszeitpunkt, URL und Ticker-Zuordnung.
+Dubletten werden anhand URL bzw. SHA-256-Inhaltshash erkannt. Ein Fehler bei einem Wertpapier oder Datensatz wird
+protokolliert und stoppt die übrigen Wertpapiere nicht.
 
-Schlüssel gehören **nie** ins Repository, in Jira oder in einen Chat, sondern nur in den Key Vault `kv-marketsentiment-l3`:
+## API-Limit
 
-| Datenquelle | Name im Key Vault | Einstellung im Code |
-|---|---|---|
-| Finnhub | `finnhub-api-key` | `FINNHUB_API_KEY` |
-| Alpha Vantage | `alphavantage-api-key` | `ALPHAVANTAGE_API_KEY` |
+Jeder Finnhub-Aufruf wird vorab in `dbo.import_api_abruf` reserviert. Eine transaktionale SQL-Sperre stellt sicher,
+dass auch parallele Function-Instanzen zusammen höchstens 60 Abrufe in jedem rollierenden 60-Sekunden-Fenster ausführen.
+Fehlgeschlagene Provider-Aufrufe zählen vorsichtshalber mit.
 
-Azure-Portal → `kv-marketsentiment-l3` → Geheimnisse → Generieren/Importieren. Danach `func-ms-import` neu starten, damit
-der Schlüssel sofort gilt. Wer keinen Zugriff auf den Key Vault hat, meldet sich beim Technical Lead.
+## API-Schlüssel und Key Vault
 
-## Rechte in der Datenbank
+Der API-Schlüssel gehört **nicht** ins Repository, in Jira oder in einen Chat. Er wird im Key Vault
+`kv-marketsentiment-l3` unter `finnhub-api-key` abgelegt und von der Function App als
+`FINNHUB_API_KEY` bereitgestellt. Die vorhandene Hilfsfunktion `schluessel('FINNHUB_API_KEY')` prüft,
+ob die Einstellung aufgelöst wurde, ohne den Schlüsselwert auszugeben.
 
-Die Function App gehört zur Rolle `rolle_import` (`db/004_rolle_import.sql`). Sie darf Wertpapiere und Lexikon lesen sowie
-Nachrichten, Bewertungen, Kurse, Scores und das Importprotokoll lesen und schreiben. Löschen und Benutzerdaten sind
-gesperrt. Welche Wertpapiere importiert werden, steht in `wertpapier.ist_aktiv`.
+Die Bereitstellung des kostenlosen Finnhub-Schlüssels und das Eintragen in den Key Vault müssen durch eine dazu
+berechtigte Person erfolgen.
 
-## Lokal starten
+## Datenbankvoraussetzungen
 
-Voraussetzung: Node.js 22, die [Azure Functions Core Tools 4](https://learn.microsoft.com/azure/azure-functions/functions-run-local)
-und für Timer-Functions [Azurite](https://learn.microsoft.com/azure/storage/common/storage-use-azurite).
+Vor dem Einsatz müssen die Datenbankskripte in der nummerierten Reihenfolge ausgeführt werden. Die neuen Skripte:
+
+- `db/006_import_wertpapier.sql`: anonymisierte Anzahl beobachteter Wertpapiere; bestehende RLS-Policy wird beim
+  initialen Abgleich nur innerhalb einer Transaktion kurz deaktiviert und vor dem Commit wieder aktiviert.
+- `db/007_import_api_abruf.sql`: persistentes Quotenprotokoll für Provider-Aufrufe.
+
+Die Migration `006` muss von einer Person mit Berechtigung zum Ändern der Security Policy ausgeführt werden.
+Der Import liest keine persönlichen Beobachtungslisten oder Benutzer-IDs.
+
+## Ausführung und Tests
+
+Die Importfunktion `importiereNachrichten(context)` ist für den späteren Aufruf durch die geplante Function aus MS-39
+vorgesehen. Die Zeitplanung selbst ist nicht Bestandteil von MS-36.
+
+Voraussetzung für Tests: Node.js 22.
 
 ```bash
 cd import
-npm install
-cp local.settings.example.json local.settings.json   # Windows: copy
-npm start
+npm ci
+npm test
 ```
 
-## Deployment
-
-Nach jedem Merge in `main` mit Änderungen unter `import/` veröffentlicht `.github/workflows/import-deploy.yml` den Code.
-Bei Pull Requests laufen nur die Tests.
-
-## Verbindung prüfen
-
-`GET /api/verbindung_pruefen` zeigt, ob Datenbank und Schlüssel erreichbar sind. Der Aufruf braucht den Hauptschlüssel der
-Function App (Portal → `func-ms-import` → App-Schlüssel → `_master`) im Header `x-functions-key`.
+Der Importcode wird nach Merge in `main` über den bestehenden Workflow veröffentlicht. Ein Pull Request führt Tests aus,
+aber deployt nicht.
