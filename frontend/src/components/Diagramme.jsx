@@ -18,9 +18,9 @@ export function Verlaufsdiagramm({ daten }) {
         <ReferenceLine y={50} stroke="var(--muted)" strokeDasharray="4 4" />
         <Tooltip formatter={(wert) => zahl(wert)} />
         <Legend />
-        <Line type="monotone" legendType="plainline" dataKey="gesamt" name="Gesamt" stroke="var(--accent)" strokeWidth={3} dot={false} />
-        <Line type="monotone" legendType="plainline" dataKey="nachrichten" name="Nachrichten" stroke="var(--vergleich)" strokeWidth={2} strokeDasharray="2 4" dot={false} />
-        <Line type="monotone" legendType="plainline" dataKey="kurse" name="Kurse" stroke="var(--warn-ink)" strokeWidth={2} strokeDasharray="8 4" dot={false} />
+        <Line type="monotone" legendType="plainline" dataKey="gesamt" name="Gesamt" stroke="var(--accent)" strokeWidth={3} dot={daten.length === 1} />
+        <Line type="monotone" legendType="plainline" dataKey="nachrichten" name="Nachrichten" stroke="var(--vergleich)" strokeWidth={2} strokeDasharray="2 4" dot={daten.length === 1} />
+        <Line type="monotone" legendType="plainline" dataKey="kurse" name="Kurse" stroke="var(--warn-ink)" strokeWidth={2} strokeDasharray="8 4" dot={daten.length === 1} />
       </LineChart>
     </ResponsiveContainer>
   );
@@ -59,7 +59,7 @@ export function Kursdiagramm({ daten, feld, name }) {
         <XAxis dataKey="tag" tick={schrift} />
         <YAxis domain={['auto', 'auto']} tick={schrift} />
         <Tooltip formatter={(wert) => zahl(wert, 2)} />
-        <Line type="monotone" dataKey={feld} name={name} stroke="var(--accent)" strokeWidth={3} dot={false} />
+        <Line type="monotone" dataKey={feld} name={name} stroke="var(--accent)" strokeWidth={3} dot={daten.length === 1} />
       </LineChart>
     </ResponsiveContainer>
   );

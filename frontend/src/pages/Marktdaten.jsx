@@ -1,46 +1,40 @@
-import { Karte, Kennzahl, Klasse, Seitenkopf, vorzeichen, zahl } from '../components/Bausteine.jsx';
 import { Kursdiagramm, Tagesbalken } from '../components/Diagramme.jsx';
-import Filterleiste from '../components/Filterleiste.jsx';
-import { kursverlauf } from '../data/beispieldaten.js';
+import { Datenansicht, Testhinweis } from '../components/Datenansicht.jsx';
+import { ApiStatus, Karte, Klasse, vorzeichen } from '../components/Bausteine.jsx';
+import { zeit } from '../lib/dashboard.js';
+import { useApi } from '../useApi.js';
 
 export default function Marktdaten() {
-  const letzter = kursverlauf.at(-1);
-  const veraenderung = letzter.index - 100;
+  return (
+    <Datenansicht titel="Marktdaten">
+      {pfade => <Inhalt key={pfade.kurse} pfad={pfade.kurse} />}
+    </Datenansicht>
+  );
+}
+
+function Inhalt({ pfad }) {
+  const kurse = useApi(pfad);
+  const daten = kurse.daten;
+  if (!daten) return <ApiStatus anfrage={kurse} />;
+  const { kursverlauf, momentum, aenderung: veraenderung } = daten;
+  if (!kursverlauf.length) return <p role="status">Keine Kurse für diesen Zeitraum vorhanden.</p>;
+  const datenstand = daten.aktualitaet.status;
 
   return (
     <>
-      <Seitenkopf titel="Marktdaten" text="Kursverlauf und Kursveränderung · Quelle Alpha Vantage" />
-      <Filterleiste />
-
+      <Testhinweis daten={daten} />
+      <p>Quelle {daten.quelle} · {daten.waehrung}</p>
       <div className="grid kpis">
-        <Kennzahl label="Schlusskurs" wert="–">
-          <span className="lbl">Die Beispieldaten enthalten nur einen Index, keinen Kurs in einer Währung.</span>
-        </Kennzahl>
-        <Kennzahl label="Kursveränderung im Zeitraum" wert={vorzeichen(veraenderung, 1)} einheit="%" ton={veraenderung < 0 ? 'neg' : 'pos'} />
-        <Kennzahl label="Kurs-Score (Momentum)" wert={84} einheit="/ 100">
-          <span className="lbl">±10 % Kursänderung = Extremwert</span>
-        </Kennzahl>
-        <Kennzahl label="Datenstand">
-          <div><Klasse klasse="positiv">aktuell</Klasse></div>
-          <span className="lbl">werktags 22:15 UTC</span>
-        </Kennzahl>
+        <Karte><span className="lbl">Kursveränderung im Zeitraum</span><div className="big" style={{ fontSize: 32, color: veraenderung < 0 ? 'var(--neg-ink)' : 'var(--pos-ink)' }}>{veraenderung == null ? '–' : vorzeichen(veraenderung, 1) + ' %'}</div></Karte>
+        <Karte><span className="lbl">Kurs-Score (Momentum)</span><div className="big" style={{ fontSize: 32 }}>{momentum ?? '–'} <span className="lbl" style={{ fontSize: 14 }}>/ 100</span></div><span className="lbl">±10 % Kursänderung = Extremwert</span></Karte>
+        <Karte><span className="lbl">Datenstand</span><div><Klasse klasse={datenstand === 'aktuell' ? 'positiv' : 'negativ'}>{datenstand}</Klasse></div><span className="lbl">Letzter Import {zeit(daten.aktualitaet.letzter_import)}</span></Karte>
       </div>
 
-      <div className="grid cols">
-        <Karte titel="Kursverlauf als Index (Start = 100)" className="span2">
-          <p className="lbl">Indexstand {zahl(letzter.index, 2)} Punkte · x-Achse: Handelstag im Zeitraum</p>
-          <Kursdiagramm daten={kursverlauf} feld="index" name="Index (Punkte)" />
-        </Karte>
-
-        <Karte titel="Tagesveränderung in %">
-          <p className="lbl">Letzter Handelstag {vorzeichen(letzter.aenderung, 1)} %</p>
-          <Tagesbalken daten={kursverlauf} />
-        </Karte>
-      </div>
-
-      <Karte titel="Korrelation Sentiment ↔ Kurs (Folgetag)" tag="Optional">
-        <div className="row"><b className="wertpapier">r = 0,31</b><Klasse klasse="neutral">mittel · 21 Wertepaare</Klasse></div>
-        <span className="lbl">Korrelation bedeutet keine Ursache und keine Prognose.</span>
+      <Karte titel="Kursverlauf">
+        <Kursdiagramm daten={kursverlauf} feld="schlusskurs" name={'Schlusskurs in ' + daten.waehrung} />
+      </Karte>
+      <Karte titel="Tagesveränderung in %" tag="Optional">
+        <Tagesbalken daten={kursverlauf} />
       </Karte>
     </>
   );

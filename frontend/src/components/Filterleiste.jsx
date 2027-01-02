@@ -1,7 +1,7 @@
 import { useFilter, zeitraeume } from '../FilterContext.jsx';
 import { ApiStatus, Auswahl } from './Bausteine.jsx';
 
-export default function Filterleiste() {
+export default function Filterleiste({ beispiele = true }) {
   const { liste, einstellungen, art, setArt, ticker, setTicker, optionen, bereich, schnellwahl, datumSetzen, fehler } = useFilter();
   const { tage, von, bis } = bereich;
 
@@ -33,7 +33,7 @@ export default function Filterleiste() {
       <input className="input" type="date" aria-label="Bis" value={bis} aria-invalid={!!fehler}
         onChange={(e) => datumSetzen('bis', e.target.value)} />
       {fehler && <span role="alert" className="neg">{fehler}</span>}
-      <span className="lbl">Die Beispieldaten bleiben bis zur API-Anbindung unverändert.</span>
+      {beispiele && <span className="lbl">Die Beispieldaten bleiben bis zur API-Anbindung unverändert.</span>}
     </div>
   );
 }
